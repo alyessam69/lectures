@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Knowledge Hub — Standalone (All-in-One)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2138;
+  --navy2:#12314F;
+  --navy3:#173A5E;
+  --teal:#0891A8;
+  --teal-light:#4FD1DE;
+  --teal-dark:#066070;
+  --bg:#F3F6F8;
+  --card:#FFFFFF;
+  --ink:#122130;
+  --muted:#5C7387;
+  --line:#DCE5EC;
+  --amber:#C97A1E;
+  --rose:#B23A3A;
+  --green:#227A5B;
+  --violet:#7C5CBF;
+  --sidebar-w:300px;
+  --shadow: 0 1px 3px rgba(11,33,56,.08), 0 6px 20px rgba(11,33,56,.06);
+  --shadow-lg: 0 4px 12px rgba(11,33,56,.10), 0 20px 50px rgba(11,33,56,.10);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  font-size:14px; line-height:1.55;
+  background:var(--bg); color:var(--ink);
+  overflow:hidden;
+}
+
+/* ===== LAYOUT ===== */
+#app{display:flex; min-height:100vh; height:100vh}
+
+/* ===== SIDEBAR ===== */
+#sidebar{
+  width:var(--sidebar-w); flex-shrink:0;
+  background:linear-gradient(180deg,var(--navy) 0%, var(--navy2) 100%);
+  color:#DCE9F1; display:flex; flex-direction:column;
+  position:relative; z-index:50;
+  transition:transform .25s ease;
+}
+#sidebar .brand{
+  padding:22px 20px 16px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+#sidebar .brand .kicker{
+  font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--teal-light); font-weight:700;
+}
+#sidebar .brand h1{
+  color:#fff; font-size:17px; margin:6px 0 2px; line-height:1.3;
+  font-family:'IBM Plex Sans',Inter,sans-serif; font-weight:700;
+}
+#sidebar .brand .sub{font-size:11.5px; color:#9FB6C6}
+
+#searchwrap{padding:14px 16px 10px}
+#searchbox{
+  width:100%; padding:9px 12px; border-radius:8px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.07); color:#fff;
+  font-size:13px; outline:none; font-family:inherit;
+}
+#searchbox::placeholder{color:#8FA6B8}
+#searchbox:focus{border-color:var(--teal-light); background:rgba(255,255,255,.12)}
+
+.section-label{
+  font-size:10.5px; text-transform:uppercase; letter-spacing:.14em;
+  color:#7797AC; padding:14px 22px 6px; font-weight:700;
+}
+
+#pageList{padding:4px 10px 16px; overflow-y:auto; flex:1}
+.page-item{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; margin-bottom:3px;
+  border-radius:8px; cursor:pointer; user-select:none;
+  text-decoration:none; color:#C6D8E4;
+  border:1px solid transparent;
+  transition:background .12s, border-color .12s, transform .12s;
+}
+.page-item:hover{background:rgba(255,255,255,.06); color:#fff}
+.page-item.active{
+  background:rgba(79,209,222,.10);
+  border-color:rgba(79,209,222,.30);
+  color:#fff;
+}
+.page-icon{
+  width:34px; height:34px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:15px; font-weight:700; flex-shrink:0;
+  font-family:'IBM Plex Sans',sans-serif;
+}
+.page-icon.c1{background:var(--teal)}
+.page-icon.c2{background:var(--amber)}
+.page-icon.c3{background:var(--violet)}
+.page-icon.c4{background:var(--rose)}
+.page-icon.c5{background:var(--green)}
+.page-icon.c6{background:#2E6E8E}
+.page-text{flex:1; min-width:0}
+.page-title{font-size:13.5px; font-weight:600; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.page-sub{font-size:11px; color:#8FA6B8; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+#sidebarFooter{
+  padding:12px 16px; border-top:1px solid rgba(255,255,255,.10);
+  font-size:11px; color:#8FA6B8;
+}
+.kbd{
+  display:inline-block; padding:1px 6px; border-radius:4px;
+  background:rgba(255,255,255,.08); color:#DCE9F1;
+  font-family:'IBM Plex Mono',monospace; font-size:10.5px;
+  border:1px solid rgba(255,255,255,.10);
+}
+
+/* ===== MAIN AREA ===== */
+#main{
+  flex:1; min-width:0; display:flex; flex-direction:column;
+  background:var(--bg);
+}
+.topbar{
+  background:rgba(243,246,248,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:12px 24px;
+  display:flex; align-items:center; gap:14px;
+  flex-shrink:0; z-index:30;
+}
+.hamburger{
+  display:none; background:none; border:none;
+  font-size:20px; cursor:pointer; color:var(--navy); padding:4px 8px;
+}
+.breadcrumb{font-size:13px; color:var(--muted); flex:1; min-width:0}
+.breadcrumb b{color:var(--ink); font-weight:600}
+.breadcrumb .sep{margin:0 8px; color:#9FB1C2}
+.topbar-actions{display:flex; gap:8px; align-items:center}
+.btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 13px; border-radius:7px; border:1px solid var(--line);
+  background:#fff; color:var(--ink); font-size:12.5px; font-weight:600;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+  transition:all .12s;
+}
+.btn:hover{background:var(--bg); border-color:#B8C5D2}
+.btn.primary{background:var(--teal); color:#fff; border-color:var(--teal)}
+.btn.primary:hover{background:var(--teal-dark); border-color:var(--teal-dark)}
+.btn.ghost{background:transparent; border-color:transparent; color:var(--muted)}
+.btn.ghost:hover{background:rgba(0,0,0,.05); color:var(--ink)}
+
+#contentWrap{flex:1; position:relative; overflow:hidden}
+#contentFrame{
+  position:absolute; inset:0; width:100%; height:100%;
+  border:0; background:#fff; display:none;
+}
+#contentFrame.active{display:block}
+
+/* ===== OVERVIEW (home) ===== */
+#overview{
+  height:100%; overflow-y:auto; padding:32px 40px 60px;
+}
+#overview::-webkit-scrollbar{width:10px}
+#overview::-webkit-scrollbar-thumb{background:#C7D2DD; border-radius:5px}
+.ov-header{margin-bottom:28px}
+.ov-header h2{
+  font-family:'IBM Plex Sans',Inter,sans-serif;
+  font-size:24px; color:var(--navy); margin:0 0 6px; font-weight:700;
+}
+.ov-header p{color:var(--muted); margin:0; max-width:720px; font-size:14px}
+.stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px; margin:18px 0 28px;
+}
+.stat{
+  background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:14px 16px; box-shadow:var(--shadow);
+}
+.stat .n{font-size:22px; font-weight:800; color:var(--navy); font-family:'IBM Plex Sans',sans-serif}
+.stat .l{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:2px; font-weight:600}
+
+.section-title{
+  font-size:11px; text-transform:uppercase; letter-spacing:.14em;
+  color:var(--muted); margin:24px 0 12px; font-weight:700;
+}
+.page-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:14px;
+}
+.page-card{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:18px; cursor:pointer; text-decoration:none; color:inherit;
+  display:flex; flex-direction:column; gap:10px; min-height:180px;
+  transition:transform .15s, box-shadow .15s, border-color .15s;
+  box-shadow:var(--shadow);
+}
+.page-card:hover{
+  transform:translateY(-2px); box-shadow:var(--shadow-lg);
+  border-color:var(--teal-light);
+}
+.page-card .head{display:flex; align-items:center; gap:10px}
+.page-card .tag{
+  display:inline-block; font-size:10px; font-weight:700;
+  padding:3px 8px; border-radius:10px; letter-spacing:.06em;
+  background:rgba(8,145,168,.10); color:var(--teal-dark);
+  text-transform:uppercase;
+}
+.page-card h3{
+  font-size:15px; font-weight:700; color:var(--navy); margin:4px 0 0;
+  font-family:'IBM Plex Sans',Inter,sans-serif;
+}
+.page-card .desc{font-size:13px; color:var(--muted); line-height:1.5; flex:1}
+.page-card .meta{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:11.5px; color:var(--muted); border-top:1px solid var(--line);
+  padding-top:10px; margin-top:6px;
+}
+.page-card .open{
+  color:var(--teal); font-weight:700; font-size:12px;
+}
+
+/* Add new page card (dashed) */
+.page-card.add{
+  border:2px dashed #B8C5D2; background:transparent; box-shadow:none;
+  align-items:center; justify-content:center; text-align:center; min-height:180px;
+}
+.page-card.add:hover{border-color:var(--teal); background:rgba(8,145,168,.04)}
+.page-card.add .plus{
+  width:42px; height:42px; border-radius:50%; background:var(--teal);
+  color:#fff; font-size:22px; display:flex; align-items:center; justify-content:center;
+  margin-bottom:6px;
+}
+.page-card.add h3{color:var(--teal); margin:0}
+.page-card.add .desc{font-size:12px}
+
+/* Add page modal */
+#addModal{
+  position:fixed; inset:0; background:rgba(11,33,56,.55);
+  z-index:100; display:none; align-items:center; justify-content:center;
+  padding:20px;
+}
+#addModal.open{display:flex}
+.modal-box{
+  background:#fff; border-radius:14px; max-width:680px; width:100%;
+  max-height:88vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,.30);
+}
+.modal-head{
+  padding:18px 24px; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.modal-head h3{
+  font-family:'IBM Plex Sans',Inter,sans-serif;
+  font-size:17px; color:var(--navy); margin:0;
+}
+.modal-head .x{
+  background:none; border:none; font-size:20px; cursor:pointer; color:var(--muted);
+  width:32px; height:32px; border-radius:6px;
+}
+.modal-head .x:hover{background:var(--bg); color:var(--ink)}
+.modal-body{padding:20px 24px 24px; font-size:13.5px; line-height:1.65; color:var(--ink)}
+.modal-body h4{
+  font-size:13px; color:var(--navy); margin:18px 0 6px; font-weight:700;
+  font-family:'IBM Plex Sans',Inter,sans-serif;
+}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{margin:0 0 10px; color:#3a4256}
+.modal-body ol, .modal-body ul{margin:0 0 10px; padding-left:20px; color:#3a4256}
+.modal-body li{margin-bottom:4px}
+.modal-body code{
+  font-family:'IBM Plex Mono',monospace; font-size:12px;
+  background:#F0F3F7; padding:1px 6px; border-radius:3px; color:#B23A3A;
+}
+.modal-body pre{
+  background:#101820; color:#DCE7E4; padding:12px 14px; border-radius:8px;
+  font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.55;
+  overflow-x:auto; margin:6px 0 12px;
+}
+.modal-body pre code{background:none; color:inherit; padding:0}
+
+/* Responsive */
+#menu-overlay{
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:40;
+}
+@media (max-width:880px){
+  :root{--sidebar-w:280px}
+  #sidebar{
+    position:fixed; top:0; bottom:0; left:0;
+    transform:translateX(-100%); box-shadow:4px 0 20px rgba(0,0,0,.25);
+  }
+  #sidebar.open{transform:translateX(0)}
+  #menu-overlay.open{display:block}
+  .hamburger{display:inline-flex}
+  #overview{padding:20px 16px 40px}
+  .ov-header h2{font-size:20px}
+  .topbar{padding:10px 14px}
+  .breadcrumb{font-size:12px}
+  .btn{padding:6px 10px; font-size:12px}
+}
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;left:10px;top:10px;z-index:99999;background:#0B2138;color:#DCE9F1;text-decoration:none;font:600 12px/1 Inter,system-ui,sans-serif;padding:7px 11px;border-radius:7px;opacity:.92">← المحاضرات</a>
+
+<!-- Standalone version notice -->
+<div id="standalone-banner" style="background:linear-gradient(135deg,#0B2138 0%,#12314F 100%);color:#fff;padding:10px 20px;font-size:12px;text-align:center;border-bottom:2px solid #0891A8;font-family:Inter,sans-serif">
+  📦 <b>Standalone single-file version</b> — all 5 pages embedded inline. No internet needed.
+  <a href="javascript:document.getElementById('standalone-banner').style.display='none'" style="color:#4FD1DE;margin-left:14px;text-decoration:underline;cursor:pointer">dismiss</a>
+</div>
+
+<div id="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="kicker">Personal Library</div>
+      <h1>Knowledge Hub</h1>
+      <div class="sub">Your private QA / QC workspace</div>
+    </div>
+
+    <div id="searchwrap">
+      <input id="searchbox" type="search" placeholder="Search pages…  (Ctrl+K)" autocomplete="off">
+    </div>
+
+    <div class="section-label">Pages</div>
+    <nav id="pageList" aria-label="Pages"></nav>
+
+    <div id="sidebarFooter">
+      <span class="kbd">Ctrl</span> + <span class="kbd">K</span> &nbsp;search
+      &nbsp;·&nbsp; <span class="kbd">Esc</span> &nbsp;home
+    </div>
+  </aside>
+
+  <div id="menu-overlay"></div>
+
+  <!-- ============ MAIN ============ -->
+  <main id="main">
+    <div class="topbar">
+      <button class="hamburger" id="menuToggle" aria-label="Open menu">☰</button>
+      <div class="breadcrumb" id="breadcrumb">
+        <b>Home</b> <span class="sep">/</span> <span>Overview</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn ghost" id="homeBtn" href="#" style="display:none">← Home</a>
+        <a class="btn" id="openNewTab" href="#" target="_blank" rel="noopener" style="display:none">
+          ↗ Open in new tab
+        </a>
+        <button class="btn primary" id="addBtn">+ Add page</button>
+      </div>
+    </div>
+
+    <div id="contentWrap">
+      <!-- OVERVIEW (default) -->
+      <div id="overview">
+        <div class="ov-header">
+          <h2>Welcome back 👋</h2>
+          <p>This is your private knowledge hub. Every page you add is preserved exactly as-is — no content is ever lost, summarized, or rewritten. Use the sidebar to jump between pages, or click any card below.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="n" id="statPages">—</div><div class="l">Pages</div></div>
+          <div class="stat"><div class="n" id="statSize">—</div><div class="l">Total size</div></div>
+          <div class="stat"><div class="n" id="statUpdated">—</div><div class="l">Last updated</div></div>
+          <div class="stat"><div class="n" id="statMode">Local</div><div class="l">Mode</div></div>
+        </div>
+
+        <div class="section-title">Your pages</div>
+        <div class="page-grid" id="pageGrid"></div>
+      </div>
+
+      <!-- IFRAME for selected page -->
+      <iframe id="contentFrame" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" title="Page content"></iframe>
+    </div>
+  </main>
+</div>
+
+<!-- ============ ADD PAGE MODAL ============ -->
+<div id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="addTitle">How to add a new page</h3>
+      <button class="x" id="addClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <h4>This is the <b>standalone</b> version — all 5 pages are embedded inline.</h4>
+      <p>To add a new page, use the multi-file project version and re-run the build script.</p>
+      <h4>Or share the file:</h4>
+      <p>Save the file with a clean URL-friendly name (lowercase, hyphens, no spaces):</p>
+      <pre><code>pages/04-my-new-dashboard.html</code></pre>
+
+      <h4>2. Register it in <code>index.html</code></h4>
+      <p>Open <code>index.html</code> and find the <code>PAGES</code> array near the bottom of the
+      <code>&lt;script&gt;</code> block. Add a new entry:</p>
+      <pre><code>{
+  file:   'pages/04-my-new-dashboard.html',
+  title:  'My New Dashboard',
+  sub:    'Short description',
+  desc:   'Longer description shown on the home card.',
+  tag:    'TAG',
+  icon:   'c4',
+  size:   '— MB',
+  date:   '2026-10-01'
+}</code></pre>
+      <p>Icon colors: <code>c1</code> teal · <code>c2</code> amber · <code>c3</code> violet ·
+      <code>c4</code> rose · <code>c5</code> green · <code>c6</code> blue.</p>
+
+      <h4>3. Refresh</h4>
+      <p>Reload <code>index.html</code> in your browser. The new page will appear in the sidebar and on the home grid automatically. No build step, no dependencies.</p>
+
+      <h4>Hosting</h4>
+      <p><b>Local:</b> double-click <code>index.html</code> — works fully offline.</p>
+      <p><b>Public URL:</b> this whole folder is a static site. Drop it on Netlify, Vercel, GitHub Pages, or any web host. That's it.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* pages are served as real files next to this page */
+const PAGES_HTML = null;;
+
+/* =====================================================================
+   PAGE REGISTRY
+   ---------------------------------------------------------------------
+   To add a new page: drop the HTML in /pages/ and add an entry below.
+   Everything else (sidebar, home cards, search, stats) updates itself.
+   ===================================================================== */
+const PAGES = [
+  {
+    file:   'pages/01-qaqc-technical-library.html',
+    title:  'QA / QC Technical Library',
+    sub:    'Chemist training & interview reference',
+    desc:   'Your main technical library — Quality Systems, Analytical Fundamentals, interview prep, training & methods, all in one searchable dashboard.',
+    tag:    'Core',
+    icon:   'c1',
+    size:   '0.61 MB',
+    _bytes: 610459,
+    date:   '2026-12-04'
+  },
+  {
+    file:   'pages/02-iso9001-knowledge-hub.html',
+    title:  'ISO 9001:2015 Knowledge Hub',
+    sub:    'Auditor & QMS master library',
+    desc:   'Complete interview and master manual for ISO 9001:2015 — clauses, audit evidence, lead auditor practice, and QMS implementation in one binder.',
+    tag:    'Standard',
+    icon:   'c2',
+    size:   '0.71 MB',
+    _bytes: 714074,
+    date:   '2026-12-04'
+  },
+  {
+    file:   'pages/03-gmp-glp-interview-mastery.html',
+    title:  'GMP & GLP Interview Mastery',
+    sub:    'Global QA / QC training manual',
+    desc:   'Full training manual for GMP & GLP interviews — regulatory expectations, real interview Q&A, common pitfalls, and a study guide.',
+    tag:    'Training',
+    icon:   'c3',
+    size:   '0.40 MB',
+    _bytes: 404441,
+    date:   '2026-12-04'
+  },
+  {
+    file:   'pages/04-soap-calculator.html',
+    title:  'Soap & Oil/Fat QC Calculator',
+    sub:    'Soap QC · Oil & Fat QC · Reagents · PM Check',
+    desc:   'Live calculators for soap titration tests (Free Alkali, FFA, SV) and oil/fat tests (IV, PV, SV, AV, FFA) with spec ranges for Palm Oil, Stearine, and PKOL. Reagent prep, standardization, and PM check sheets included.',
+    tag:    'QC Tools',
+    icon:   'c4',
+    size:   '0.19 MB',
+    _bytes: 187929,
+    date:   '2026-10-02'
+  },
+  {
+    file:   'pages/05-interview-simulation.html',
+    title:  'Senior Chemist Interview Simulation',
+    sub:    '5 yrs experience · 35 Q&A · all categories',
+    desc:   'Realistic interview prep for a Senior QA/QC Chemist role. 35 questions across 7 categories — Personal, Soap/Oil-Fat QC, Sugar QC, Pharma QC, GMP, ISO 9001, and Behavioral. Answers drawn from your CV (IFFCO, USCE Savola, Ateco) plus ISO 9001:2026 and standard QC references.',
+    tag:    'Interview',
+    icon:   'c5',
+    size:   '0.05 MB',
+    _bytes: 53315,
+    date:   '2026-10-02'
+  }
+];
+
+/* =====================================================================
+   STATE + DOM REFS
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const pageList = $('pageList');
+const pageGrid = $('pageGrid');
+const iframe   = $('contentFrame');
+const overview = $('overview');
+const breadcrumb = $('breadcrumb');
+const homeBtn  = $('homeBtn');
+const openNewTab = $('openNewTab');
+const addBtn   = $('addBtn');
+const addModal = $('addModal');
+const addClose = $('addClose');
+const menuToggle = $('menuToggle');
+const sidebar  = $('sidebar');
+const overlay  = $('menu-overlay');
+const searchbox = $('searchbox');
+
+let currentIndex = -1;       // -1 = overview
+let fileSizes = {};          // populated if fetch succeeds
+
+/* =====================================================================
+   RENDER SIDEBAR LIST
+   ===================================================================== */
+function renderSidebar(filter=''){
+  const f = filter.trim().toLowerCase();
+  pageList.innerHTML = '';
+  PAGES.forEach((p, i) => {
+    if (f && !(p.title+' '+p.sub+' '+p.tag).toLowerCase().includes(f)) return;
+    const a = document.createElement('a');
+    a.className = 'page-item' + (i === currentIndex ? ' active' : '');
+    a.href = '#';
+    a.dataset.index = i;
+    a.innerHTML = `
+      <div class="page-icon ${p.icon}">${p.tag.slice(0,1)}</div>
+      <div class="page-text">
+        <div class="page-title">${p.title}</div>
+        <div class="page-sub">${p.sub}</div>
+      </div>`;
+    a.addEventListener('click', e => { e.preventDefault(); openPage(i); closeMobileMenu(); });
+    pageList.appendChild(a);
+  });
+}
+
+/* =====================================================================
+   RENDER OVERVIEW GRID
+   ===================================================================== */
+function renderOverview(){
+  pageGrid.innerHTML = '';
+  PAGES.forEach((p, i) => {
+    const card = document.createElement('a');
+    card.className = 'page-card';
+    card.href = '#';
+    card.innerHTML = `
+      <div class="head">
+        <div class="page-icon ${p.icon}">${p.tag.slice(0,1)}</div>
+        <span class="tag">${p.tag}</span>
+      </div>
+      <h3>${p.title}</h3>
+      <div class="desc">${p.desc}</div>
+      <div class="meta">
+        <span>${p.size} · ${p.date}</span>
+        <span class="open">Open →</span>
+      </div>`;
+    card.addEventListener('click', e => { e.preventDefault(); openPage(i); });
+    pageGrid.appendChild(card);
+  });
+
+  // Add-page card
+  const addCard = document.createElement('div');
+  addCard.className = 'page-card add';
+  addCard.innerHTML = `
+    <div class="plus">+</div>
+    <h3>Add a new page</h3>
+    <div class="desc">Drop an HTML file in <code>pages/</code> and register it in the script.</div>`;
+  addCard.addEventListener('click', openAddModal);
+  pageGrid.appendChild(addCard);
+}
+
+/* =====================================================================
+   STATS
+   Note: sizes are read from the PAGES array (actual on-disk size in bytes),
+   NOT from the network — because CDNs return gzipped content-length which
+   would understate the real file size.
+   ===================================================================== */
+async function refreshStats(){
+  $('statPages').textContent = PAGES.length;
+  // Use the actual file size from PAGES._bytes (set below), falling back to MB string parsing
+  let totalBytes = PAGES.reduce((s,p) => s + (p._bytes || 0), 0);
+  let latest = '';
+  // If we have byte counts, show the precise total
+  if (totalBytes === 0) {
+    totalBytes = PAGES.reduce((s,p) => s + parseFloat(p.size) * 1024 * 1024, 0);
+  }
+  $('statSize').textContent = (totalBytes/1024/1024).toFixed(2)+' MB';
+  latest = PAGES.map(p=>p.date).sort().reverse()[0] || '—';
+  $('statUpdated').textContent = latest;
+  $('statMode').textContent = location.protocol === 'file:' ? 'Local' : (location.hostname.includes('localhost') ? 'Dev' : 'Hosted');
+}
+
+/* =====================================================================
+   OPEN PAGE
+   ===================================================================== */
+function openPage(i){
+  if (i < 0 || i >= PAGES.length) return;
+  currentIndex = i;
+  const p = PAGES[i];
+
+  // Update breadcrumb
+  breadcrumb.innerHTML = `<b>Home</b> <span class="sep">/</span> ${p.title}`;
+
+  // Sidebar highlight
+  document.querySelectorAll('.page-item').forEach((el, idx) => {
+    el.classList.toggle('active', idx === i);
+  });
+
+  // Toggle UI
+  overview.style.display = 'none';
+  iframe.classList.add('active');
+  homeBtn.style.display = '';
+  openNewTab.style.display = '';
+  openNewTab.href = p.file;
+
+  iframe.src = p.file;
+}
+
+function openHome(){
+  currentIndex = -1;
+  document.querySelectorAll('.page-item').forEach(el => el.classList.remove('active'));
+  breadcrumb.innerHTML = `<b>Home</b> <span class="sep">/</span> <span>Overview</span>`;
+  overview.style.display = '';
+  iframe.classList.remove('active');
+  iframe.src = 'about:blank';
+  homeBtn.style.display = 'none';
+  openNewTab.style.display = 'none';
+  closeMobileMenu();
+}
+
+/* =====================================================================
+   ADD PAGE MODAL
+   ===================================================================== */
+function openAddModal(){ addModal.classList.add('open'); }
+function closeAddModal(){ addModal.classList.remove('open'); }
+
+/* =====================================================================
+   MOBILE MENU
+   ===================================================================== */
+function closeMobileMenu(){
+  sidebar.classList.remove('open');
+  overlay.classList.remove('open');
+}
+menuToggle.addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('open');
+});
+overlay.addEventListener('click', closeMobileMenu);
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+homeBtn.addEventListener('click', e => { e.preventDefault(); openHome(); });
+addBtn.addEventListener('click', openAddModal);
+addClose.addEventListener('click', closeAddModal);
+addModal.addEventListener('click', e => { if (e.target === addModal) closeAddModal(); });
+searchbox.addEventListener('input', e => renderSidebar(e.target.value));
+document.addEventListener('keydown', e => {
+  // Ctrl+K or "/" -> focus search
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault(); searchbox.focus();
+  }
+  // Esc -> home or close modal
+  if (e.key === 'Escape') {
+    if (addModal.classList.contains('open')) { closeAddModal(); return; }
+    if (currentIndex >= 0) openHome();
+  }
+  // "/" only when not typing
+  if (e.key === '/' && document.activeElement !== searchbox &&
+      !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
+    e.preventDefault(); searchbox.focus();
+  }
+});
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+renderSidebar();
+renderOverview();
+refreshStats();
+openHome();   // start at overview
+</script>
+
+</body>
+</html>

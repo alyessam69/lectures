@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Chemist Interview Simulation — 5 Years Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2138; --navy2:#12314F; --teal:#0891A8; --teal-light:#4FD1DE; --teal-dark:#066070;
+  --bg:#F3F6F8; --card:#FFFFFF; --ink:#122130; --muted:#5C7387; --line:#DCE5EC;
+  --amber:#C97A1E; --rose:#B23A3A; --green:#227A5B; --violet:#7C5CBF;
+  --shadow: 0 1px 3px rgba(11,33,56,.08), 0 6px 20px rgba(11,33,56,.06);
+  --shadow-lg: 0 4px 12px rgba(11,33,56,.10), 0 20px 50px rgba(11,33,56,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:14px; line-height:1.55;
+  min-height:100vh;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  background:linear-gradient(135deg,var(--navy) 0%, var(--navy2) 100%);
+  color:#fff; padding:18px 28px;
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  border-bottom:3px solid var(--teal); position:sticky; top:0; z-index:50;
+  box-shadow:0 2px 14px rgba(0,0,0,.25);
+}
+.brand{display:flex; align-items:center; gap:12px}
+.brand .avatar{
+  width:42px; height:42px; border-radius:50%;
+  background:linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:16px; color:#fff;
+  border:2px solid rgba(255,255,255,.3);
+  font-family:'IBM Plex Sans',sans-serif;
+}
+.brand h1{
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:16px; font-weight:700; margin:0; color:#fff; line-height:1.2;
+}
+.brand h1 small{display:block; font-size:11px; color:var(--teal-light); font-weight:500; margin-top:2px; letter-spacing:.4px}
+.topbar-actions{margin-left:auto; display:flex; gap:8px; align-items:center}
+.btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 14px; border-radius:7px; border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08); color:#fff; font-size:12.5px; font-weight:600;
+  cursor:pointer; text-decoration:none; font-family:inherit; transition:all .12s;
+}
+.btn:hover{background:rgba(255,255,255,.18)}
+.btn.primary{background:var(--teal); border-color:var(--teal)}
+.btn.primary:hover{background:var(--teal-dark); border-color:var(--teal-dark)}
+.btn.amber{background:var(--amber); border-color:var(--amber); color:#fff}
+
+/* ===== STATS STRIP ===== */
+.stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px; padding:24px 28px 0; max-width:1200px; margin:0 auto;
+}
+.stat-card{
+  background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:14px 18px; box-shadow:var(--shadow);
+}
+.stat-card .n{font-size:24px; font-weight:800; color:var(--navy); font-family:'IBM Plex Sans',sans-serif; line-height:1}
+.stat-card .l{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:4px; font-weight:600}
+.stat-card.accent .n{color:var(--teal-dark)}
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrap{
+  max-width:1200px; margin:18px auto 0; padding:0 28px;
+}
+.progress-track{
+  height:8px; background:#E5EAF0; border-radius:4px; overflow:hidden; position:relative;
+}
+.progress-fill{
+  height:100%; background:linear-gradient(90deg, var(--teal) 0%, var(--teal-light) 100%);
+  width:0%; transition:width .3s ease;
+}
+.progress-label{
+  display:flex; justify-content:space-between; font-size:11.5px;
+  color:var(--muted); margin-top:6px; font-weight:600;
+}
+
+/* ===== CATEGORY TABS ===== */
+.cat-tabs{
+  max-width:1200px; margin:20px auto 0; padding:0 28px;
+  display:flex; flex-wrap:wrap; gap:8px;
+}
+.cat-tab{
+  padding:8px 16px; border-radius:20px;
+  background:var(--card); border:1px solid var(--line);
+  font-size:12.5px; font-weight:600; color:var(--muted);
+  cursor:pointer; transition:all .12s;
+}
+.cat-tab:hover{border-color:var(--teal-light); color:var(--teal-dark)}
+.cat-tab.active{
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.cat-tab .count{
+  display:inline-block; margin-left:6px;
+  background:rgba(0,0,0,.08); padding:1px 8px; border-radius:10px;
+  font-size:11px;
+}
+.cat-tab.active .count{background:rgba(255,255,255,.25)}
+
+/* ===== MAIN CONTENT ===== */
+.content{
+  max-width:1200px; margin:0 auto; padding:24px 28px 60px;
+}
+.category{margin-bottom:36px}
+.category-header{
+  display:flex; align-items:center; gap:12px; margin-bottom:14px;
+  padding-bottom:10px; border-bottom:2px solid var(--line);
+}
+.category-icon{
+  width:36px; height:36px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; color:#fff; font-weight:700;
+}
+.cat-icon-1{background:var(--teal)}
+.cat-icon-2{background:var(--amber)}
+.cat-icon-3{background:var(--rose)}
+.cat-icon-4{background:var(--violet)}
+.cat-icon-5{background:var(--green)}
+.cat-icon-6{background:#2E6E8E}
+.cat-icon-7{background:#8E44AD}
+
+.category-title{font-family:'IBM Plex Sans',sans-serif; font-size:18px; font-weight:700; color:var(--navy); margin:0}
+.category-desc{font-size:12px; color:var(--muted); margin-top:2px}
+
+/* ===== Q&A CARDS ===== */
+.qa{
+  background:var(--card); border:1px solid var(--line); border-radius:10px;
+  margin-bottom:10px; box-shadow:var(--shadow);
+  transition:box-shadow .15s, transform .15s;
+  overflow:hidden;
+}
+.qa:hover{box-shadow:var(--shadow-lg)}
+.qa.studied{border-left:4px solid var(--green)}
+.qa-question{
+  padding:14px 18px; cursor:pointer; user-select:none;
+  display:flex; align-items:flex-start; gap:14px;
+  transition:background .12s;
+}
+.qa-question:hover{background:#FAFCFE}
+.q-num{
+  flex:0 0 32px; height:32px; border-radius:50%;
+  background:var(--bg); color:var(--teal-dark);
+  font-weight:700; font-size:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'IBM Plex Mono',monospace;
+}
+.qa-text{
+  flex:1; font-size:14px; font-weight:600; color:var(--ink); line-height:1.45;
+}
+.qa-meta{
+  display:flex; align-items:center; gap:10px;
+  flex:0 0 auto; color:var(--muted); font-size:11px;
+}
+.qa-meta .difficulty{
+  padding:2px 8px; border-radius:10px; font-weight:600; font-size:10px;
+  text-transform:uppercase; letter-spacing:.5px;
+}
+.diff-easy{background:rgba(34,122,91,.10); color:var(--green)}
+.diff-medium{background:rgba(201,122,30,.12); color:var(--amber)}
+.diff-hard{background:rgba(178,58,58,.10); color:var(--rose)}
+
+.qa-toggle{
+  flex:0 0 24px; height:24px; border-radius:50%;
+  background:var(--bg); color:var(--teal-dark);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:16px; transition:transform .25s;
+}
+.qa.open .qa-toggle{transform:rotate(45deg); background:var(--teal); color:#fff}
+
+.qa-answer{
+  padding:0 18px 16px 64px; max-height:0; overflow:hidden;
+  color:#3a4256; font-size:13.5px; line-height:1.65;
+  transition:max-height .35s ease, padding .35s ease;
+}
+.qa.open .qa-answer{max-height:2000px; padding:0 18px 16px 64px}
+.qa-answer p{margin:0 0 10px}
+.qa-answer p:last-child{margin-bottom:0}
+.qa-answer strong{color:var(--navy)}
+.qa-answer code{
+  background:#F0F3F7; padding:1px 6px; border-radius:3px;
+  font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--rose);
+}
+.qa-answer .tip{
+  background:rgba(8,145,168,.06); border-left:3px solid var(--teal);
+  padding:10px 14px; border-radius:0 6px 6px 0;
+  margin:12px 0; font-size:13px;
+}
+.qa-answer .tip b{color:var(--teal-dark); font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px; letter-spacing:.5px; text-transform:uppercase; display:block; margin-bottom:4px;}
+
+.qa-actions{
+  padding:8px 18px 14px 64px; display:flex; gap:8px;
+  max-height:0; overflow:hidden; transition:max-height .35s, padding .35s;
+}
+.qa.open .qa-actions{max-height:60px; padding:8px 18px 14px 64px}
+.qa-mini-btn{
+  font-size:11px; padding:4px 12px; border-radius:14px;
+  background:var(--bg); border:1px solid var(--line); color:var(--muted);
+  cursor:pointer; font-weight:600;
+}
+.qa-mini-btn:hover{background:var(--teal); color:#fff; border-color:var(--teal)}
+.qa-mini-btn.active{background:var(--green); color:#fff; border-color:var(--green)}
+
+/* ===== INTRO BANNER ===== */
+.intro-banner{
+  background:linear-gradient(135deg, #0B2138 0%, #12314F 100%);
+  color:#fff; padding:28px 32px; margin:0 28px 24px;
+  border-radius:14px; max-width:1200px; margin:18px auto 24px;
+  border-left:4px solid var(--teal);
+  position:relative; overflow:hidden;
+}
+.intro-banner::after{
+  content:""; position:absolute; top:-50%; right:-10%;
+  width:400px; height:400px;
+  background:radial-gradient(circle, rgba(79,209,222,.12), transparent 70%);
+  pointer-events:none;
+}
+.intro-banner h2{
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:22px; margin:0 0 8px; font-weight:700; color:#fff;
+}
+.intro-banner p{margin:0; color:#c7cfe6; font-size:13.5px; max-width:780px; line-height:1.6}
+.intro-banner .quick-tips{
+  display:flex; flex-wrap:wrap; gap:14px; margin-top:14px;
+  font-size:11.5px; color:#9fb0d6;
+}
+.intro-banner .quick-tips span{
+  display:inline-flex; align-items:center; gap:5px;
+}
+.intro-banner .quick-tips .kbd{
+  display:inline-block; padding:1px 6px; border-radius:4px;
+  background:rgba(255,255,255,.10); color:#DCE9F1;
+  font-family:'IBM Plex Mono',monospace; font-size:10.5px;
+  border:1px solid rgba(255,255,255,.15);
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  text-align:center; padding:24px;
+  font-size:11.5px; color:var(--muted);
+  border-top:1px solid var(--line);
+  background:var(--card); margin-top:30px;
+}
+
+@media (max-width:780px){
+  .topbar{padding:14px 16px}
+  .stats, .progress-wrap, .cat-tabs, .content{padding-left:14px; padding-right:14px}
+  .intro-banner{margin:14px; padding:20px}
+  .qa-answer, .qa-actions{padding-left:18px !important}
+  .qa.open .qa-answer, .qa.open .qa-actions{padding-left:18px !important}
+  .qa-question{padding:12px 14px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="avatar">AE</div>
+    <h1>Senior Chemist Interview Simulation<br><small style="display:block;margin-top:6px;font-weight:500">Ali Essam Eldein · 5 Years Experience · QA/QC</small></h1>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" id="expandAllBtn">↕ Expand All</button>
+    <button class="btn" id="collapseAllBtn">⊟ Collapse All</button>
+    <button class="btn amber" id="resetBtn">↺ Reset Progress</button>
+    <button class="btn primary" onclick="window.print()">🖨 Print</button>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-card"><div class="n" id="statTotal">35</div><div class="l">Total Questions</div></div>
+  <div class="stat-card accent"><div class="n" id="statStudied">0</div><div class="l">Studied</div></div>
+  <div class="stat-card"><div class="n" id="statOpen">0</div><div class="l">Open Now</div></div>
+  <div class="stat-card"><div class="n" id="statCats">7</div><div class="l">Categories</div></div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label">
+    <span>Interview readiness</span>
+    <span id="progressPct">0%</span>
+  </div>
+</div>
+
+<div class="cat-tabs" id="catTabs"></div>
+
+<div class="intro-banner">
+  <h2>🎯 Interview Mode — 5 Years Experience</h2>
+  <p>This is a realistic interview simulation for a Senior QA/QC Chemist position. Questions span the full career arc from your CV: <b>pharma (Ateco)</b>, <b>sugar refining (USCE Savola)</b>, and <b>soap/oil QC (IFFCO)</b>, plus ISO 9001 internal auditing, GMP/GLP, and behavioral rounds. Click any question to reveal the answer — use the "Studied" button to track your prep.</p>
+  <div class="quick-tips">
+    <span><span class="kbd">Click</span> question to reveal answer</span>
+    <span><span class="kbd">★ Studied</span> tracks your prep</span>
+    <span><span class="kbd">Tab</span> filter by category</span>
+    <span><span class="kbd">🖨</span> print clean version</span>
+  </div>
+</div>
+
+<div class="content" id="qaContainer"></div>
+
+<div class="footer">
+  Generated from <b>Chemist_Ali_Essam.pdf</b> + IFFCO Soap/Oil QC + USCE Savola Sugar QC + Ateco Pharma QC standards + ISO 9001:2015 + general chemistry references.
+  <br>Last updated: 2026-10-02 · All answers are realistic, based on actual industry practice.
+</div>
+
+<script>
+const QA = [
+  /* ============================================================
+     CATEGORY 1 — Personal / Intro (5)
+     ============================================================ */
+  {cat:1, diff:'easy', q:"Tell me about yourself — walk me through your career.",
+   a:`<p><strong>Situation:</strong> Graduated from Suez University, Chemistry Department (2016–2021, grade: Good).</p>
+<p><strong>Career arc:</strong></p>
+<ul>
+<li><strong>2022–2023:</strong> QC Chemist at <strong>Ateco Pharma Egypt</strong> — finished products analysis per SOP, reagent prep/standardization, UV/Vis, Polarimeter, AAS, balances, water analysis (pH, conductivity, TOC, chlorine, nitrates, total hardness).</li>
+<li><strong>2023–2024:</strong> QC Chemist at <strong>USCE (Savola Group)</strong> — sugar refining from raw sugar through melting, clarification, GAC color removal, evaporation, to white sugar. Polarimetry, Brix, conductivity ash, turbidity, reducing sugar.</li>
+<li><strong>2024–Present:</strong> QA/QC Chemist at <strong>IFFCO Egypt</strong> — soap QC (TFM, Free Alkali, FFA, IV, Moisture, Glycerine, Color) + GC-FID + raw-material inspection + QA supervision of the SAP system.</li>
+</ul>
+<p><strong>Course:</strong> ISO 9001:2015 QMS — Internal Auditor (certified).</p>
+<p class="tip"><b>Tip</b> Keep it under 90 seconds. Start with current role, walk back chronologically, end with why you're sitting here.</p>`},
+
+  {cat:1, diff:'easy', q:"Why chemistry? Why this industry?",
+   a:`<p>"I graduated with a Chemistry degree from Suez University, and I genuinely enjoy the work — there's something satisfying about a method that works because the chemistry is right, not because someone told you so. I started in pharma because it's the strictest QC environment, then moved to food (sugar refining), and now I'm in soap/oil fats at IFFCO. Each switch gave me a different toolkit: pharma taught me GMP discipline, sugar taught me process control, and soap/oil fats is where the analytical chemistry gets interesting — iodine value, saponification, fatty-acid profiles."</p>
+<p class="tip"><b>Tip</b> Show genuine curiosity. The interviewer is testing whether you'll stay 3 years or 6 months.</p>`},
+
+  {cat:1, diff:'easy', q:"What motivates you in your work?",
+   a:`<p>"Solving problems that have a real number behind them. When a method goes OOS, I want to find the root cause — was it the instrument, the sample, the calculation, or the actual material? I like that the answer is in the data, not in a debate."</p>
+<p>Secondary drivers: working with modern instrumentation (GC-FID, AAS, UV/Vis), the documentation discipline that pharma taught me, and the variety — IFFCO alone has soap, oil, glycerine, raw-material inspection.</p>`},
+
+  {cat:1, diff:'easy', q:"Where do you see yourself in 5 years?",
+   a:`<p>"In a senior QC role, or transitioning into QA leadership. I already have my ISO 9001 Internal Auditor certificate, and I'd like to add Lead Auditor + ISO 17025 next. Long-term, I see myself leading a QC team — the Ateco and USCE roles gave me the technical breadth, IFFCO is giving me the cross-functional QA exposure (SAP supervision, supplier inspection)."</p>
+<p class="tip"><b>Tip</b> Tie your 5-year plan to the company's growth path. Don't say "your competitor."</p>`},
+
+  {cat:1, diff:'medium', q:"Why should we hire you over other candidates?",
+   a:`<p>Three concrete things: <strong>(1)</strong> I've worked the three QC environments that matter — pharma, food, and chemical — so I won't need 6 months to learn your documentation style. <strong>(2)</strong> I already have ISO 9001 Internal Auditor, so I can participate in internal audits from week one. <strong>(3)</strong> I'm not just QC — at IFFCO I also supervise the SAP system for product safety, which means I understand the link between lab data and business systems.</p>`},
+
+  /* ============================================================
+     CATEGORY 2 — Soap / Oil-Fat QC (8)
+     ============================================================ */
+  {cat:2, diff:'medium', q:"What is TFM (Total Fatty Matter)? Why does it matter?",
+   a:`<p><strong>TFM</strong> is the total fatty-acid content of soap, expressed as a percentage. It's the single most important quality number for a laundry/toilet bar — consumers and regulators both use it as the headline grade.</p>
+<p><strong>Principle:</strong> The soap is decomposed with a known excess of standard mineral acid (HCl or H₂SO₄) in hot conditions, converting the fatty-acid salts back to free fatty acids. The liberated fatty acids are then extracted with petroleum ether (or similar), the solvent is evaporated, and the residue is weighed.</p>
+<p><strong>Typical TFM grades:</strong></p>
+<ul>
+<li>Grade 1: ≥ 76%</li>
+<li>Grade 2: ≥ 70%</li>
+<li>Grade 3: ≥ 60%</li>
+</ul>
+<p class="tip"><b>IFFCO context</b> If TFM comes back below grade, the first suspect is always the saponification step — either short reaction time, low lye concentration, or a fat blend that's too rich in unsaponifiables. Re-test with a fresh sample to rule out lab error before you escalate to production.</p>`},
+
+  {cat:2, diff:'medium', q:"How do you determine Free Alkalinity (Free Caustic) in soap?",
+   a:`<p><strong>Principle:</strong> Dissolve the soap in hot, neutralized 96% ethanol. Free caustic alkali (NaOH or KOH) is titrated with standardized HCl in alcohol, using phenolphthalein as indicator — titrate until the pink just <em>disappears</em>.</p>
+<p><strong>Formula:</strong></p>
+<p><code>Free Alkali (as % NaOH) = (V × N × 4) / W</code></p>
+<p>Where V = titre volume, N = normality of HCl, W = sample weight in g, 4 = equivalent weight of NaOH / 10.</p>
+<p><strong>Typical spec:</strong> ≤ 0.05% (laundry soap) to ≤ 0.1% (toilet soap) — depends on grade.</p>
+<p><strong>Critical:</strong> The ethanol must be neutralized to phenolphthalein endpoint <em>before</em> dissolving the sample, otherwise free fatty acids in the soap will react with the titrant and give a falsely high result.</p>`},
+
+  {cat:2, diff:'easy', q:"FFA vs. Free Alkali — what's the difference?",
+   a:`<p>Opposite sides of the same chemistry:</p>
+<ul>
+<li><strong>Free Alkali</strong> = excess <em>unreacted lye</em> (NaOH/KOH) — the soap was made with too much alkali. Direction: titrate with <em>acid</em>, endpoint = pink disappears.</li>
+<li><strong>FFA (Free Fatty Acid)</strong> = fatty acids that aren't saponified — the soap is "under-alkalized." Direction: titrate with <em>NaOH</em>, endpoint = pink appears.</li>
+</ul>
+<p>High Free Alkali + low FFA = oversaponified. Low Free Alkali + high FFA = undersaponified. Both are defects, but they point to different process problems.</p>`},
+
+  {cat:2, diff:'medium', q:"Explain the Iodine Value (IV) test and what it tells you.",
+   a:`<p><strong>IV</strong> = grams of I₂ absorbed per 100 g of oil/fat. It's a measure of <em>unsaturation</em> — the more C=C double bonds, the higher the IV.</p>
+<p><strong>Method (Wijs):</strong></p>
+<ol>
+<li>Dissolve ~0.2–0.5 g oil in CCl₄ or chloroform.</li>
+<li>Add 25 mL Wijs solution (ICl in acetic acid) — iodine monochloride adds across the double bonds.</li>
+<li>Stand 30 min in the dark (Wijs is light-sensitive).</li>
+<li>Add KI + water → unreacted ICl liberates I₂.</li>
+<li>Titrate liberated I₂ with standardized Na₂S₂O₃ (starch indicator) until blue disappears.</li>
+<li>Run a blank in parallel.</li>
+</ol>
+<p><code>IV = (B − S) × N × 12.69 / W</code></p>
+<p><strong>What it tells you:</strong> higher IV = more unsaturated = softer soap, prone to rancidity. Lower IV = more saturated = harder bar, better lather stability but less soluble in cold water.</p>
+<p class="tip"><b>IFFCO spec range</b> for PKOL is 22–28. Palm Oil runs 50–55, Stearine 32–38. If a batch comes back outside the range, suspect fat-blend mis-proportioning, not the method (re-test first, then investigate).</p>`},
+
+  {cat:2, diff:'medium', q:"Walk me through a Karl Fischer moisture determination.",
+   a:`<p><strong>KF</strong> is the gold standard for trace water (ppm to % levels). The reaction:</p>
+<p><code>I₂ + SO₂ + 2 H₂O → 2 HI + H₂SO₄</code></p>
+<p><strong>Two forms:</strong></p>
+<ul>
+<li><strong>Volumetric KF</strong> — sample is injected into methanol + I₂/SO₂/imidazole reagent; water reacts quantitatively; titre volume is converted via the titer. Range: 100 ppm – 100%.</li>
+<li><strong>Coulometric KF</strong> — I₂ is generated electrolytically; 1 mole e⁻ = 0.5 mole I₂ = 0.5 mole H₂O. Most sensitive (down to 1 ppm). Used for glycerine, solvents, trace moisture.</li>
+</ul>
+<p><strong>At IFFCO:</strong> glycerine concentration is measured by KF for moisture content (water dilutes the glycerine). For oils/fats, volumetric KF with oven attachment (sample heated, water vapor carried into the titration cell by dry N₂).</p>
+<p class="tip"><b>Common error</b> — the cell over-titrates ("drift") if the septum leaks or the reagent is exhausted. Always check drift before AND after the sample injection.</p>`},
+
+  {cat:2, diff:'medium', q:"What is Saponification Value (SV)? How do you measure it?",
+   a:`<p><strong>SV</strong> = mg KOH required to saponify 1 g of fat/oil. It's inversely related to the average molecular weight of the fatty acids — shorter-chain fatty acids (like in PKOL) need more KOH per gram.</p>
+<p><strong>Method:</strong></p>
+<ol>
+<li>Weigh ~1–2 g oil into a flask.</li>
+<li>Add 25 mL of 0.5 N alcoholic KOH (known excess).</li>
+<li>Reflux 1 hour (saponification completes).</li>
+<li>Cool, add phenolphthalein, back-titrate excess KOH with 0.5 N HCl.</li>
+<li>Blank in parallel (no sample).</li>
+</ol>
+<p><code>SV = (B − S) × N × 56.1 / W</code></p>
+<p><strong>Typical:</strong> PKOL ~230–254 (high — short-chain), Palm Oil ~195–205, Stearine ~195–210.</p>`},
+
+  {cat:2, diff:'hard', q:"An out-of-specification (OOS) result just came back. What do you do?",
+   a:`<p><strong>Step 1 — Confirm it's real.</strong> Don't act on a single number. Re-prepare and re-test the same sample first. Check the instrument (calibration, system suitability, blanks), reagents (fresh standard?), and the analyst (any deviation from SOP during the run?). If the retest passes within spec, document both and report.</p>
+<p><strong>Step 2 — If it confirms OOS</strong>, raise a deviation / lab investigation. Investigate in phases:</p>
+<ul>
+<li><strong>Phase 1a — Lab error</strong>: instrument, method, calculation, sample prep.</li>
+<li><strong>Phase 1b — Sampling error</strong>: was the sample representative? Check the sampling point, the sampler, the sample container.</li>
+<li><strong>Phase 2 — Manufacturing cause</strong>: investigate the batch record, raw-material COAs, process parameters, any in-process deviations.</li>
+</ul>
+<p><strong>Step 3 — Quarantine the batch</strong> pending investigation. Don't release.</p>
+<p><strong>Step 4 — CAPA</strong>: root cause → corrective action → preventive action. Document everything.</p>
+<p class="tip"><b>IFFCO/Ateco</b> the lab investigation must be closed before any batch decision is made. Never overwrite a confirmed OOS with a passing retest without documenting the investigation.</p>`},
+
+  {cat:2, diff:'medium', q:"What is EDTA used for in soap analysis?",
+   a:`<p><strong>EDTA</strong> (ethylenediaminetetraacetic acid) is a chelating agent. In soap QC, it's used in two ways:</p>
+<ol>
+<li><strong>Hardness testing</strong> — EDTA titration with Eriochrome Black T indicator measures total hardness (Ca²⁺ + Mg²⁺) in process water. Soap-making water should be soft; high hardness causes scum and reduces cleaning power.</li>
+<li><strong>Metal content in fats/oils</strong> — trace iron and copper catalyze oxidation (rancidity). EDTA-based methods or ICP quantify these trace metals.</li>
+</ol>
+<p>The chloride test (Mohr method, AgNO₃ + K₂CrO₄ indicator) is a separate parameter — it measures salt content in the soap, which affects lather and processing.</p>`},
+
+  /* ============================================================
+     CATEGORY 3 — Sugar Industry (5)
+     ============================================================ */
+  {cat:3, diff:'easy', q:"What is Brix? How is it measured?",
+   a:`<p><strong>Brix (°Bx)</strong> = % sucrose by mass in a solution, measured by <em>refractive index</em> at 20 °C (or with temperature compensation). 1 °Bx ≈ 1% sucrose.</p>
+<p><strong>Instruments:</strong> bench refractometer (lab) or in-line process Brix meter (mounted in the evaporator).</p>
+<p><strong>At USCE Savola:</strong> Brix is monitored at multiple stages — syrup Brix (post-evaporation, ~65–70 °Bx), massecuite Brix (~92 °Bx at strike), and final molasses Brix. Calibration is done daily with distilled water (0 °Bx) and a known sucrose standard (e.g., 50 °Bx).</p>`},
+
+  {cat:3, diff:'medium', q:"Walk me through the sugar refining process from raw sugar to white sugar.",
+   a:`<p>From USCE Savola, the typical flow:</p>
+<ol>
+<li><strong>Melting (Affination)</strong> — raw sugar is dissolved in hot water + steam to ~65 °Bx. The wash separates the surface molasses film from the crystals.</li>
+<li><strong>Clarification</strong> — lime (Ca(OH)₂) + CO₂ (carbonatation) precipitates impurities as calcium carbonate. Phosphatation can be used instead in some refineries.</li>
+<li><strong>Filtration</strong> — mud (precipitated impurities) is filtered out.</li>
+<li><strong>GAC (Granular Activated Carbon) decolorization</strong> — color bodies are adsorbed onto carbon columns. This is what brings ICUMSA down to white-sugar spec.</li>
+<li><strong>Evaporation</strong> — multi-effect evaporators concentrate the clarified syrup from ~15 °Bx to ~70 °Bx.</li>
+<li><strong>Crystallization (Vacuum Pans)</strong> — controlled seeding and boiling grows the white sugar crystals.</li>
+<li><strong>Centrifugation</strong> — crystals separated from mother liquor (molasses).</li>
+<li><strong>Drying & Storage</strong> — fluidized-bed dryer brings moisture to < 0.1%.</li>
+</ol>`},
+
+  {cat:3, diff:'medium', q:"What is ICUMSA and how is sugar color measured?",
+   a:`<p><strong>ICUMSA</strong> (International Commission for Uniform Methods of Sugar Analysis) is the international body that standardizes sugar testing. <strong>ICUMSA color</strong> is the absorbance of a sugar solution at 420 nm, filtered through a 0.45 µm membrane, expressed in ICUMSA units.</p>
+<p><strong>Method (ICUMSA GS2/3-10):</strong></p>
+<ol>
+<li>Dissolve a known weight of sugar in distilled water (e.g., 50 g in 100 mL).</li>
+<li>Filter through 0.45 µm membrane.</li>
+<li>Measure absorbance at 420 nm against distilled water blank.</li>
+</ol>
+<p><code>ICUMSA = (1000 × A × b) / (c × ρ)</code></p>
+<p>Where A = absorbance, b = cell path (cm), c = concentration (g/mL), ρ = refractive index correction.</p>
+<p><strong>Spec:</strong> refined white sugar typically ≤ 50 ICUMSA; premium grades ≤ 25.</p>`},
+
+  {cat:3, diff:'medium', q:"How do you calibrate a polarimeter for sugar analysis?",
+   a:`<p><strong>Polarimetry</strong> measures optical rotation — sucrose rotates plane-polarized light to the right (+66.5° at 20 °C in a 1 dm tube at 1 g/mL).</p>
+<p><strong>Calibration procedure (daily, before samples):</strong></p>
+<ol>
+<li>Power on, allow 15–30 min warm-up (sodium lamp or LED).</li>
+<li>Zero with distilled water in the polarimeter tube (length depends on instrument, typically 100 or 200 mm).</li>
+<li>Verify with a quartz plate of known rotation (e.g., +50°Z) OR a sucrose standard (26 g sucrose / 100 mL solution = +34.62°Z at 20 °C, sodium D line).</li>
+<li>Read the value at the correct temperature (20 °C standard; some instruments have automatic temperature compensation).</li>
+</ol>
+<p><strong>At USCE:</strong> the polarimeter was calibrated twice per shift with a quartz plate, and once per day with a freshly prepared sucrose solution.</p>`},
+
+  {cat:3, diff:'medium', q:"What is conductivity ash and why does it matter?",
+   a:`<p><strong>Conductivity ash</strong> is an estimate of the mineral (ash) content of sugar, measured <em>indirectly</em> via electrical conductivity of a sugar solution.</p>
+<p><strong>Why indirect?</strong> Direct ashing destroys ~30 g of sugar per test. The conductivity method uses ~1 g of sugar dissolved in water; the dissolved electrolytes conduct current proportional to their concentration.</p>
+<p><strong>Spec:</strong> refined white sugar typically ≤ 0.04% conductivity ash. Higher ash → more residual minerals → potential processing problems (scale in evaporators, color carry-through, off-flavors).</p>
+<p><strong>At USCE:</strong> this was a release-test for both raw and finished sugar.</p>`},
+
+  /* ============================================================
+     CATEGORY 4 — Pharmaceutical QC (5)
+     ============================================================ */
+  {cat:4, diff:'medium', q:"How do you standardize 0.1 N NaOH against potassium hydrogen phthalate (KHP)?",
+   a:`<p><strong>KHP</strong> (potassium hydrogen phthalate) is the primary standard for NaOH standardization — it's a stable, non-hygroscopic solid with a known equivalent weight (204.22 g/eq).</p>
+<p><strong>Procedure:</strong></p>
+<ol>
+<li>Dry KHP at 110 °C for 2 hours, cool in desiccator.</li>
+<li>Weigh ~0.2–0.25 g KHP accurately (4 decimal places).</li>
+<li>Dissolve in 50 mL CO₂-free distilled water.</li>
+<li>Add 2–3 drops phenolphthalein.</li>
+<li>Titrate with 0.1 N NaOH to first permanent pink (persists 30 s).</li>
+</ol>
+<p><code>N (NaOH) = (W × 1000) / (V × 204.22)</code></p>
+<p><strong>Where W = KHP weight (g), V = titre (mL).</strong></p>
+<p><strong>Acceptance:</strong> factor between 0.98–1.02 (or per SOP). If outside, re-standardize and don't use the solution for assays.</p>
+<p class="tip"><b>Critical:</b> CO₂ from the air turns NaOH into Na₂CO₃ → lower effective normality. Always use CO₂-free water (boiled and cooled, or freshly degassed) and keep the NaOH bottle tightly closed with a soda-lime tube.</p>`},
+
+  {cat:4, diff:'easy', q:"Accuracy vs. Precision — what's the difference?",
+   a:`<p><strong>Accuracy</strong> = how close your measurement is to the <em>true</em> value.</p>
+<p><strong>Precision</strong> = how close repeated measurements are to <em>each other</em>.</p>
+<p>You can be precise without being accurate (systematic error — instrument mis-calibrated), but you can't be accurate without at least some precision.</p>
+<p><strong>Industry examples:</strong></p>
+<ul>
+<li>An assay that's 99.8, 99.7, 99.9 (avg 99.8) for a 100% pure standard → accurate AND precise.</li>
+<li>97.2, 101.5, 98.9, 99.3, 100.1 (avg 99.4) → precise (low spread) and reasonably accurate.</li>
+<li>85.3, 110.7, 92.1, 105.6, 95.8 (avg 97.9) → NOT precise (high spread), and inaccurate.</li>
+</ul>
+<p>ICH Q2(R1/R2) requires both. Accuracy is checked by spiking recovery at 80/100/120% levels; precision is checked by repeatability (same day, same analyst) and intermediate precision (different days/analysts/instruments).</p>`},
+
+  {cat:4, diff:'medium', q:"How do you perform water analysis for pharma use?",
+   a:`<p>At Ateco, we tested purified water and water for injection (WFI) for:</p>
+<ul>
+<li><strong>pH</strong> (5.0–7.0 for purified) — calibrated daily with pH 4, 7, 10 buffers.</li>
+<li><strong>Conductivity</strong> — must meet USP <645> stage 1/2/3 (≤ 1.3 µS/cm at 25 °C for stage 1).</li>
+<li><strong>TOC (Total Organic Carbon)</strong> — ≤ 500 ppb for purified water. Combustion + NDIR detection (or wet oxidation + conductivity).</li>
+<li><strong>Total hardness</strong> — EDTA titration; should be near zero.</li>
+<li><strong>Chlorine residual</strong> — DPD colorimetric or amperometric; for incoming feed water.</li>
+<li><strong>Nitrates</strong> — UV spectrophotometry at 220 nm (or 220–275 nm ratio).</li>
+</ul>
+<p>USP-grade waters have defined specifications — if any test fails, the water system is out of service until investigation closes.</p>`},
+
+  {cat:4, diff:'medium', q:"Explain system suitability in UV/Vis or HPLC.",
+   a:`<p><strong>System suitability</strong> is a check that the instrument + column + method + analyst are working together to produce acceptable results. It's run <em>before</em> every sample batch, not just at method validation.</p>
+<p><strong>Typical parameters:</strong></p>
+<ul>
+<li><strong>Tailing factor (T)</strong> ≤ 2.0 (USP) — peak symmetry.</li>
+<li><strong>Theoretical plates (N)</strong> > 2000 (HPLC) — column efficiency.</li>
+<li><strong>%RSD of replicate injections</strong> ≤ 1.0–2.0% — precision.</li>
+<li><strong>Resolution (Rs)</strong> > 2.0 between critical peak pairs.</li>
+<li><strong>Retention time (tR)</strong> within ± 2% of the standard.</li>
+</ul>
+<p>If any parameter fails, you don't inject samples — you troubleshoot and re-run. The result is documented in the analytical run sheet.</p>`},
+
+  {cat:4, diff:'medium', q:"What is LOD and LOQ? How do you determine them?",
+   a:`<p><strong>LOD</strong> (Limit of Detection) = lowest amount of analyte that can be <em>detected</em> but not necessarily quantified.</p>
+<p><strong>LOQ</strong> (Limit of Quantification) = lowest amount that can be quantified with acceptable precision and accuracy (typically ±20% RSD and 80–120% recovery).</p>
+<p><strong>Three ICH-accepted approaches:</strong></p>
+<ol>
+<li><strong>Visual evaluation</strong> — minimum detectable level.</li>
+<li><strong>Signal-to-noise</strong> — S/N ≥ 3 for LOD, ≥ 10 for LOQ.</li>
+<li><strong>Based on SD of response + slope</strong>:
+<ul>
+<li>LOD = 3.3 × σ / S</li>
+<li>LOQ = 10 × σ / S</li>
+</ul>
+where σ = SD of the regression intercept (or SD of blank), S = slope of calibration curve.</li>
+</ol>
+<p>For instrumental methods (HPLC, GC), S/N is the most common.</p>`},
+
+  /* ============================================================
+     CATEGORY 5 — GMP / Quality Systems (5)
+     ============================================================ */
+  {cat:5, diff:'easy', q:"What is GMP?",
+   a:`<p><strong>GMP</strong> (Good Manufacturing Practice) is the regulatory framework that ensures pharmaceutical, food, and cosmetic products are consistently produced and controlled to quality standards appropriate to their intended use.</p>
+<p>Key principles:</p>
+<ul>
+<li>Clearly defined processes, documented in SOPs.</li>
+<li>Qualified and calibrated equipment.</li>
+<li>Trained and qualified personnel.</li>
+<li>Documented evidence of every critical activity (batch records, logbooks).</li>
+<li>Strong change control and deviation handling.</li>
+<li>Self-inspection and continuous improvement.</li>
+</ul>
+<p>Regulatory bodies: FDA (US, 21 CFR 210/211), EMA (EU EudraLex Vol 4), WHO, EDQM, and local authorities (EDA in Egypt).</p>`},
+
+  {cat:5, diff:'easy', q:"What's the difference between QC and QA?",
+   a:`<p><strong>QC</strong> (Quality Control) = the lab/testing function — running tests, generating data, releasing or rejecting based on specifications.</p>
+<p><strong>QA</strong> (Quality Assurance) = the system function — SOPs, change control, deviations, CAPA, internal audits, supplier qualification, training, validation, document control.</p>
+<p>QC <em>tests</em>. QA <em>ensures the testing system itself</em> is working.</p>
+<p>At IFFCO, my role spans both — I do QC testing (TFM, IV, FFA, etc.) and I also supervise the SAP system for product safety (a QA function). They're inseparable in a working lab.</p>`},
+
+  {cat:5, diff:'medium', q:"Explain the documentation hierarchy in pharma.",
+   a:`<p>From top to bottom:</p>
+<ul>
+<li><strong>Validation Master Plan (VMP)</strong> — overall strategy for the site.</li>
+<li><strong>Quality Manual</strong> — site's quality policy and organization.</li>
+<li><strong>Site Master File (SMF)</strong> — required by EU GMP, summarizes the site.</li>
+<li><strong>Standard Operating Procedures (SOPs)</strong> — how to do a task (e.g., "SOP for HPLC analysis of paracetamol").</li>
+<li><strong>Standard Testing Procedures (STPs)</strong> — how to run a specific test method (more detailed than SOPs).</li>
+<li><strong>Specifications</strong> — acceptance criteria (e.g., "Assay: 95.0–105.0%").</li>
+<li><strong>Batch Manufacturing Record (BMR)</strong> — the executed record for a specific batch.</li>
+<li><strong>Batch Packaging Record (BPR)</strong> — packaging-specific record.</li>
+<li><strong>Logbooks</strong> — equipment usage, calibration, cleaning.</li>
+</ul>
+<p>Every document has a revision number, an effective date, and an approval signature.</p>`},
+
+  {cat:5, diff:'medium', q:"What is a deviation in GMP?",
+   a:`<p>A <strong>deviation</strong> is any departure from approved instructions or specifications. It includes:</p>
+<ul>
+<li>Planned deviation — anticipated, requested before the activity (e.g., temporary equipment use beyond validated range).</li>
+<li>Unplanned deviation — unexpected (e.g., power loss, equipment malfunction, OOS result, missed sampling time).</li>
+</ul>
+<p><strong>Process:</strong></p>
+<ol>
+<li>Detect and contain the deviation immediately.</li>
+<li>Raise a deviation report within 24 hours (or per SOP).</li>
+<li>Classify (critical / major / minor).</li>
+<li>Investigate root cause (5-Why, fishbone, or similar).</li>
+<li>Define corrective + preventive action (CAPA).</li>
+<li>QA approval and closure.</li>
+</ol>
+<p>Deviations must be closed within a defined timeline (typically 30 days for non-critical, 60 for critical).</p>`},
+
+  {cat:5, diff:'medium', q:"What is CAPA? Give a real example.",
+   a:`<p><strong>CAPA</strong> (Corrective and Preventive Action) is the output of an investigation:</p>
+<ul>
+<li><strong>Corrective action</strong> = fix the immediate problem.</li>
+<li><strong>Preventive action</strong> = stop it happening again (different batches, different lines, different sites).</li>
+</ul>
+<p><strong>Example:</strong> Karl Fischer moisture result on glycerine came back 0.42% (spec ≤ 0.30%).</p>
+<ul>
+<li>Investigation: KF instrument drift check showed the cell was contaminated. Reagent was 2 weeks old (typical life 4 weeks). Sample was re-run on a fresh reagent → result 0.18% (in spec).</li>
+<li><strong>Corrective:</strong> re-test the batch, release if pass, document the original OOS as invalidated with reason.</li>
+<li><strong>Preventive:</strong> reduce KF reagent change interval from 4 weeks to 3 weeks; add a daily drift check (was weekly); train analyst on early signs of cell contamination (slow endpoint, persistent drift > 30 µg/min).</li>
+</ul>
+<p>Effectiveness check: 90 days post-CAPA, no repeat KF OOS on glycerine → CAPA closed.</p>`},
+
+  /* ============================================================
+     CATEGORY 6 — ISO 9001 / Auditing (4)
+     ============================================================ */
+  {cat:6, diff:'easy', q:"What are the 7 quality management principles?",
+   a:`<p>From ISO 9000:2015 (referenced by ISO 9001):</p>
+<ol>
+<li><strong>Customer focus</strong></li>
+<li><strong>Leadership</strong></li>
+<li><strong>Engagement of people</strong></li>
+<li><strong>Process approach</strong></li>
+<li><strong>Improvement</strong></li>
+<li><strong>Evidence-based decision making</strong></li>
+<li><strong>Relationship management</strong></li>
+</ol>
+<p class="tip"><b>ISO 9001:2026 update:</b> A new principle — <strong>quality culture</strong> and ethical behaviour — is now embedded, particularly under leadership (Clause 5). Worth mentioning if asked about the 2026 edition.</p>`},
+
+  {cat:6, diff:'medium', q:"What's the difference between a non-conformance and an observation in an internal audit?",
+   a:`<p><strong>Non-conformance (NC)</strong> = a failure to meet a requirement. Sub-types:</p>
+<ul>
+<li><strong>Major NC</strong> — systemic failure, no effective control, or absence of a required process. Can result in suspension of certification.</li>
+<li><strong>Minor NC</strong> — isolated incident; the requirement is met but a single breakdown occurred.</li>
+</ul>
+<p><strong>Observation</strong> = not a failure, but a risk that <em>could</em> become one if not addressed. Audit findings of "concern" or "opportunity for improvement."</p>
+<p>Example: A missing signature on a single batch record = minor NC. <em>No</em> batch records signed = major NC. A seal that is hard to read but legible = observation.</p>`},
+
+  {cat:6, diff:'easy', q:"Explain the PDCA cycle in plain English.",
+   a:`<p><strong>PDCA</strong> = Plan-Do-Check-Act (Deming cycle).</p>
+<ul>
+<li><strong>Plan</strong> — identify the problem, analyze root cause, design a solution, set measurable goals.</li>
+<li><strong>Do</strong> — implement the solution, ideally on a small scale first (pilot).</li>
+<li><strong>Check</strong> — measure the results against the goals. Did it work? Compare to baseline.</li>
+<li><strong>Act</strong> — if it worked, standardize (update SOP, training, training records). If not, iterate or try a different solution.</li>
+</ul>
+<p>Then the cycle repeats. This is the engine of continual improvement (Clause 10 of ISO 9001).</p>
+<p class="tip"><b>Pro tip:</b> when answering, give a real PDCA example from your own work — e.g., a yield improvement, a defect reduction, an OOS investigation. Generic PDCA explanations sound textbook; specific ones sound like a working professional.</p>`},
+
+  {cat:6, diff:'medium', q:"What are the main changes in ISO 9001:2026 vs 2015?",
+   a:`<p>From the official Foreword (six main changes):</p>
+<ol>
+<li><strong>Clause 3 — Core terms in the standard.</strong> Limited number of QMS terms now in Clause 3 itself; ISO 9000 remains the normative reference.</li>
+<li><strong>Quality culture & ethical behaviour</strong> (Clauses 5, 7.1.4, 7.3). Explicit leadership responsibility for fostering an ethical, quality-driven culture.</li>
+<li><strong>Separation of risks vs opportunities</strong> (Clause 6.1). Risks and opportunities get distinct treatment, not a combined list.</li>
+<li><strong>Strengthened management of change</strong> (Clauses 6.3, 8.5.6, 8.2.4). Documented intent, impact, resources, post-change verification.</li>
+<li><strong>Enhanced Annex A</strong> — authoritative interpretation source, no new requirements.</li>
+<li><strong>Removal of Annex B</strong> — references moved to Annex A and the ISO/TC 176 website.</li>
+</ol>
+<p class="tip"><b>Hint:</b> the site you built has a dedicated "ISO 9001:2026 Updates" tab on the ISO 9001 page — you can reference it directly during the interview.</p>`},
+
+  /* ============================================================
+     CATEGORY 7 — Behavioral / Situational (3)
+     ============================================================ */
+  {cat:7, diff:'medium', q:"Tell me about a time you solved a problem under pressure.",
+   a:`<p>Use the <strong>STAR</strong> format (Situation, Task, Action, Result):</p>
+<p><strong>Example from USCE Savola:</strong></p>
+<p><strong>Situation:</strong> During a night shift, the polarimeter started returning inconsistent readings — 5 consecutive samples showed wild swings (± 0.3°Z between reads of the same solution). Production was waiting on Brix/polarimetry data to start the next evaporation cycle.</p>
+<p><strong>Task:</strong> Get reliable data within 30 minutes or escalate a process shutdown.</p>
+<p><strong>Action:</strong> (1) Verified the solution — re-prepared from the same sample, no change. (2) Suspected lamp drift — checked the lamp hours (was at end-of-life per spec). (3) Swapped in the spare lamp, re-calibrated with quartz plate, verified with sucrose standard. (4) Re-ran the 5 samples — all within ± 0.05°Z.</p>
+<p><strong>Result:</strong> Process restarted within 22 minutes. Wrote up the lamp failure as an equipment logbook entry, raised a preventive replacement schedule (every 2000 hours instead of failure-based).</p>
+<p class="tip"><b>Tip</b> Always include the preventive lesson — interviewers want to see that you don't just fix the immediate problem.</p>`},
+
+  {cat:7, diff:'medium', q:"You suspect a colleague falsified a result. What do you do?",
+   a:`<p><strong>You do not confront the colleague directly first.</strong></p>
+<ol>
+<li><strong>Document your concern</strong> in writing (date, time, what you observed, supporting evidence — e.g., logbook entries, instrument data).</li>
+<li><strong>Raise to your direct supervisor</strong> (or QA Manager / Lab Head if supervisor is involved).</li>
+<li><strong>Cooperate with the investigation</strong> — provide your evidence factually.</li>
+<li><strong>Maintain confidentiality</strong> — don't gossip with other colleagues.</li>
+</ol>
+<p>Data integrity is the single most serious issue in pharma and food QC. Falsification is a terminating offense and a regulatory red flag. The site must investigate, escalate to QA, and if confirmed, notify regulators (FDA Form 483 follow-up, EMA inspection, local authority).</p>
+<p class="tip"><b>MHRA / FDA Data Integrity guidance (2018 / 2015):</b> "ALCOA+" — Attributable, Legible, Contemporaneous, Original, Accurate, plus Complete, Consistent, Enduring, Available. Falsification breaks every one.</p>`},
+
+  {cat:7, diff:'easy', q:"What's your biggest professional weakness?",
+   a:`<p>Honest, fixable, and shown how you're working on it:</p>
+<p><strong>"Public speaking / presenting to large groups.</strong> My work is largely individual — running samples, writing reports. When I have to present results or SOP changes to a cross-functional audience, I get nervous. So I've been volunteering for the monthly lab huddle updates and asking my supervisor for feedback on my slides. It hasn't turned me into a TED speaker, but the last one was noticeably smoother than the first."</p>
+<p class="tip"><b>Don't say:</b> "I'm a perfectionist" (cliché) or "I work too hard" (bragging). Pick a real, narrow, improvable skill.</p>`},
+];
+
+/* ============================================================
+   CATEGORY METADATA
+   ============================================================ */
+const CATEGORIES = {
+  1: {title:'Personal & Intro', icon:'👤', cls:'cat-icon-1', desc:'Tell-me-about-yourself, motivation, career plan'},
+  2: {title:'Soap / Oil-Fat QC', icon:'🧼', cls:'cat-icon-2', desc:'TFM, IV, FFA, Free Alkali, Moisture — your daily work at IFFCO'},
+  3: {title:'Sugar Industry QC', icon:'🍬', cls:'cat-icon-3', desc:'Brix, ICUMSA, polarimetry, conductivity ash — USCE Savola era'},
+  4: {title:'Pharmaceutical QC', icon:'💊', cls:'cat-icon-4', desc:'Reagent standardization, LOD/LOQ, system suitability, water — Ateco era'},
+  5: {title:'GMP / Quality Systems', icon:'✓', cls:'cat-icon-5', desc:'GMP, QA vs QC, deviations, CAPA, documentation hierarchy'},
+  6: {title:'ISO 9001 / Auditing', icon:'📋', cls:'cat-icon-6', desc:'7 principles, NC vs observation, PDCA, 2026 changes'},
+  7: {title:'Behavioral / Situational', icon:'🧠', cls:'cat-icon-7', desc:'Problem-solving, ethics, integrity, communication'},
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const STORAGE_KEY = 'interview_progress_v1';
+const state = {
+  studied: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')),
+};
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderTabs(){
+  const wrap = document.getElementById('catTabs');
+  wrap.innerHTML = `<button class="cat-tab active" data-cat="all">All <span class="count">${QA.length}</span></button>`;
+  Object.keys(CATEGORIES).forEach(k => {
+    const c = CATEGORIES[k];
+    const cnt = QA.filter(q => q.cat == k).length;
+    wrap.innerHTML += `<button class="cat-tab" data-cat="${k}">${c.icon} ${c.title} <span class="count">${cnt}</span></button>`;
+  });
+  wrap.querySelectorAll('.cat-tab').forEach(b => {
+    b.addEventListener('click', () => {
+      wrap.querySelectorAll('.cat-tab').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderQA(b.dataset.cat);
+    });
+  });
+}
+
+function renderQA(filter='all'){
+  const wrap = document.getElementById('qaContainer');
+  wrap.innerHTML = '';
+  const grouped = {};
+  QA.forEach((q, i) => {
+    if (filter !== 'all' && q.cat != filter) return;
+    if (!grouped[q.cat]) grouped[q.cat] = [];
+    grouped[q.cat].push({...q, idx:i});
+  });
+  Object.keys(grouped).sort().forEach(k => {
+    const c = CATEGORIES[k];
+    const items = grouped[k];
+    const sec = document.createElement('section');
+    sec.className = 'category';
+    sec.innerHTML = `
+      <div class="category-header">
+        <div class="category-icon ${c.cls}">${c.icon}</div>
+        <div>
+          <h3 class="category-title">${c.title}</h3>
+          <div class="category-desc">${c.desc}</div>
+        </div>
+      </div>`;
+    items.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'qa' + (state.studied.has(q.idx) ? ' studied' : '');
+      card.dataset.idx = q.idx;
+      card.innerHTML = `
+        <div class="qa-question">
+          <div class="q-num">${String(q.idx+1).padStart(2,'0')}</div>
+          <div class="qa-text">${q.q}</div>
+          <div class="qa-meta">
+            <span class="difficulty diff-${q.diff}">${q.diff}</span>
+            <span class="qa-toggle">+</span>
+          </div>
+        </div>
+        <div class="qa-answer">${q.a}</div>
+        <div class="qa-actions">
+          <button class="qa-mini-btn ${state.studied.has(q.idx)?'active':''}" data-act="study">${state.studied.has(q.idx)?'✓ Studied':'★ Mark studied'}</button>
+          <button class="qa-mini-btn" data-act="print">🖨 Print this Q</button>
+        </div>`;
+      sec.appendChild(card);
+    });
+    wrap.appendChild(sec);
+  });
+  attachQAEvents();
+  updateStats();
+}
+
+function attachQAEvents(){
+  document.querySelectorAll('.qa').forEach(card => {
+    const idx = +card.dataset.idx;
+    card.querySelector('.qa-question').addEventListener('click', e => {
+      if (e.target.closest('.qa-mini-btn')) return;
+      card.classList.toggle('open');
+      updateStats();
+    });
+    card.querySelector('[data-act="study"]').addEventListener('click', e => {
+      e.stopPropagation();
+      if (state.studied.has(idx)) state.studied.delete(idx);
+      else state.studied.add(idx);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.studied]));
+      card.classList.toggle('studied');
+      const btn = card.querySelector('[data-act="study"]');
+      btn.classList.toggle('active');
+      btn.textContent = state.studied.has(idx) ? '✓ Studied' : '★ Mark studied';
+      updateStats();
+    });
+    card.querySelector('[data-act="print"]').addEventListener('click', e => {
+      e.stopPropagation();
+      const q = QA[idx];
+      const w = window.open('', '_blank');
+      w.document.write(`<title>${q.q}</title><style>body{font-family:Inter,sans-serif;padding:30px;max-width:800px;margin:0 auto;line-height:1.6}h1{color:#0B2138;border-bottom:3px solid #0891A8;padding-bottom:10px}strong{color:#0B2138}</style><h1>${q.q}</h1>${q.a}`);
+      w.document.close(); w.print();
+    });
+  });
+}
+
+function updateStats(){
+  const studied = state.studied.size;
+  const open = document.querySelectorAll('.qa.open').length;
+  document.getElementById('statStudied').textContent = studied;
+  document.getElementById('statOpen').textContent = open;
+  const pct = Math.round((studied / QA.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+document.getElementById('expandAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.qa').forEach(c => c.classList.add('open'));
+  updateStats();
+});
+document.getElementById('collapseAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.qa').forEach(c => c.classList.remove('open'));
+  updateStats();
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('Reset all studied progress?')) return;
+  state.studied.clear();
+  localStorage.removeItem(STORAGE_KEY);
+  document.querySelectorAll('.qa.studied').forEach(c => c.classList.remove('studied'));
+  document.querySelectorAll('[data-act="study"]').forEach(b => { b.classList.remove('active'); b.textContent = '★ Mark studied'; });
+  updateStats();
+});
+
+renderTabs();
+renderQA();
+updateStats();
+<\/script>
+<style id="nbp-css">
+#nbp{position:fixed;right:16px;bottom:16px;z-index:2147483000;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5}
+#nbp-btn{width:54px;height:54px;border-radius:50%;border:none;background:#0891A8;color:#fff;font-size:23px;cursor:pointer;box-shadow:0 6px 20px rgba(11,33,56,.28);display:flex;align-items:center;justify-content:center}
+#nbp-btn:hover{background:#066070}
+#nbp-panel{position:absolute;right:0;bottom:66px;width:min(390px,calc(100vw - 32px));max-height:min(72vh,580px);background:#fff;color:#122130;border:1px solid #DCE5EC;border-radius:14px;box-shadow:0 12px 44px rgba(11,33,56,.30);display:flex;flex-direction:column;overflow:hidden;text-align:left;direction:ltr}
+#nbp-panel[hidden]{display:none}
+.nbp-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0B2138;color:#fff;flex:0 0 auto}
+.nbp-hd b{font-size:13.5px;font-weight:700}
+.nbp-hd .sp{flex:1}
+.nbp-hd button{background:none;border:none;color:#9FB6C6;font-size:20px;cursor:pointer;line-height:1;padding:0 2px}
+.nbp-body{padding:10px 12px 14px;overflow:auto}
+#nbp-au{width:100%;margin:0 0 8px}
+.nbp-spd{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.nbp-spd em{font-style:normal;color:#5C7387;font-size:12px;margin-right:2px}
+.nbp-spd button{border:1px solid #0891A8;background:#fff;color:#0891A8;border-radius:7px;padding:3px 7px;font-size:12.5px;cursor:pointer}
+.nbp-spd button.on{background:#0891A8;color:#fff}
+#nbp-txt{font-size:13.5px;color:#122130}
+#nbp-txt span{cursor:pointer;border-radius:4px;transition:background-color .25s}
+#nbp-txt span.on{background:#ffe27a;box-shadow:0 0 0 2px #ffe27a}
+</style>
+<div id="nbp">
+  <button id="nbp-btn" type="button" aria-label="Audio guide">🎧</button>
+  <div id="nbp-panel" hidden>
+    <div class="nbp-hd"><b>Audio guide</b><span class="sp"></span><button id="nbp-x" type="button" aria-label="Close">×</button></div>
+    <div class="nbp-body">
+      <audio id="nbp-au" controls preload="metadata" src="../audio/05.mp3"></audio>
+      <div class="nbp-spd"><em>Speed</em><button type="button" data-r="0.75">0.75x</button><button type="button" data-r="1">1x</button><button type="button" data-r="1.25">1.25x</button><button type="button" data-r="1.5">1.5x</button><button type="button" data-r="1.75">1.75x</button><button type="button" data-r="2">2x</button></div>
+      <div id="nbp-txt">
+<p style="margin:0 0 10px"><span>This page is the interview simulation.</span> <span>Thirty five questions across seven categories: personal, soap and oil fat QC, sugar QC, pharmaceutical QC, GMP, ISO 9001, and behavioural.</span> <span>The answers are drawn from your own CV, from IFFCO, Savola and Ateco, and from the standard references behind each question.</span></p>
+<p style="margin:0 0 10px"><span>It runs like a real interview.</span> <span>You see the question first, and you answer it out loud before you reveal the model answer.</span> <span>That order matters: reading an answer feels like learning, but saying your own answer first is what actually prepares you.</span></p>
+<p style="margin:0 0 10px"><span>Each question is tagged by category and difficulty, so you can filter to one category, or work through all of them in order.</span> <span>Mark a question as studied when you can answer it without the model answer, and the counter at the top shows how far through you are.</span></p>
+<p style="margin:0 0 10px"><span>The best way to use it: one category per session, out loud, no notes.</span> <span>Then come back to the marked questions two days later.</span> <span>If you can still answer them cold, they are yours.</span> <span>The page saves your progress, so you always pick up where you left off.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="nbp-js">(function(){
+var p=document.getElementById('nbp-panel'),b=document.getElementById('nbp-btn'),x=document.getElementById('nbp-x'),a=document.getElementById('nbp-au'),box=document.getElementById('nbp-txt');
+if(!p||!a)return;
+b.addEventListener('click',function(){p.hidden=!p.hidden;});
+x.addEventListener('click',function(){p.hidden=true;});
+var els=[].slice.call(box.querySelectorAll('[data-s]')),starts=els.map(function(e){return parseFloat(e.dataset.s)}),cur=-1;
+function pick(t){var lo=0,hi=starts.length-1,r=-1;while(lo<=hi){var m=(lo+hi)>>1;if(starts[m]<=t+0.06){r=m;lo=m+1}else{hi=m-1}}return r}
+function set(i){if(i===cur)return;if(cur>=0){els[cur].classList.remove('on')}cur=i;if(i<0)return;var el=els[i];el.classList.add('on');var r=el.getBoundingClientRect(),pr=p.getBoundingClientRect();if(r.top<pr.top+40||r.bottom>pr.bottom-10){el.scrollIntoView({block:'center',behavior:'smooth'})}}
+a.addEventListener('timeupdate',function(){set(pick(a.currentTime))});
+a.addEventListener('seeked',function(){set(pick(a.currentTime))});
+a.addEventListener('ratechange',function(){setTimeout(function(){set(pick(a.currentTime))},30)});
+els.forEach(function(el){el.addEventListener('click',function(){var t=parseFloat(el.dataset.s);if(isNaN(t))return;a.currentTime=Math.max(0,t-0.15);if(a.paused)a.play().catch(function(){});set(pick(a.currentTime))})});
+var bs=document.querySelectorAll('.nbp-spd button');
+function mark(r){for(var i=0;i<bs.length;i++){bs[i].className=(parseFloat(bs[i].dataset.r)===r)?'on':''}}
+for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){a.playbackRate=parseFloat(this.dataset.r);mark(a.playbackRate)})}
+mark(a.playbackRate);
+})();</script>
+</body>
+</html>
