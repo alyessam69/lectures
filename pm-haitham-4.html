@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المشروعات - هيثم القط (الجزء ٤ من ٦)</title>
+<style>
+  :root{--ink:#1b2430;--mut:#5c6b7a;--line:#dfe5ec;--acc:#0d6b5f;--bg:#f6f8fa;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 14px 60px}
+  header.top{background:linear-gradient(135deg,#0d6b5f,#134e48);color:#fff;border-radius:16px;padding:22px 18px}
+  header.top h1{margin:0 0 8px;font-size:24px;line-height:1.5}
+  header.top p{margin:0;color:#d7e8e4;font-size:14px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .stats span{background:rgba(255,255,255,.14);border-radius:20px;padding:4px 12px;font-size:13px}
+  .player{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .plabel{font-size:13px;color:var(--mut);margin-bottom:8px}
+  audio{width:100%}
+  .note{background:#fff8e6;border:1px solid #f0dca8;color:#6b4e00;border-radius:12px;padding:10px 14px;font-size:14px;margin:14px 0}
+  h2.sec{font-size:19px;margin:26px 0 10px;border-right:4px solid var(--acc);padding-right:10px}
+  ul.toc{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  ul.toc li{border-bottom:1px solid var(--line)}
+  ul.toc li:last-child{border-bottom:0}
+  ul.toc a{display:flex;gap:10px;align-items:center;padding:11px 14px;color:var(--ink);text-decoration:none;font-size:15px}
+  ul.toc a:hover{background:#eef6f4}
+  .num{background:#e7f1ef;color:var(--acc);border-radius:8px;min-width:28px;text-align:center;font-size:13px;padding:2px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin:14px 0}
+  .chead{display:flex;gap:10px;align-items:flex-start}
+  .badge{background:var(--acc);color:#fff;border-radius:9px;font-size:13px;padding:2px 9px;margin-top:6px;flex:none}
+  .card h3{margin:0;font-size:17px;line-height:1.6}
+  .meta{color:var(--mut);font-size:12px;margin:4px 0 8px}
+  .sum{margin:6px 0 10px;font-size:15px}
+  ol.points{margin:0;padding-right:20px;font-size:15px}
+  ol.points li{margin:5px 0}
+  a.yt{display:inline-block;margin-top:12px;background:#e7f1ef;color:var(--acc);border:1px solid #c9e0db;border-radius:10px;padding:7px 14px;font-size:13px;text-decoration:none}
+  a.yt:hover{background:#d8ebe7}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body><div style="padding:8px 14px;background:#fff;font-family:sans-serif;direction:rtl"><a href="index.html">← كل المحاضرات</a></div>
+<div class="wrap">
+<header class="top">
+  <h1>إدارة المشروعات - هيثم القط (الجزء ٤ من ٦)</h1>
+  <p>شرح كامل بالعربي للفيديوهات ٦١ إلى ٨٠ من بلاي ليست إدارة المشروعات</p>
+  <div class="stats"><span>20 فيديو</span><span>137 دقيقة</span><span>الصفحة 4 من 6</span></div>
+</header>
+<div class="player"><div class="plabel">الشرح الصوتي الكامل للصفحة</div><audio preload="metadata" controls  src="https://drive.usercontent.google.com/download?id=1Xcr-PkhDcOCYUqmTE_4lX881vo0bIazi&export=download"></audio><div class="spd" dir="rtl" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-family:inherit"><span>السرعة:</span><button type="button" data-r="0.75" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">0.75x</button><button type="button" data-r="1" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1x</button><button type="button" data-r="1.25" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.25x</button><button type="button" data-r="1.5" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.5x</button><button type="button" data-r="1.75" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.75x</button><button type="button" data-r="2" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">2x</button></div></div>
+<div class="note">ده الجزء الرابع من ٦ أجزاء. كل فيديو هنا متلخص من صوته الأصلي لأن القناة مفيهاش كابشن، والملخص بيقول اللي الفيديو بيقوله من غير إضافة.</div>
+<h2 class="sec">المحتويات</h2>
+<ul class="toc">
+<li><a href="#v1"><span class="num">1</span>ترشيحات لشهادة محترف ادارة المشروعات PMP</a></li>
+<li><a href="#v2"><span class="num">2</span>المشكلة الأكبر فى اى مشروع</a></li>
+<li><a href="#v3"><span class="num">3</span>ادارة عملية التصميمات فى المشاريع</a></li>
+<li><a href="#v4"><span class="num">4</span>أمتى الاضافة على نطاق المشروع يكون مطلوب ؟</a></li>
+<li><a href="#v5"><span class="num">5</span>المسؤولية المشتركة عن نجاح أو فشل المشروع</a></li>
+<li><a href="#v6"><span class="num">6</span>طبيعة المشروعات تعقدت لاسباب</a></li>
+<li><a href="#v7"><span class="num">7</span>ملف المشروع و أول لقطة فى البداية</a></li>
+<li><a href="#v8"><span class="num">8</span>مكونات عقد المشروع</a></li>
+<li><a href="#v9"><span class="num">9</span>costing classes تصنيف مراحل تسعير المشروع</a></li>
+<li><a href="#v10"><span class="num">10</span>مهارة التفاوض و مدير المشروع</a></li>
+<li><a href="#v11"><span class="num">11</span>أشهر طريقة للضغط عليك فى التفاوض &quot; التثبيت &quot;</a></li>
+<li><a href="#v12"><span class="num">12</span>الاربع مراحل لأى مشروع</a></li>
+<li><a href="#v13"><span class="num">13</span>و أنت بتتفاوض لازم تسأل كتير</a></li>
+<li><a href="#v14"><span class="num">14</span>أسلوب تأثير على البشر</a></li>
+<li><a href="#v15"><span class="num">15</span>مبالغ الطوارئ فى ميزانية المشروع</a></li>
+<li><a href="#v16"><span class="num">16</span>خطوات التفاوض الخمسة, لو عرفتهم هتعمل فرق كبير</a></li>
+<li><a href="#v17"><span class="num">17</span>جودة المشروع ليها ثمن لازم يندفع</a></li>
+<li><a href="#v18"><span class="num">18</span>مقاييس و مؤشرات الموارد البشرية فى المشروع</a></li>
+<li><a href="#v19"><span class="num">19</span>لا تقع فى هذه الاخطاء اثناء تقييم البشر</a></li>
+<li><a href="#v20"><span class="num">20</span>التواصل فى المشروع له أصول</a></li>
+</ul>
+<h2 class="sec">الفيديوهات</h2>
+
+<section class="card" id="v1">
+  <div class="chead"><span class="badge">1</span><h3>ترشيحات لشهادة محترف ادارة المشروعات PMP</h3></div>
+  <div class="meta">مدة الفيديو 2:12</div>
+  <p class="sum">ترشيحات لشهادة PMP: إزاي تذاكرها وإيه اللي هيفيدك فعلاً.</p>
+  <ol class="points"><li>أكتر تلات أسئلة بتجيله عن الـ PMP، وأولها: رشح لي مركز بيدي كورس.</li>
+<li>هو معندهوش ترشيحات: أخد PMP سنة 2005 في كورس، والكورس ما فادوش كتير.</li>
+<li>وجهة نظره: دراسة PMP مش محتاجة كورس، خدها وذاكرها بنفسك.</li>
+<li>القراية مش ممتعة بس اقرا الكتاب قراية سريعة الأول عشان تتعرف على الموضوع، وخلي معاك آخر نسخة من كتاب ريتا لأنه ممتاز.</li>
+<li>الشهادة مش هتخليك مدير مشروع شاطر، هي درجة سلم تبني عليها حاجات كتير بعدها.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=clBlcyDZcW4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v2">
+  <div class="chead"><span class="badge">2</span><h3>المشكلة الأكبر فى اى مشروع</h3></div>
+  <div class="meta">مدة الفيديو 4:59</div>
+  <p class="sum">المشكلة الأكبر في أي مشروع: الكاش فلو (التدفق النقدي).</p>
+  <ol class="points"><li>المستحيل الرابع: إنك تعمل كاش فلو مظبوط للمشروع، لأن ده أصعب حاجة في أي مشروع.</li>
+<li>الكاش فلو هو الفلوس اللي بتطلع منك (كاش أوت) للموردين والسبلايرز والشغل في الموقع، والفلوس اللي بتجيلك من العميل (كاش إن) في صورة فواتير ومستخلصات.</li>
+<li>في بداية المشروع مديرك بيطلب منك كاش فلو، وده بيبقى شغل متعب جداً.</li>
+<li>الهدف الواقعي إنك تقلل الضرر الواقع من التدفق النقدي المطلوب من المشروع، لأن ضبطه بالكامل صعب.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=vGfhULmhUgA" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v3">
+  <div class="chead"><span class="badge">3</span><h3>ادارة عملية التصميمات فى المشاريع</h3></div>
+  <div class="meta">مدة الفيديو 5:32</div>
+  <p class="sum">إدارة عملية التصميمات في المشاريع اللي بتحتاج مواصفات عالمية عالية.</p>
+  <ol class="points"><li>في مشاريع القطاع والبتروكيميكالز بتستلم مواصفات بآلاف الصفحات، وملتزم بمعايير زي ISO وANSI وASTM وJIS الياباني.</li>
+<li>الحالة المثالية إن التيم بتاعك (كهرباء وميكانيكا وبروسيس وأوتوميشن) فاهم الكلام ده كله وبيطلع رسومات وحسابات على أساسه.</li>
+<li>بس دي مش الحالة اللي هتلاقيها دايماً، فمدير المشروع بيتعامل مع الموضوع بطرق مختلفة.</li>
+<li>الفيديو بيعرض أربع طرق للتعامل مع شغل الديزاين، ولكل طريقة مميزات وعيوب وتكاليف.</li>
+<li>القرار بينهم مش سهل ومحتاج إنك تكون عارف تكلفة كل اختيار قبل ما تختار.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=DEQyyvUG3Qw" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v4">
+  <div class="chead"><span class="badge">4</span><h3>أمتى الاضافة على نطاق المشروع يكون مطلوب ؟</h3></div>
+  <div class="meta">مدة الفيديو 4:04</div>
+  <p class="sum">أمتى الإضافة على نطاق المشروع تكون مطلوبة؟ قصة عرض مجاني من مورد، والقرار اللي اتاخد.</p>
+  <ol class="points"><li>قصة: اشتروا معدة مهمة هي أساس المشروع، وبعد أمر التوريد ودفع المقدم، المورد عرض يضيف حاجة مجاناً من غير ما يدفعوا حاجة.</li>
+<li>العرض كان تعديل في كنترول السيستم يخلي المعدة متوصلة بالإنترنت، ويقدر يراقبها من حسابه الرئيسي ويبلغهم لو فيه مشاكل.</li>
+<li>الفريق رفض العرض لأنه كان شاكك في نية المورد.</li>
+<li>الفكرة: مش كل إضافة على النطاق معناها تكلفة زيادة، فيه إضافات بتيجي ببلاش وبتضيف قيمة، والرفض التلقائي ممكن يخسرك القيمة دي.</li>
+<li>الموضوع محتاج إدارة بتبص لقدام وبتحسب مصلحة المشروع، مش بس بتعد الفلوس.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=3hlebOdKGFY" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v5">
+  <div class="chead"><span class="badge">5</span><h3>المسؤولية المشتركة عن نجاح أو فشل المشروع</h3></div>
+  <div class="meta">مدة الفيديو 5:26</div>
+  <p class="sum">المسؤولية المشتركة عن نجاح أو فشل المشروع: مين بيملك الميزانية ومين بيملك التصرف فيها.</p>
+  <ol class="points"><li>السؤال المحوري: مين بيملك ميزانية المشروع؟ العميل بيدفع الفواتير والمستخلصات، والشركة بتاخد الفلوس من العميل وتديها مدير المشروع ينفذ بيها.</li>
+<li>فاللي بيملك الفلوس فعلاً هي إدارة الشركة.</li>
+<li>مدير المشروع والتيم بيملكوا حسن التصرف في الأموال دي، والفرق بين ملكية الفلوس وملكية التصرف فيها هو مفتاح الموضوع.</li>
+<li>لما إدارة الشركة تقرر حاجة في البادجت، المسؤولية بتتوزع على الكل مش على مدير المشروع لوحده.</li>
+<li>وطريقة طلبك للفلوس والموافقات بتفرق في مين بيتحمل المسؤولية.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=FQFSARXFiOY" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v6">
+  <div class="chead"><span class="badge">6</span><h3>طبيعة المشروعات تعقدت لاسباب</h3></div>
+  <div class="meta">مدة الفيديو 8:05</div>
+  <p class="sum">طبيعة المشروعات اتعقدت: المصطلحات الجديدة اللي بتوصف المشاريع النهارده.</p>
+  <ol class="points"><li>فيه مصطلحات كتير بتطلع من الغرب وبنقعد نتكلم فيها، بس المفهوم ده حقيقي ومكمل معانا لأنه بيزنس.</li>
+<li>المفهوم بيوصف إن طبيعة المشاريع بقت معقدة ومش سهل وصفها بالكلمات القديمة.</li>
+<li>لازم تواكب الكلام ده، لأن التغييرات اللي بتحصل في العالم بتأثر على مشروعك شئت أم أبيت.</li>
+<li>فما تخليش عينك في الورق بس، وشوف اللي بيحصل حواليك في العالم.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=oM54uTsp22s" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v7">
+  <div class="chead"><span class="badge">7</span><h3>ملف المشروع و أول لقطة فى البداية</h3></div>
+  <div class="meta">مدة الفيديو 6:38</div>
+  <p class="sum">ملف المشروع وأول لقطة في البداية: ما تبدأش شغل قبل ما تستلم ملف كامل.</p>
+  <ol class="points"><li>أول ما تستلم مشروع لازم تستلم ملف مشروع كامل من اللي درسه واللي باعه للعميل.</li>
+<li>ده ينطبق حتى لو انت ممثل الاستشاري، لأن ناس قبلك اشتغلوا شغل كتير ولازم تعرف تفاصيله.</li>
+<li>ما تبدأش لمجرد إن مديرك بيضغط عليك، قف وقول: في معلومات لازم أعرفها الأول.</li>
+<li>لو بدأت من غير الملف، هتكتشف بعد ما المشروع يمشي إنك ناقصك معلومات، وساعتها انت المسؤول.</li>
+<li>فاهتم بالبدايات واستلم مشروع مظبوط من أول يوم.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=rPjOdMuBRSE" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v8">
+  <div class="chead"><span class="badge">8</span><h3>مكونات عقد المشروع</h3></div>
+  <div class="meta">مدة الفيديو 11:24</div>
+  <p class="sum">إيه اللي جوه عقد المشروع، وليه مدير المشروع لازم يقراه بنفسه.</p>
+  <ol class="points"><li>اتعود تقرا العقد: العقد هو الرابط بينك وبين العميل وانت ملتزم بيه، واوعى تعتمد على إدارة العقود بس.</li>
+<li>أول العقد: اسم المشروع والأطراف ووصف المشروع، والمستندات الملزمة اللي ملحقة بيه زي الرسومات والمواصفات.</li>
+<li>سؤال من الحضور: مفيش شغل من غير عقد، بس ممكن يكون عقد تشغيل وصيانة مش عقد تنفيذ.</li>
+<li>بريك داون الأسعار وشروط الدفع: دفعة مقدمة ومستخلصات وجزء محتجز كضمان، ومكسب المشروع ١٠ لـ١٥% في الآخر.</li>
+<li>غرامات التأخير بحد أقصى ٢.٥ لـ٥% من قيمة العقد، وخطابات الضمان للدفعة المقدمة وضمان الأداء.</li>
+<li>التغييرات: لازم تخطر العميل في مدة محددة وهو يرد، وعقود الفيديك بتنظم ده. الخلاف بيوصل لتحكيم أو محاكم، وإنهاء العقد ووقف الأعمال مكتوبين.</li>
+<li>الضمانات: وارنتي وجرنتي، المباني ضمانها ١٠ سنين، ومحطات المياه المسؤولية على العميل لو شغلها غلط.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=B_FHF0U7mR4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v9">
+  <div class="chead"><span class="badge">9</span><h3>costing classes تصنيف مراحل تسعير المشروع</h3></div>
+  <div class="meta">مدة الفيديو 6:51</div>
+  <p class="sum">تصنيف مراحل تسعير المشروع (Costing Classes): التسعير مش رقم واحد، له درجات دقة.</p>
+  <ol class="points"><li>التسعير له مراحل ودرجات، وفيه منظمة عالمية صنّفت التسعير حسب دقة التقدير اللي انت واصل له.</li>
+<li>التصنيف بيعتمد على الهدف: انت بتعمل التسعير ليه وفي أي مرحلة من المشروع.</li>
+<li>أول كلاس بيجي في الأول خالص لما المالك بيفكر في المشروع بفكرة أساسية، ودقته أقل حاجة.</li>
+<li>الهدف إنك تطلع من كلاس ٢ لكلاس ١، وهو أفضل نوع، لأنه بيبقى مبني على رسومات وجدول كميات وعروض أسعار من موردين وتفاوض معاهم.</li>
+<li>فكل ما تقدمت في المشروع وحصلت معلومات أكتر، تسعيرك بيبقى أدق.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=EfKKdNAU4CU" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v10">
+  <div class="chead"><span class="badge">10</span><h3>مهارة التفاوض و مدير المشروع</h3></div>
+  <div class="meta">مدة الفيديو 8:09</div>
+  <p class="sum">مهارة التفاوض ومدير المشروع: قصة من كتب التفاوض، وثلاثة أرقام لازم تكون معاك.</p>
+  <ol class="points"><li>قصة مدير حملة ثيودور روزفلت: طبع ٣ مليون فلاير فيها صورة روزفلت، وبعدين عرف إن القانون بيمنع استخدام الصورة من غير إذن الاستوديو اللي صورها.</li>
+<li>بس لما فكر بعقل منفتح قدر يخرج من الورطة، وده جوهر مهارة التفاوض.</li>
+<li>لازم يكون معاك تلات أرقام: السعر اللي انت بتأمله، والسعر المنطقي العادل، والسعر اللي تحته تبقى زعلان.</li>
+<li>مثال: لو بعت بـ 100 هتزعل، ولو بـ 120 هتبقى مبسوط، فالرقم 120 مهم جداً في حساباتك.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=lb8Xv5CMzQ0" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v11">
+  <div class="chead"><span class="badge">11</span><h3>أشهر طريقة للضغط عليك فى التفاوض &quot; التثبيت &quot;</h3></div>
+  <div class="meta">مدة الفيديو 5:54</div>
+  <p class="sum">التثبيت (Anchoring): أشهر طريقة للضغط عليك في التفاوض.</p>
+  <ol class="points"><li>الطريقة إن حد يرمي رقم في الأول، وبعد كده كل الكلام بيلف حوالين الرقم ده.</li>
+<li>مثال: حد بيقول البادجت بتاعتي مليون، وانت بادجتك مليون ونص، فالرقم بتاعه بقى هو محور التفاوض كله وفي دماغك.</li>
+<li>الفكرة إن اللي بيرمي الرقم الأول بيحدد مساحة النقاش، وده بيشتغل عليك حتى لو انت عارف إن رقمه مش واقعي.</li>
+<li>ومثال تاني من شركات الطيران: عندها عروض وخصومات مخبية، ولو سألت يقولك هو ده كده، ما يقولش لحد.</li>
+<li>فلما حد يلعب عليك اللعبة دي وتديك رقم، لازم تعرف تواجهه وتتعامل معاه.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=N7jkbqPSEp4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v12">
+  <div class="chead"><span class="badge">12</span><h3>الاربع مراحل لأى مشروع</h3></div>
+  <div class="meta">مدة الفيديو 11:15</div>
+  <p class="sum">الأربع مراحل لأي مشروع: من الفكرة لحد التنفيذ.</p>
+  <ol class="points"><li>أي مشروع بيمشي بمراحل من أول ما يكون فكرة، ولازم تعرف إن ملف المشروع ودراسته عدوا على المراحل دي.</li>
+<li>أول مرحلة: التصميم المفاهيمي، وده لسه فكرة: بنفكر نعمل كومباوند، كام فيلا وكام عمارة وكام شقة، تخطيط مبدئي بيعرّفنا على الفكرة.</li>
+<li>بعد كده بتتدرج المراحل لحد التنفيذ، وكل مرحلة بتزود تفاصيل ودقة.</li>
+<li>سرعة المراحل بتختلف: القطاع الخاص أسرع من الحكومي، ومشروع جوه مصنع قائم بيمشي أسرع من مشروع جديد من الصفر.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=UPOBx3_i_Dw" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v13">
+  <div class="chead"><span class="badge">13</span><h3>و أنت بتتفاوض لازم تسأل كتير</h3></div>
+  <div class="meta">مدة الفيديو 5:03</div>
+  <p class="sum">وانت بتتفاوض لازم تسأل كتير: السياق والعلاقة قبل الأرقام.</p>
+  <ol class="points"><li>قبل ما تتفاوض فكر في السياق: فيه عقود قديمة بينكم؟ فيه شغل قديم؟ انت عايز تحافظ على العميل ده ولا دي مرة واحدة وخلاص؟</li>
+<li>والعلاقة بتحدد أسلوبك: عايز لونج تيرم ريليشن شيب، ولا ون تايم ديل وهتكسب منه وتخلص؟</li>
+<li>الأسئلة بتكشف اللي ورا التصلب: لما تسأل، مشكلة الطرف التاني بتبقى واضحة قدامك.</li>
+<li>وفي كيس ستادي، السؤال هو اللي كشف إن الناس متزمتين ليه، وإن الموضوع ليه حل بسيط خالص.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=RyPbroOpbew" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v14">
+  <div class="chead"><span class="badge">14</span><h3>أسلوب تأثير على البشر</h3></div>
+  <div class="meta">مدة الفيديو 4:51</div>
+  <p class="sum">أسلوب تأثير على البشر: قسّم المكاسب واجمع الخسائر.</p>
+  <ol class="points"><li>الاستراتيجية: في المكاسب والخسارة، لما تيجي تقنع حد، قسم له المكاسب وجمّع له الخسائر.</li>
+<li>مثال: لو لقيت ٢٠ دولار في الشارع مرة واحدة، أو ١٠ دولار النهارده و١٠ بكرة، المبلغ واحد بس سعادتك أكتر في الحالة الأولى.</li>
+<li>فالأخبار الحلوة تقولها واحدة واحدة، وكل مكسب توضحه لوحده.</li>
+<li>والأخبار الوحشة تقولها مرة واحدة وخلاص، لأن تجميعها بيقلل وقعها.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=EuQjOxhxVQw" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v15">
+  <div class="chead"><span class="badge">15</span><h3>مبالغ الطوارئ فى ميزانية المشروع</h3></div>
+  <div class="meta">مدة الفيديو 4:16</div>
+  <p class="sum">مبالغ الطوارئ في ميزانية المشروع: مين بيتحكم فيها وامتى بتستخدم.</p>
+  <ol class="points"><li>فلوس الطوارئ في المشروع بتستخدم على حسب تقدير مدير المشروع، وليه سيطرة عليها.</li>
+<li>بس فيه كمان طوارئ على مستوى إدارة الشركة: هما بيحسبوا جزء في البادجت بيتحكموا فيه هما، وينقذوا بيه المشروع لما يبوظ خالص.</li>
+<li>مدير المشروع ممكن ما يكونش عارف بالمبلغ ده أصلاً، لأنه في إيد الإدارة.</li>
+<li>وفي عوامل خارجية مالهاش علاقة بالمشروع بتأثر على أرقامه، زي تغير سعر الدولار، ومحدش بياخد من ميزانية المشروع علشان يظبطها.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=pWzsEKoyM_U" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v16">
+  <div class="chead"><span class="badge">16</span><h3>خطوات التفاوض الخمسة, لو عرفتهم هتعمل فرق كبير</h3></div>
+  <div class="meta">مدة الفيديو 13:03</div>
+  <p class="sum">شرح لخطوات التفاوض الخمسة بطريقة عملية، وإن التفاوض منطقي لو فكرت فيه صح.</p>
+  <ol class="points"><li>أول سؤال قبل أي تفاوض: إيه البديل بتاعي لو ما اتفقناش؟ (أفضل بديل متاح - BATNA).</li>
+<li>لو ما عرفتش بديلك، انت داخل تفاوض من غير سلطة.</li>
+<li>اسأل أسئلة غير مباشرة كتير عشان تعرف الأرقام اللي في دماغ الطرف التاني.</li>
+<li>قول &quot;أنا بحب أسمع منك الأول&quot; بدل ما تبدأ انت برقم.</li>
+<li>راقب رد فعله على الأرقام: لما يرتاح لرقم يبقى انت قربت من مداه.</li>
+<li>التفاوض مش موهبة، هو منطق وخطوات لو مشيت عليها الموضوع يبقى سهل.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=Mt5XLiXVd88" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v17">
+  <div class="chead"><span class="badge">17</span><h3>جودة المشروع ليها ثمن لازم يندفع</h3></div>
+  <div class="meta">مدة الفيديو 5:01</div>
+  <p class="sum">جودة المشروع ليها ثمن لازم يندفع، والاختيار بين تمن الوقاية وتمن الفشل.</p>
+  <ol class="points"><li>الجودة ليها تمن، والتمن ده بييجي من حاجتين: إنك تطابق متطلبات الجودة، أو إنك ما تطابقهاش.</li>
+<li>لو ما طابقتش، التمن بيبقى أغلى: معدة باظت، شغل اتعاد، شغل اتصحح، مواد اتشرت واترفضت فاترتد.</li>
+<li>فيه فلوس بتتصرف على الوقاية، وفيه فلوس بتتصرف بعد الفشل، والتانية أغلى بكتير.</li>
+<li>ولو المشروع مش شغال ممكن توصل لإجراءات قانونية وقضايا، وده أغلى تمن ممكن تدفعه.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=xiLEH4llVS0" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v18">
+  <div class="chead"><span class="badge">18</span><h3>مقاييس و مؤشرات الموارد البشرية فى المشروع</h3></div>
+  <div class="meta">مدة الفيديو 7:51</div>
+  <p class="sum">مقاييس ومؤشرات الموارد البشرية في المشروع، وإزاي بتأثر عليك كمدير مشروع.</p>
+  <ol class="points"><li>الـ HR بيقيسوا أداء الناس وأداء الشركة وحتى أداء إدارات الشركة.</li>
+<li>مثال على مؤشر الغياب: بيجيبوا عدد أيام الغياب ويقسموه على عدد الموظفين في الأيام اللي المفروض يشتغلوا فيها في الشهر (٢٠ أو ٢٢ أو ٢٥ يوم) ويطلعوا النسبة.</li>
+<li>المؤشرات دي بتبين معدل الغياب ومعدلات تانية بتقيس بيها الإدارات.</li>
+<li>وليه ده يهمك؟ لأن تكلفة العمالة بتتحمل على المشروع، ولو هم عيّنوا لك ناس في مشروعك فتكلفتهم بتأثر على ميزانية مشروعك.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=YTxjCITIIxU" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v19">
+  <div class="chead"><span class="badge">19</span><h3>لا تقع فى هذه الاخطاء اثناء تقييم البشر</h3></div>
+  <div class="meta">مدة الفيديو 6:48</div>
+  <p class="sum">أخطاء التقييم لما بتقيّم الناس، وإزاي تتجنبها.</p>
+  <ol class="points"><li>فيه أخطاء بتحصل أثناء تقييم الناس، ولازم تكون واعي بيها لأنك ممكن تقع فيها من غير ما تحس.</li>
+<li>أشهرها الهالو إفكت (تأثير الهالة): إن انطباع واحد عن الشخص يلون التقييم كله.</li>
+<li>الناس جمعوا الأخطاء دي في قايمة، والوعي بيها هو أول خطوة لتجنبها.</li>
+<li>التقييم لازم يتعمل، بس بطريقة عادلة ومن غير الأخطاء دي.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=sC6kB3R0lD8" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v20">
+  <div class="chead"><span class="badge">20</span><h3>التواصل فى المشروع له أصول</h3></div>
+  <div class="meta">مدة الفيديو 9:49</div>
+  <p class="sum">التواصل في المشروع له أصول: القناة والكلمات والوقت.</p>
+  <ol class="points"><li>فيه تواصل رسمي زي رسالة مكتوبة، وتواصل غير رسمي زي رسالة واتساب، وكل واحد ليه موضعه.</li>
+<li>طريقة كلامك ونبرتك ولغة جسدك بيفرقوا: بتزعق ولا لا، باين عليك غضبان ولا لا.</li>
+<li>الصور والفيديوهات طرق تواصل كمان، وكل طريقة ليها وقت تستخدم فيه.</li>
+<li>اختيار الكلمات بيفرق، ولازم تحدد الميعاد: الحاجة لازم تخلص امتى وبأي شكل.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=jFtKloHJbds" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+<footer>الصفحة دي جزء من سلسلة شروحات إدارة المشروعات لهيثم القط. الفيديوهات الأصلية على يوتيوب، وكل لينك في الكارت بيوديك للفيديو الكامل.</footer>
+</div>
+<script>(function(){var a=document.getElementById('au')||document.querySelector('audio');if(!a)return;var bs=document.querySelectorAll('.spd button');function set(r){a.playbackRate=r;a.defaultPlaybackRate=r;try{a.preservesPitch=true;}catch(e){}bs.forEach(function(b){var on=parseFloat(b.dataset.r)===r;b.style.background=on?'#12355b':'#fff';b.style.color=on?'#fff':'#12355b';});try{sessionStorage.setItem('rate',r)}catch(e){}}bs.forEach(function(b){b.addEventListener('click',function(){set(parseFloat(b.dataset.r))})});var r=1;try{r=parseFloat(sessionStorage.getItem('rate'))||1}catch(e){}set(r);a.addEventListener('loadedmetadata',function(){set(r)});})();</script></body>
+</html>
