@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المشروعات - هيثم القط (الجزء ١ من ٦)</title>
+<style>
+  :root{--ink:#1b2430;--mut:#5c6b7a;--line:#dfe5ec;--acc:#0d6b5f;--bg:#f6f8fa;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 14px 60px}
+  header.top{background:linear-gradient(135deg,#0d6b5f,#134e48);color:#fff;border-radius:16px;padding:22px 18px}
+  header.top h1{margin:0 0 8px;font-size:24px;line-height:1.5}
+  header.top p{margin:0;color:#d7e8e4;font-size:14px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .stats span{background:rgba(255,255,255,.14);border-radius:20px;padding:4px 12px;font-size:13px}
+  .player{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .plabel{font-size:13px;color:var(--mut);margin-bottom:8px}
+  audio{width:100%}
+  .note{background:#fff8e6;border:1px solid #f0dca8;color:#6b4e00;border-radius:12px;padding:10px 14px;font-size:14px;margin:14px 0}
+  h2.sec{font-size:19px;margin:26px 0 10px;border-right:4px solid var(--acc);padding-right:10px}
+  ul.toc{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  ul.toc li{border-bottom:1px solid var(--line)}
+  ul.toc li:last-child{border-bottom:0}
+  ul.toc a{display:flex;gap:10px;align-items:center;padding:11px 14px;color:var(--ink);text-decoration:none;font-size:15px}
+  ul.toc a:hover{background:#eef6f4}
+  .num{background:#e7f1ef;color:var(--acc);border-radius:8px;min-width:28px;text-align:center;font-size:13px;padding:2px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin:14px 0}
+  .chead{display:flex;gap:10px;align-items:flex-start}
+  .badge{background:var(--acc);color:#fff;border-radius:9px;font-size:13px;padding:2px 9px;margin-top:6px;flex:none}
+  .card h3{margin:0;font-size:17px;line-height:1.6}
+  .meta{color:var(--mut);font-size:12px;margin:4px 0 8px}
+  .sum{margin:6px 0 10px;font-size:15px}
+  ol.points{margin:0;padding-right:20px;font-size:15px}
+  ol.points li{margin:5px 0}
+  a.yt{display:inline-block;margin-top:12px;background:#e7f1ef;color:var(--acc);border:1px solid #c9e0db;border-radius:10px;padding:7px 14px;font-size:13px;text-decoration:none}
+  a.yt:hover{background:#d8ebe7}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body><div style="padding:8px 14px;background:#fff;font-family:sans-serif;direction:rtl"><a href="index.html">← كل المحاضرات</a></div>
+<div class="wrap">
+<header class="top">
+  <h1>إدارة المشروعات - هيثم القط (الجزء ١ من ٦)</h1>
+  <p>شرح كامل بالعربي لأول ٢٠ فيديو من بلاي ليست إدارة المشروعات</p>
+  <div class="stats"><span>20 فيديو</span><span>182 دقيقة</span><span>الصفحة 1 من 6</span></div>
+</header>
+<div class="player"><div class="plabel">الشرح الصوتي الكامل للصفحة</div><audio preload="metadata" controls  src="https://drive.usercontent.google.com/download?id=13x1i3gsDo5P9fufIXamz5zvatQp2XP1_&export=download"></audio><div class="spd" dir="rtl" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-family:inherit"><span>السرعة:</span><button type="button" data-r="0.75" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">0.75x</button><button type="button" data-r="1" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1x</button><button type="button" data-r="1.25" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.25x</button><button type="button" data-r="1.5" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.5x</button><button type="button" data-r="1.75" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.75x</button><button type="button" data-r="2" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">2x</button></div></div>
+<div class="note">الصفحة دي أول جزء من ٦ أجزاء للبلاي ليست كلها (١١١ فيديو، حوالي ٢٧ ساعة). كل فيديو هنا متلخص من صوته الأصلي لأن القناة مفيهاش كابشن، والملخص بيقول اللي الفيديو بيقوله بالظبط من غير إضافة.</div>
+<h2 class="sec">المحتويات</h2>
+<ul class="toc">
+<li><a href="#v1"><span class="num">1</span>هل انت تصلح تكون مدير مشروع؟</a></li>
+<li><a href="#v2"><span class="num">2</span>إداره المشروعات - البداية و أول لقطه 1</a></li>
+<li><a href="#v3"><span class="num">3</span>إداره المشروعات - العقود و ازاي تفهم العقد ٢</a></li>
+<li><a href="#v4"><span class="num">4</span>Project management tips 1</a></li>
+<li><a href="#v5"><span class="num">5</span>Project management tips #2 (kick off meeting)</a></li>
+<li><a href="#v6"><span class="num">6</span>Project management tips #3 (statement of work)</a></li>
+<li><a href="#v7"><span class="num">7</span>Project management tips #4 (SMART goals)</a></li>
+<li><a href="#v8"><span class="num">8</span>أهمية محاضر الاجتماع. Minutes of meeting</a></li>
+<li><a href="#v9"><span class="num">9</span>إداره المشروعات - ميزانية المشروع ٣</a></li>
+<li><a href="#v10"><span class="num">10</span>إدارة مشاريع معالجه المياه</a></li>
+<li><a href="#v11"><span class="num">11</span>مدير المشروع و عقلية المفاوض</a></li>
+<li><a href="#v12"><span class="num">12</span>مين ياخد دورات إدارة مشروعات</a></li>
+<li><a href="#v13"><span class="num">13</span>تسليم مشروع من مدير قديم الي مدير جديد</a></li>
+<li><a href="#v14"><span class="num">14</span>مدير المشروع يعمل إيه لو المشروع مالوش أولوية داخل الشركة</a></li>
+<li><a href="#v15"><span class="num">15</span>مدير المشروع و مديرين الإدارات</a></li>
+<li><a href="#v16"><span class="num">16</span>ارجوك انزل الموقع بنفسك</a></li>
+<li><a href="#v17"><span class="num">17</span>التكاليف المخفيه Hidden Cost</a></li>
+<li><a href="#v18"><span class="num">18</span>قياس صحة اداء ادارة المشروع</a></li>
+<li><a href="#v19"><span class="num">19</span>قياس نجاح المشروع</a></li>
+<li><a href="#v20"><span class="num">20</span>الهندسة القيمية</a></li>
+</ul>
+<h2 class="sec">الفيديوهات</h2>
+
+<section class="card" id="v1">
+  <div class="chead"><span class="badge">1</span><h3>هل انت تصلح تكون مدير مشروع؟</h3></div>
+  <div class="meta">مدة الفيديو 8:52</div>
+  <p class="sum">أول فيديو في سلسلة إدارة المشروعات: هيثم بيبدأ يتكلم في مهنته الأساسية من وجهة نظره العملية بعد 20 سنة، وسؤال البداية: هل أي حد يصلح يبقى مدير مشروع؟</p>
+  <ol class="points"><li>الكورسات والتدريب اللي في السوق بتهتم بالجانب الأكاديمي (PMP)، والجانب العملي ناقص.</li>
+<li>السؤال الأول: هل أي شخص يصلح يكون مدير مشروع؟ مش كل الناس تصلح، والمهنة محتاجة مهارات معينة.</li>
+<li>مهارة الكتابة: إيميل واضح وجواب مظبوط - محتاجة تدريب، مش كل الناس بتعرف تعملها.</li>
+<li>مهارة حل المشكلات: كل يوم في المشروع بيقابلك مشكلة، ومحتاج توصل للـ root cause مش تعالج العرض.</li>
+<li>مهارة قيادة الفريق، وإنك تبقى قادر تتعامل مع الناس مش بس مع الأرقام.</li>
+<li>الفيديو بداية سلسلة، وكل فيديو بياخد نقطة واحدة بعمق.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=B-XGPaajeEM" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v2">
+  <div class="chead"><span class="badge">2</span><h3>إداره المشروعات - البداية و أول لقطه 1</h3></div>
+  <div class="meta">مدة الفيديو 11:13</div>
+  <p class="sum">أول فيديو في السلسلة: مقدمة عن إدارة المشروعات من منظور عملي، وإن الشهادة والكتاب مهمين بس التطبيق على الأرض هو الفرق.</p>
+  <ol class="points"><li>اتفقنا إن شهادة PMP ودراسة إدارة المشروعات في الأكاديمية حاجة مهمة، بس المطلوب تذاكرها وتيجي نطبقها على أرض الواقع.</li>
+<li>قصة الخيميائي لباولو كويلو: الكنز في الرحلة، وفكر في المشروع إنه رحلة ليها بداية ونهاية.</li>
+<li>المشروع ممكن يكون شهر أو ست شهور أو سنة أو أكتر، وطول ما انت ماشي خلي عقلك متفتح للاستفادة من الصعوبات.</li>
+<li>مهنة مدير المشروع صعبة، مش زي ما الناس متخيلة.</li>
+<li>العقد مش مكتوب فيه كل حاجة، فيه مستندات مكملة ليه لازم تتأكد إنها معاك.</li>
+<li>اتفاقات مع العميل بتحصل على السريع، والإيميلات بينك وبين العميل جزء من الاتفاق ولازم تكون معاك.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=B4vyJH856I0" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v3">
+  <div class="chead"><span class="badge">3</span><h3>إداره المشروعات - العقود و ازاي تفهم العقد ٢</h3></div>
+  <div class="meta">مدة الفيديو 12:23</div>
+  <p class="sum">الفيديو التاني في السلسلة: إزاي تفهم العقد، وإيه الحاجات اللي لازم مدير المشروع يعرفها قبل ما يبدأ.</p>
+  <ol class="points"><li>كورسات إدارة المشروعات بتركز على الأكاديمي، والتطبيق على أرض الواقع مختلف جداً.</li>
+<li>ملف المشروع ومستنداته هي البيز بتاعتك من أول المشروع لآخره، والعقد من أهمها.</li>
+<li>غرامات التأخير: بعض العقود بتحط سقف 5% أو 10% من قيمة العقد، وبعضها بمعادلة فيها عدد الأيام والاسابيع والتأثير.</li>
+<li>لازم تفهم غرامات التأخير كويس عشان ما يحصلش خلاف بينك وبين العميل.</li>
+<li>اقرا العقد وشروط الدفع والتسليم قبل ما تبدأ التنفيذ، مش بعد ما المشكلة تحصل.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=gkhN2_m5a2c" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v4">
+  <div class="chead"><span class="badge">4</span><h3>Project management tips 1</h3></div>
+  <div class="meta">مدة الفيديو 3:09</div>
+  <p class="sum">أول فيديو في سلسلة نصائح إدارة المشروعات بالإنجليزي: مين مدير المشروع، وإيه الست مهارات الأساسية اللي محتاجها.</p>
+  <ol class="points"><li>تشبيه بفيلم Ocean&#x27;s Eleven: داني أوشن جمع الفريق وشرح الخطة وغطى الوقت واللوجستيات والموارد والمخاطر - ده مدير مشروع ناجح.</li>
+<li>مدير المشروع هو زي الـ CEO بتاع المشروع: بيقود الفريق وينظم الشغل ويتابع التقدم.</li>
+<li>مسؤوليته الكاملة: البدء والتخطيط والتنفيذ والمتابعة والتحكم والإغلاق.</li>
+<li>المهارة الأولى القيادة: تحديد الرؤية وتحفيز الفريق وتمكينه. والتانية التواصل: تفهم وتتفهم، والتواصل المستمر يمنع المشاكل بعدين.</li>
+<li>التخطيط وإدارة الوقت: ترتيب المهام صح وتحليل الأحمال وتحديد الأولويات.</li>
+<li>إدارة المخاطر (بنكره المفاجآت) والتفاوض: مدير المشروع بيلاقي ناس مصالحها مختلفة ووظيفته يخليهم على نفس الصفحة.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=KRRr_MX3he0" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v5">
+  <div class="chead"><span class="badge">5</span><h3>Project management tips #2 (kick off meeting)</h3></div>
+  <div class="meta">مدة الفيديو 3:15</div>
+  <p class="sum">فيديو بالإنجليزي عن اجتماع بداية المشروع (Kick-off meeting): ليه هو مهم، مين يحضره، وإيه أجندته.</p>
+  <ol class="points"><li>كل اللاعبين الأساسيين بيقعدوا في مكان واحد ويتوحدوا تحت نفس الأهداف.</li>
+<li>كل معلومات المشروع لازم تتحط على الطاولة، وأهمها الأدوار والمسؤوليات لكل عضو في الفريق.</li>
+<li>الهدف: الكل يفهم المشروع وخطته واتجاهه بشكل واضح، ويقدر يسأل ويوضح افتراضاته.</li>
+<li>بيساعد مدير المشروع وفريقه يكتشفوا المشاكل الحالية أو المحتملة من بدري.</li>
+<li>بيضمن دعم المشروع لأنه بيشرك الكل من أول مرحلة التخطيط.</li>
+<li>الحضور: اللي بيخططوا، واللي هينفذوا، وممثلي الإدارات المتأثرة، وممثلي الإدارات اللي هتوفر مواد أو معلومات.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=Nzo8zd87vPo" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v6">
+  <div class="chead"><span class="badge">6</span><h3>Project management tips #3 (statement of work)</h3></div>
+  <div class="meta">مدة الفيديو 3:18</div>
+  <p class="sum">فيديو قصير بالإنجليزي عن الـ Statement of Work (نطاق العمل): إيه هو، وليه بيمنع الخلافات، وإزاي تكتبه خطوة بخطوة.</p>
+  <ol class="points"><li>الـ SOW هو اللي بيحدد الشغل المطلوب: الأنشطة والمخرجات والتايم لاين والسعر والدفعات.</li>
+<li>SOW و Scope of Work نفس الحاجة، وبيستخدموا بالتبادل.</li>
+<li>فايدته إنه بيمنع الخلافات وبيخلي كل الأطراف على نفس الصفحة.</li>
+<li>غياب الوضوح في الـ SOW هو من أشهر أسباب الخلاف بين العميل والمقاول.</li>
+<li>أقسامه: مقدمة، هدف المشروع، مصفوفة النطاق، المخرجات، المهام والمراحل، المواصفات والمعايير، الجدول الزمني، الدفعات.</li>
+<li>خليه قصير وواضح، وابعد عن أي كلام ليه أكتر من معنى.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=BhPT9R0OVYI" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v7">
+  <div class="chead"><span class="badge">7</span><h3>Project management tips #4 (SMART goals)</h3></div>
+  <div class="meta">مدة الفيديو 4:09</div>
+  <p class="sum">فيديو قصير بالإنجليزي عن إزاي تحدد أهداف فريقك بأسلوب SMART، وإزاي الهدف الواضح بيحرك الفريق.</p>
+  <ol class="points"><li>الأهداف هي اللي بتوجه سلوك الفريق وبتحدد أولوياته في المشروع.</li>
+<li>ابنِ الأهداف من احتياجات المشروع: أهداف بجت، وأهداف وقت ومراحل، وأهداف جودة.</li>
+<li>ما تحطش أهداف كتير عشان الفريق ما يتلخبطش، خليها قائمة مركزة توصل لآخر المشروع.</li>
+<li>SMART يعني: محددة، قابلة للقياس، قابلة للتحقيق، مرتبطة بالمشروع، ومحددة بوقت.</li>
+<li>حط نوعين هدف: هدف التزام وهدف طموح (stretch) عشان تدفع الفريق لأكثر وتخليه يتعلم.</li>
+<li>وفّر الموارد للفريق قبل ما تحاسبه، ووضّح له إزاي أهدافه بترجع لخطة المشروع.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=F72NLD6dPTY" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v8">
+  <div class="chead"><span class="badge">8</span><h3>أهمية محاضر الاجتماع. Minutes of meeting</h3></div>
+  <div class="meta">مدة الفيديو 1:54</div>
+  <p class="sum">محضر الاجتماع: إيه هو، إزاي يتكتب، وليه وثيقة مهمة جداً في المشروع.</p>
+  <ol class="points"><li>محضر الاجتماع وثيقة بتوثق أحداث حصلت بالفعل، واتفاقات تمت في الاجتماع، وحاجات هتحصل في المستقبل.</li>
+<li>لازم يكون مؤرخ، ومكتوب فيه أسماء كل الحاضرين بإيميلاتهم وأرقام تليفوناتهم.</li>
+<li>تكتب فيه الملاحظات الواقعية، زي: لاحظنا إن مقاول الأعمال المدنية ما بدأش التشطيبات في مبنى رقم كذا.</li>
+<li>تكتب الاتفاقات بتواريخ محددة وتحدد المسؤول عن كل حاجة.</li>
+<li>أهميته إنه بيحط الناس قدام مسؤولياتها، وبيوثق للي مش موجود إيه اللي حصل ومين كان حاضر وإيه المطلوب.</li>
+<li>وثيقة قانونية: في نهاية المشروع تقدر تطلب مدة إضافية أو أمر تغيير بناءً عليها، وبتعتبر أساس للاجتماع اللي جاي.</li>
+<li>يتكتب بعناية وباختصار: اجتماع 3-4 ساعات بيتحول لحاجات محددة ومكتوبة بوضوح.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=WKwYy_niQN4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v9">
+  <div class="chead"><span class="badge">9</span><h3>إداره المشروعات - ميزانية المشروع ٣</h3></div>
+  <div class="meta">مدة الفيديو 7:35</div>
+  <p class="sum">شرح لمستند الميزانية (Budget Sheet) اللي مدير المشروع ملتزم ينفذ بيها: مين بيعملها، وإيه اللي جواها، وإزاي تتحكم فيها.</p>
+  <ol class="points"><li>الميزانية بتيجي بأسماء كتير: بدجت شيت، كوست شيت، استيميشن شيت، راشنال استيميشن - كلها نفس الحاجة.</li>
+<li>اللي بيعملها يختلف حسب الشركة: مسؤول العطاءات، أو السيلز، أو مدير المشروع نفسه لو دخل بدري قبل التوقيع.</li>
+<li>كل شركة عندها فورم مختلف، بس المعلومات اللي جواه هي هي.</li>
+<li>لازم تحلل الأسعار والمعدات والكميات في البدجت شيت قبل ما تبدأ.</li>
+<li>تحكمك في المان باور والمان اورز هو اللي بيحميك: لو الساعات زادت أو حصل ريوورك، انت في مشكلة.</li>
+<li>الفيديو جزء من سلسلة مستندات المشروع (اللي قبله كان إزاي تقرا العقد).</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=V0P9uYvR40Y" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v10">
+  <div class="chead"><span class="badge">10</span><h3>إدارة مشاريع معالجه المياه</h3></div>
+  <div class="meta">مدة الفيديو 1:51</div>
+  <p class="sum">فيديو قصير عن مين أنسب شخص يقود فريق مشروع معالجة مياه: مدني ولا كهرباء ولا ميكانيكا ولا كيميائي؟</p>
+  <ol class="points"><li>مشاريع معالجة المياه بقت أكبر (صرف صحي، صرف صناعي، تحلية، آبار، تنقية) والناس المتخصصة قليلة على حجم الشغل.</li>
+<li>مدير المشروع أو قائد الفريق شخص مهم جداً لنجاح أي مشروع في المجال ده.</li>
+<li>شركات كتير مكانتش متخصصة بدأت تدخل المجال، فالسؤال بقى: مين يقود التيم؟</li>
+<li>مفيش إجابة واحدة صح: لازم تفهم طبيعة المشروع الأول وتفهم مهام مدير المشروع، وبعدها توصل للإجابة منطقياً.</li>
+<li>ده فيديو تمهيدي لسلسلة، والتفصيل جاي في فيديوهات بعده.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=XlfwAFV9Yto" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v11">
+  <div class="chead"><span class="badge">11</span><h3>مدير المشروع و عقلية المفاوض</h3></div>
+  <div class="meta">مدة الفيديو 7:30</div>
+  <p class="sum">عن عقلية المفاوض اللي لازم تكون عند مدير المشروع، لأنه بيتعامل مع كل أصحاب المصلحة في المشروع.</p>
+  <ol class="points"><li>مدير المشروع هو الشخص الوحيد اللي بيتعامل مع كل الستيك هولدرز: التيم، المقاول، المورد، العميل، الاستشاري، ورؤساء الأقسام.</li>
+<li>حوالي 75% من وقته تواصل، وجزء كبير من التواصل ده تفاوض.</li>
+<li>مش محتاج ماستر في التفاوض، محتاج عقلية المفاوض.</li>
+<li>أي تفاوض نتيجته واحدة من أربعة، ومنها إن الاتنين يكسبوا أو الاتنين يخسروا.</li>
+<li>ما تجريش ورا أحسن سعر بس: ممكن تدفع أكتر وتكسب وقت تسليم أحسن أو متخصص في التيم.</li>
+<li>حدد نقاط التفاوض اللي تقدر تتنازل فيها قبل ما تدخل.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=Ott3qaKiYMc" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v12">
+  <div class="chead"><span class="badge">12</span><h3>مين ياخد دورات إدارة مشروعات</h3></div>
+  <div class="meta">مدة الفيديو 4:19</div>
+  <p class="sum">سؤال: مين المفروض ياخد دورات إدارة مشروعات في الشركة؟ الإجابة السهلة مديرين المشاريع، بس الإجابة الصح إن كل فرد في التيم مدير مشروع في حتته.</p>
+  <ol class="points"><li>الإجابة المنطقية: الشركة عندها إدارة مشروعات، فبتدي الكورسات لمديرين المشاريع.</li>
+<li>بس لو فكرت: منتجك النهائي مشروع، وكل واحد في التيم مسؤول عن جزء منه.</li>
+<li>مهندس التصميمات هو مدير مشروع في حتته وبيريبورت لمدير المشروع، ونفس الكلام للجودة والسلامة والموقع.</li>
+<li>كلهم بيشتغلوا في نفس الإطار، فلازم كلهم يفهموا أبجديات إدارة المشروعات.</li>
+<li>تدريب التيم كله بيقلل الاحتكاك وبيخلي مدير المشروع يشتغل مع ناس فاهمة مش ناس بتتنفذ كلام بس.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=IT8NuaDcD6k" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v13">
+  <div class="chead"><span class="badge">13</span><h3>تسليم مشروع من مدير قديم الي مدير جديد</h3></div>
+  <div class="meta">مدة الفيديو 3:27</div>
+  <p class="sum">قصة حقيقية عن تسليم مشروع من مدير مشروع قديم لمدير جديد، وإيه اللي بيحصل لما التسليم يبقى ضعيف.</p>
+  <ol class="points"><li>المدير القديم عمل اجتماعين وزيارة موقع وبعدها ساب الشركة والبلد، والتسليم كان تقرير بس.</li>
+<li>لما بدأ الشغل على أساس تقرير التسليم، اكتشف مشاكل كتير: مواد ناقصة في مراحل المشروع الأخيرة.</li>
+<li>ولقى مواد كتير محجوزة في مخزن الشركة بسبب كونسيرن على الجودة ودوكيومنتيشن ناقص.</li>
+<li>تسليم مشروع في نصه أو 70% منه أصعب بكتير من إنك تبدأه من الأول.</li>
+<li>لازم تكون فيه آلية واضحة للهاند أوفر: مستندات، حالة المخزون، المشاكل المفتوحة، والالتزامات.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=sgbFWTEbBQ0" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v14">
+  <div class="chead"><span class="badge">14</span><h3>مدير المشروع يعمل إيه لو المشروع مالوش أولوية داخل الشركة</h3></div>
+  <div class="meta">مدة الفيديو 5:19</div>
+  <p class="sum">إيه اللي يعمله مدير المشروع لو المشروع بتاعه مالوش أولوية في الشركة، والكلام ده مش في الكتب.</p>
+  <ol class="points"><li>قبل ما تبدأ، شوف نظرة الإدارة العليا للمشروع: أولويته في الشركة عاملة إزاي، ده بيفرق جداً.</li>
+<li>لو المشروع مالوش أولوية، أكبر عدو ليك وأكبر معوق هيكون جوه الشركة نفسها.</li>
+<li>فيه مشاريع فعلاً من غير أولوية: مشروع متاخد لتقفيل أرقام السنة، أو مشروع مع عميل واخدين منه مجموعة مشاريع.</li>
+<li>أعراضها: مفيش دعم من الإدارة العليا ولا من مديرك، بتاخد أقل مستوى خبرة من الإدارات التانية، وبادجت مشروعك بتتحول لمشاريع تانية.</li>
+<li>نصيحته: المشروع لازم ينجح بأي حال لأنه هيتكتب في السي في بتاعك، وما تهربش من النوعية دي.</li>
+<li>حاول تقرب من العميل وتديه الصورة (الكلام ده بيتقال خلف الأبواب المقفولة) عشان يضغط هو على الإدارة العليا ويديك الدعم.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=8f7Dwv0_HwI" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v15">
+  <div class="chead"><span class="badge">15</span><h3>مدير المشروع و مديرين الإدارات</h3></div>
+  <div class="meta">مدة الفيديو 4:18</div>
+  <p class="sum">علاقة مدير المشروع بمديرين الإدارات التانية، وإن نجاح المشروع بيعتمد على التفاوض معاهم.</p>
+  <ol class="points"><li>مدير المشروع بياخد أفراد تيمه من إدارات تانية: تصميمات، مشتريات، تصنيع، تركيبات، فالتيم متأجر ليه مؤقتاً.</li>
+<li>مديرين الإدارات دول عندهم موارد محدودة وناس شغالة على مشاريع كتير غير مشروعك.</li>
+<li>لازم تكون عندك مهارة تفاوض وعلاقة كويسة معاهم عشان تاخد أحسن حاجة عندهم.</li>
+<li>لو علاقتك بيهم في حالة احتكاك وتسقيط للمواضيع، هيعطلوا شغلك.</li>
+<li>الناس دي هي اللي هتسندك وقت الزنقة: مشاكل التصميم والتركيبات والتصنيع هتروح لهم.</li>
+<li>اعرف إنهم تحت ضغط زي ما انت تحت ضغط.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=oJqHXT9htbk" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v16">
+  <div class="chead"><span class="badge">16</span><h3>ارجوك انزل الموقع بنفسك</h3></div>
+  <div class="meta">مدة الفيديو 4:42</div>
+  <p class="sum">رسالة لمهندسين التصميم: الخبرة المكتبية لوحدها بتعمل كوارث، لازم تنزل الموقع.</p>
+  <ol class="points"><li>مهندس التصميم اللي ما عندوش حساسية الموقع بيعمل كوارث.</li>
+<li>شغلك مش بس رسومات تبعتها للناس اللي بتنفذ، لازم تعرف الرسمة بتتنفذ إزاي على الأرض.</li>
+<li>قبل التنفيذ: انزل الموقع، اقعد مع الناس بتاعة التنفيذ، شوف مشاكل الرسمة وعدّلها وابعت تاني.</li>
+<li>أثناء التنفيذ: زيارات دورية تشوف شغلك بيتنفذ إزاي، وبعد التنفيذ كذلك.</li>
+<li>السوبرفايزر أو الفورمان اللي بقاله 20-30 سنة هيقولك حاجات مش موجودة في الكتب.</li>
+<li>في المصنع كذلك: اقعد مع البرودكشن إنجينير قبل التصنيع، لأن تفصيلة ناقصة في الرسمة بتتنفذ غلط.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=33iSAmObqz0" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v17">
+  <div class="chead"><span class="badge">17</span><h3>التكاليف المخفيه Hidden Cost</h3></div>
+  <div class="meta">مدة الفيديو 4:15</div>
+  <p class="sum">التكاليف المخفية Hidden Cost وأمثلة عليها، وإنها ممكن تخسرك المشروع لو مش عامل حسابك.</p>
+  <ol class="points"><li>قصة: اشتروا معدات جديدة، والمورد طلب يحجز لمهندسه تذكرة فيرست كلاس وفندق خمس نجوم وأسبوع إقامة، والتكلفة طلعت رقم كبير.</li>
+<li>دي مصاريف مخفية: انت عارف الدايركت والاندايركت والفاريابل والفيكسد، بس بتركز على الأسعار الواضحة بس.</li>
+<li>من الأمثلة: مصاريف تيمك اللي بيتابع الموردين والمقاولين باطن والزيارات.</li>
+<li>مثال تاني: تجيب معدة أرخص من اللي المفروض تجيبها، فتكتشف إنها عايزة ترتيبات وتعديلات وكسر وتصليح في الموقع، وده كله تكلفة مخفية.</li>
+<li>المخفي ممكن يكون صغير أو كبير، وممكن يخسرك المشروع.</li>
+<li>اعمل حسابك عليه من بداية المشروع.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=yuY9AGjnIuI" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v18">
+  <div class="chead"><span class="badge">18</span><h3>قياس صحة اداء ادارة المشروع</h3></div>
+  <div class="meta">مدة الفيديو 42:42</div>
+  <p class="sum">أول لقاء في سلسلة اللقاءات المتخصصة: الجانب العملي في إدارة المشروعات، وإزاي تقيس صحة أداء المشروع (Project Health) مع د. محمد وجدي شاهين.</p>
+  <ol class="points"><li>الشهادات زي PMP هي البداية والفرشة، بس الجانب العملي هو اللي بيفرق.</li>
+<li>صحة المشروع بتتقاس على عناصر: الاتساق (Consistency)، التمويل والكنترول، مواءمة الأهداف، كفاءة الفريق، وتقييم المخاطر.</li>
+<li>الثبات والاتساق من أهم المؤشرات: المشروع اللي مستواه ثابت في كل مرحلة أفضل من اللي بيتذبذب.</li>
+<li>القصة العملية: مشروع اتأخر وكل واحد بيحاول يبرئ نفسه، والمواد اللي جت كانت بنوع مختلف - ده مثال على فشل في المتابعة.</li>
+<li>القياس مش للحكم بس، هو عشان تعرف فين المشكلة بدري.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=teVpXHiCV84" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v19">
+  <div class="chead"><span class="badge">19</span><h3>قياس نجاح المشروع</h3></div>
+  <div class="meta">مدة الفيديو 42:48</div>
+  <p class="sum">لقاء تاني مع د. محمد وجدي شاهين عن قياس نجاح المشروع: النجاح مش تعريف واحد، وكل مستوى بيشوفه بشكل مختلف.</p>
+  <ol class="points"><li>الشركة (الكوربوريت) بتشوف المشروع محطة في البيزنس بلان بتاعها، فنجاحه عندها إنه يخدم الخطة دي.</li>
+<li>كل مستوى عنده نظرة مختلفة للنجاح: الشركة، والمشروع، ومدير المشروع نفسه.</li>
+<li>الكتاب والكلام النظري مش دايمًا دماغ الشركة، فلازم تفهم مقياس النجاح بتاع مكانك.</li>
+<li>الموظف اللي حاسس إنه &quot;إكس بلس وان&quot; (بيدي أكتر) بيشتغل بشكل مختلف تمامًا عن اللي حاسس إنه دايمًا &quot;إكس ماينس&quot;.</li>
+<li>إحساس الفريق إن شغله مرحب بيه ومقدَّر هو جزء من نجاح المشروع، مش رفاهية.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=NwqsIUKGAC4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v20">
+  <div class="chead"><span class="badge">20</span><h3>الهندسة القيمية</h3></div>
+  <div class="meta">مدة الفيديو 5:34</div>
+  <p class="sum">مقدمة عن الهندسة القيمية: منهجية مش معادلات، والهدف منها التوازن بين خمس حاجات عشان توصل لأعلى قيمة.</p>
+  <ol class="points"><li>الموضوع مهم دلوقتي بسبب محدودية الموارد: تمويل، مواد، بشر، معدات.</li>
+<li>الهندسة القيمية منهجية مالهاش علاقة بالهندسة بالمعنى الضيق، مفيهاش معادلات صعبة، وأي حد يقدر يتعلمها مهندس أو غير مهندس.</li>
+<li>بتحاول توصل للتوازن الأمثل بين خمس حاجات: الوظيفة، الأداء، الجودة، السلامة، والتكلفة.</li>
+<li>الهدف تحقق متطلبات العميل بأقل تكلفة ممكنة، وبكده توصل لأعلى قيمة للمشروع.</li>
+<li>هو مش بيتكلم عن شهادة أو سرتيفيكيشن، بيتكلم عن توسيع المدارك.</li>
+<li>بتتطبق في أي وقت في حياة المشروع، بس أحسن استخدام ليها في البدايات خالص.</li>
+<li>بتمشي على مراحل: تجميع البيانات والتيم (أطول مرحلة)، وبعدها تنفيذ التوصيات.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=TAPWDqHoT8w" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+<footer>الصفحة دي جزء من سلسلة شروحات إدارة المشروعات لهيثم القط. الفيديوهات الأصلية على يوتيوب، وكل لينك في الكارت بيوديك للفيديو الكامل.</footer>
+</div>
+<script>(function(){var a=document.getElementById('au')||document.querySelector('audio');if(!a)return;var bs=document.querySelectorAll('.spd button');function set(r){a.playbackRate=r;a.defaultPlaybackRate=r;try{a.preservesPitch=true;}catch(e){}bs.forEach(function(b){var on=parseFloat(b.dataset.r)===r;b.style.background=on?'#12355b':'#fff';b.style.color=on?'#fff':'#12355b';});try{sessionStorage.setItem('rate',r)}catch(e){}}bs.forEach(function(b){b.addEventListener('click',function(){set(parseFloat(b.dataset.r))})});var r=1;try{r=parseFloat(sessionStorage.getItem('rate'))||1}catch(e){}set(r);a.addEventListener('loadedmetadata',function(){set(r)});})();</script></body>
+</html>
