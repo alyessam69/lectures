@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ali Essam Eldein — QA/QC Chemist Technical Library (Dashboard)</title>
 <style>
@@ -174,10 +177,39 @@
       .dash{padding:28px 18px;}
     }
     </style>
+<style id="kh-unify">
+
+:root{
+  --paper:#F3F6F8; --ink:#122130; --ink-soft:#5C7387; --line:#DCE5EC;
+  --teal:#0891A8; --teal-dark:#0B2138; --pink:#B23A3A; --amber:#C97A1E;
+  --violet:#7C5CBF; --forest:#227A5B; --radius:10px;
+}
+header.topbar .brand, nav.toc .brand, .cv-intro-banner .ttl, .dash h1, .part-card h2, section.chapter h2, .hero h1, h3, h4{font-family:'IBM Plex Sans',Inter,sans-serif}
+.hero{background:linear-gradient(135deg,#0B2138 0%,#12314F 62%,#173A5E 100%)}
+.hero p{color:#C6D8E4}
+header.topbar nav.parts a.dash{background:#C97A1E; color:#fff}
+nav.toc .brand small, header.topbar .brand small, .cv-intro-banner .ttl small{color:#9FB6C6}
+nav.toc ol>li>a::before{color:#4FD1DE}
+th{background:#EDF2F7; color:#0B2138}
+tr:nth-child(even) td{background:#F7FAFC}
+.part-card{border-radius:10px; box-shadow:0 1px 3px rgba(11,33,56,.08), 0 6px 20px rgba(11,33,56,.06)}
+.part-card.p0 .badge{background:#7C5CBF}
+.chapters-list li .num{color:#C97A1E}
+section.chapter h2 .num{color:#C97A1E}
+.ct, .part-card .meta .ct, .badge{background:#EDF2F7; color:#0B2138}
+.card{border-radius:10px}
+details.qa{border-radius:10px}
+.qcard{border-radius:10px}
+.cheat,.case,.warn,.note{border-radius:10px}
+.cv-shell .sidebar{background:#0B2138}
+
+</style>
+<link rel="stylesheet" href="../shared.css">
 </head>
 <body>
 
 <header class="topbar">
+  <a class="kh-back" href="../index.html" target="_top">&larr; Knowledge Hub</a>
   <div class="brand">Ali Essam Eldein<small>QA/QC Chemist — Technical Library</small></div>
   <nav class="parts">
     <a class="dash" href="#dashboard">Dashboard</a>

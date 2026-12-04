@@ -1,0 +1,28 @@
+/* Knowledge Hub - unified design layer (loaded after each page's own styles) */
+:root{
+  --kh-navy:#0B2138; --kh-navy2:#12314F; --kh-teal:#0891A8; --kh-teal-light:#4FD1DE;
+  --kh-teal-dark:#066070; --kh-bg:#F3F6F8; --kh-card:#FFFFFF; --kh-ink:#122130;
+  --kh-muted:#5C7387; --kh-line:#DCE5EC;
+  --kh-shadow:0 1px 3px rgba(11,33,56,.08), 0 6px 20px rgba(11,33,56,.06);
+}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:15px; line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:'IBM Plex Sans','Inter',system-ui,sans-serif; letter-spacing:-0.01em}
+code,kbd,samp,.mono{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+
+/* one back link, same on every page */
+a.kh-back{
+  display:inline-flex; align-items:center; gap:6px;
+  color:#4FD1DE; font-size:12.5px; font-weight:700; text-decoration:none;
+  font-family:'Inter',system-ui,sans-serif; letter-spacing:.02em;
+  padding:6px 12px; border-radius:14px; border:1px solid rgba(79,209,222,.35);
+  background:rgba(79,209,222,.08); white-space:nowrap; flex-shrink:0;
+}
+a.kh-back:hover{background:rgba(79,209,222,.18); color:#fff}
+
+/* one table style */
+table{border-collapse:collapse}
+th{background:#EDF2F7; color:#0B2138; font-weight:600}
+th,td{border-color:#DCE5EC}
+
+/* one card style (where pages use the generic .card class) */
+.card{background:#FFFFFF; border:1px solid #DCE5EC; border-radius:10px; box-shadow:var(--kh-shadow)}

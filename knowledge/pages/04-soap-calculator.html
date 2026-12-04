@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IFFCO Egypt · Analytical Lab Suite</title>
     <style>
         /* ===== BASE ===== */
@@ -864,11 +867,29 @@
             display: block;
         }
     </style>
+<style id="kh-unify">
+
+:root{
+  --primary:#0891A8; --primary-dark:#066070; --secondary:#0B2138; --accent:#C97A1E;
+  --success:#227A5B; --light-bg:#F3F6F8; --border:#DCE5EC; --text-dark:#122130;
+  --text-light:#5C7387; --bg:#F3F6F8; --panel:#ffffff; --ink:#122130; --muted:#5C7387;
+  --accent-soft:#E1F2F4; --accent-dark:#0B2138; --warn:#C97A1E; --warn-soft:#FDF1E1;
+  --ok:#227A5B; --ok-soft:#E1F3EA; --line:#DCE5EC; --code-bg:#0B2138; --code-ink:#DCE9F1;
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif}
+header.banner{background:linear-gradient(135deg,#0B2138 0%,#12314F 62%,#173A5E 100%); position:relative; text-align:left; padding:22px 28px}
+header.banner h1{font-family:'IBM Plex Sans',Inter,sans-serif; font-size:24px}
+a.kh-back{position:absolute; top:14px; right:20px}
+header.banner .small{color:#9FB6C6}
+
+</style>
+<link rel="stylesheet" href="../shared.css">
 </head>
 <body>
 
     <!-- ===== HEADER ===== -->
     <header class="banner">
+        <a class="kh-back" href="../index.html" target="_top">&larr; Knowledge Hub</a>
         <h1>🧪 IFFCO Egypt · Analytical Lab Suite</h1>
         <p>Soap QC · Oil &amp; Fat QC · Reagent Preparation & Standardization · PM Check</p>
         <div class="small">IFFCO Beauty SOPs · Powered by Chemist Ali Essam</div>
