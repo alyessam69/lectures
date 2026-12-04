@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المشروعات - هيثم القط (الجزء ٢ من ٦)</title>
+<style>
+  :root{--ink:#1b2430;--mut:#5c6b7a;--line:#dfe5ec;--acc:#0d6b5f;--bg:#f6f8fa;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 14px 60px}
+  header.top{background:linear-gradient(135deg,#0d6b5f,#134e48);color:#fff;border-radius:16px;padding:22px 18px}
+  header.top h1{margin:0 0 8px;font-size:24px;line-height:1.5}
+  header.top p{margin:0;color:#d7e8e4;font-size:14px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .stats span{background:rgba(255,255,255,.14);border-radius:20px;padding:4px 12px;font-size:13px}
+  .player{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .plabel{font-size:13px;color:var(--mut);margin-bottom:8px}
+  audio{width:100%}
+  .note{background:#fff8e6;border:1px solid #f0dca8;color:#6b4e00;border-radius:12px;padding:10px 14px;font-size:14px;margin:14px 0}
+  h2.sec{font-size:19px;margin:26px 0 10px;border-right:4px solid var(--acc);padding-right:10px}
+  ul.toc{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  ul.toc li{border-bottom:1px solid var(--line)}
+  ul.toc li:last-child{border-bottom:0}
+  ul.toc a{display:flex;gap:10px;align-items:center;padding:11px 14px;color:var(--ink);text-decoration:none;font-size:15px}
+  ul.toc a:hover{background:#eef6f4}
+  .num{background:#e7f1ef;color:var(--acc);border-radius:8px;min-width:28px;text-align:center;font-size:13px;padding:2px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin:14px 0}
+  .chead{display:flex;gap:10px;align-items:flex-start}
+  .badge{background:var(--acc);color:#fff;border-radius:9px;font-size:13px;padding:2px 9px;margin-top:6px;flex:none}
+  .card h3{margin:0;font-size:17px;line-height:1.6}
+  .meta{color:var(--mut);font-size:12px;margin:4px 0 8px}
+  .sum{margin:6px 0 10px;font-size:15px}
+  ol.points{margin:0;padding-right:20px;font-size:15px}
+  ol.points li{margin:5px 0}
+  a.yt{display:inline-block;margin-top:12px;background:#e7f1ef;color:var(--acc);border:1px solid #c9e0db;border-radius:10px;padding:7px 14px;font-size:13px;text-decoration:none}
+  a.yt:hover{background:#d8ebe7}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body><div style="padding:8px 14px;background:#fff;font-family:sans-serif;direction:rtl"><a href="index.html">← كل المحاضرات</a></div>
+<div class="wrap">
+<header class="top">
+  <h1>إدارة المشروعات - هيثم القط (الجزء ٢ من ٦)</h1>
+  <p>شرح كامل بالعربي للفيديوهات ٢١ إلى ٤٠ من بلاي ليست إدارة المشروعات</p>
+  <div class="stats"><span>20 فيديو</span><span>201 دقيقة</span><span>الصفحة 2 من 6</span></div>
+</header>
+<div class="player"><div class="plabel">الشرح الصوتي الكامل للصفحة</div><audio preload="metadata" controls  src="https://drive.usercontent.google.com/download?id=18lH6DGbTjcYdGqJssox5__ZeJ4TUqzhz&export=download"></audio><div class="spd" dir="rtl" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-family:inherit"><span>السرعة:</span><button type="button" data-r="0.75" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">0.75x</button><button type="button" data-r="1" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1x</button><button type="button" data-r="1.25" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.25x</button><button type="button" data-r="1.5" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.5x</button><button type="button" data-r="1.75" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">1.75x</button><button type="button" data-r="2" style="padding:6px 10px;border:1px solid #12355b;border-radius:8px;background:#fff;color:#12355b;font-size:15px;min-width:44px;cursor:pointer">2x</button></div></div>
+<div class="note">ده الجزء التاني من ٦ أجزاء. كل فيديو هنا متلخص من صوته الأصلي لأن القناة مفيهاش كابشن، والملخص بيقول اللي الفيديو بيقوله من غير إضافة.</div>
+<h2 class="sec">المحتويات</h2>
+<ul class="toc">
+<li><a href="#v1"><span class="num">1</span>مدير المشروع بيدير منين</a></li>
+<li><a href="#v2"><span class="num">2</span>مدير المشروع ازاى يسيطرعلى المشاكل</a></li>
+<li><a href="#v3"><span class="num">3</span>تعمل ايه لما العميل يطلب حاجة بره نطاق عملك</a></li>
+<li><a href="#v4"><span class="num">4</span>مدير المشروع و مهندس المشتريات</a></li>
+<li><a href="#v5"><span class="num">5</span>المسار الوظيفى لمدير المشروع</a></li>
+<li><a href="#v6"><span class="num">6</span>أفكار متفرقة لمديرى المشاريع</a></li>
+<li><a href="#v7"><span class="num">7</span>أعرف سقف مفاوضاتك مع المورد</a></li>
+<li><a href="#v8"><span class="num">8</span>هل مدير المشروع الضعيف فنيا ممكن يدير المشروع بنجاح</a></li>
+<li><a href="#v9"><span class="num">9</span>لو عايز تعمل كارير شيفت وتصبح مدير مشروع</a></li>
+<li><a href="#v10"><span class="num">10</span>اصعب جزء فى ادارة المشروعات</a></li>
+<li><a href="#v11"><span class="num">11</span>شهادة محترف ادارة المشروعات الجديده و القديمة</a></li>
+<li><a href="#v12"><span class="num">12</span>ازاى نطلع احنا الاتنين كسبانين ؟</a></li>
+<li><a href="#v13"><span class="num">13</span>مستقبل ادارة المشروعات &quot; ويبينار&quot;</a></li>
+<li><a href="#v14"><span class="num">14</span>اجتماع بداية المشروع</a></li>
+<li><a href="#v15"><span class="num">15</span>جرائم توفير النفقات</a></li>
+<li><a href="#v16"><span class="num">16</span>عقود ال Open Book Cost Estimation</a></li>
+<li><a href="#v17"><span class="num">17</span>من أهم مسؤوليات مدير المشروع ضبط و مراقبة التكاليف</a></li>
+<li><a href="#v18"><span class="num">18</span>رأى الخبير فى ادارة المشروع</a></li>
+<li><a href="#v19"><span class="num">19</span>المشروع أهم من الاجراءات</a></li>
+<li><a href="#v20"><span class="num">20</span>اهداف المشروع الحقيقية</a></li>
+</ul>
+<h2 class="sec">الفيديوهات</h2>
+
+<section class="card" id="v1">
+  <div class="chead"><span class="badge">1</span><h3>مدير المشروع بيدير منين</h3></div>
+  <div class="meta">مدة الفيديو 7:00</div>
+  <p class="sum">مدير المشروع بيدير المشروع منين: من الموقع ولا من المكتب؟ والإجابة بتختلف حسب نوع المشروع والسكوب.</p>
+  <ol class="points"><li>هل ينفع مدير المشروع يبدأ مشروع وينفذه ويسلمه من غير ما يروح الموقع ولا مرة؟ آه ينفع، وهو عملها ونجحت كتير.</li>
+<li>في مشاريع زي الكومباوند والأبراج والطرق والمصانع، تواجدك الطبيعي جنب المشروع: المكتب الفني والتيم والاستشاري والمالك كله في الموقع.</li>
+<li>في سكوبات تانية زي الباكيدجات (معالجة مياه، تشيلرز، مصاعد) بتدير من المكتب، وده شغل ريموتلي ليه مميزاته وعيوبه.</li>
+<li>ميزته إن كل ريسورسز الشركة جنبك: ديزاين ومشتريات وحسابات ولوجستيك.</li>
+<li>بتضطر تبعت سوبرفايزر ينسق مع المقاول العام في الموقع، وتحضر الاجتماعات الأسبوعية أو الشهرية مع المقاول والاستشاري والمالك.</li>
+<li>مدير المشروع اللي شغال باكيدجات يقدر يدير أكتر من تيم وأكتر من مشروع في نفس الوقت.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=w0MjlR9pfm8" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v2">
+  <div class="chead"><span class="badge">2</span><h3>مدير المشروع ازاى يسيطرعلى المشاكل</h3></div>
+  <div class="meta">مدة الفيديو 15:10</div>
+  <p class="sum">فيديو عن إزاي مدير المشروع يسيطر على مشاكل المشروع من أول ما يستلم الموقع لحد التسليم.</p>
+  <ol class="points"><li>كل مدير مشروع داخل بحماس وبلان وسكادول مظبوط على الورق، وأول ما بيستلم الموقع بتظهر مشاكل ما كانش متوقعها.</li>
+<li>ده طبيعي: الفرق بين مدير مشروع ومدير مشروع هو القدرة على التعامل مع المشاكل بحكمة.</li>
+<li>المشاكل بتيجي على طول اللايف سايكل، مش في مرحلة واحدة، فلازم تكون مستعد لكل مرحلة.</li>
+<li>في المشاريع الصغيرة والمتوسطة، إكسيل شيت بسيط بيغنيك عن بريمافيرا كامل، وبيخليك تتابع باستمرار.</li>
+<li>خليك حاطط في دماغك المايلستون الأساسية ومواعيد طلب المعدات.</li>
+<li>اعمل نظام ريبورتنج لنفسك (مش للإدارة بس) عشان تعمل تراك للمشاكل والكوست وما تكتشفش حاجة وقعت منك وقت التسليم.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=mD4dn38Bqew" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v3">
+  <div class="chead"><span class="badge">3</span><h3>تعمل ايه لما العميل يطلب حاجة بره نطاق عملك</h3></div>
+  <div class="meta">مدة الفيديو 7:24</div>
+  <p class="sum">إيه اللي تعمله لما العميل يطلب حاجة بره نطاق العمل: المناطق الرمادية وأمر التغيير.</p>
+  <ol class="points"><li>الخط الأحمر في المشروع هو نطاق الأعمال، وكلنا شاطرين في الحفاظ عليه، وأول حاجة بتيجي في دماغك: أمر تغيير.</li>
+<li>بس فيه مناطق رمادية: حاجات صغيرة تقدر تعملها وتستوعبها من غير ما تطلب مقابل.</li>
+<li>الحاجات الصغيرة دي مش بدون مقابل زي ما الناس متخيلة: مقابلها تسهيلات من العميل، إنه ما يخسرلكش مستخلصاتك وفواتيرك ويسهل معاك في الورقيات.</li>
+<li>لو رفضت كل حاجة، المشروع بيتأخر والمستخلصات بتتأخر بسبب إن العميل طلب حاجة مش في النطاق وانت رفضتها.</li>
+<li>الحاجات الرمادية دي محتاجة حكمة ومرونة وارتجال بسيط.</li>
+<li>نصيحته لمديرين إدارات المشروعات: ادّوا صلاحيات لمديري المشاريع في الموقع يتعاملوا في حيز صغير بمبلغ معين من غير رجوع، لأنهم على خط النار.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=1-MUeBSjGd4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v4">
+  <div class="chead"><span class="badge">4</span><h3>مدير المشروع و مهندس المشتريات</h3></div>
+  <div class="meta">مدة الفيديو 10:44</div>
+  <p class="sum">مدير المشروع ومهندس المشتريات: علاقة مهمة جداً ومش موجودة في الكتب ولا في PMP.</p>
+  <ol class="points"><li>أحسن خطة وأحسن تصميم مش هيتنفذوا على الأرض لولا إدارة المشتريات اللي بتجيب وتورد كل حاجة للموقع.</li>
+<li>مهندس المشتريات لازم يكون قوي، لأنه لو ضعيف انت في مشكلة كبيرة.</li>
+<li>لازم تفهم الـ KPIs بتاعته وسياسات إدارته: ساعات بيوافقك وساعات بيتعند معاك، مش عناد، دي قواعد إدارته.</li>
+<li>تنوع الموردين (سبلاير ديفرستي) ممكن يعمل مشكلة لمشروعك، وممكن هو يقترح مورد يعملك مشكلة.</li>
+<li>اقعد معاه واعملوا إيفالويشن للموردين مع بعض، وهو مش هيقتنع بفيدباك السوق لازم يجرب بنفسه.</li>
+<li>لو اتزنقت، روح لمديره عشان تحل المشكلة.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=ghXHPm0DUHA" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v5">
+  <div class="chead"><span class="badge">5</span><h3>المسار الوظيفى لمدير المشروع</h3></div>
+  <div class="meta">مدة الفيديو 4:33</div>
+  <p class="sum">المسار الوظيفي لمدير المشروع: يبدأ متخصص إزاي، وإيه اللي يخليه يقدر يناقش التيم الفني.</p>
+  <ol class="points"><li>مدير المشروع المفترض يعرف حاجة عن كل حاجة: ديزاين وتركيبات وجودة وسيفتي، مش متخصص بعمق في كل حاجة.</li>
+<li>مفيش طريق واحد صح، ومفيش طريق غلط على طول الخط: دي وجهات نظر.</li>
+<li>الأفضل إنك تبقى متخصص في حاجة الأول (مهندس تصميمات مثلاً) وتقعد فيها شوية، وبعدها تبقى مدير مشروع.</li>
+<li>شركات بتعمل روتيشن للشخص في كل المجالات لحد ما يوصل مدير مشروع.</li>
+<li>لو دخلت إدارة المشروعات على طول من غير خبرة فنية، مهندس التصميم ممكن يديك رسمة ويقولك نفذها من غير ما تناقش، فلازم يكون عندك حد أدنى من المعلومات تناقش بيه الكهرباء والميكانيكا والأوتوميشن والجودة.</li>
+<li>شغل الموقع مهم جداً في المسار ده، والروتيشن لازم يكون ليه تارجت لكل فترة.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=_OC-vCaPlYY" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v6">
+  <div class="chead"><span class="badge">6</span><h3>أفكار متفرقة لمديرى المشاريع</h3></div>
+  <div class="meta">مدة الفيديو 13:02</div>
+  <p class="sum">أفكار متفرقة لمديري المشاريع: الموردين، طريقة التعامل مع الناس، وحل المشاكل بنفسك.</p>
+  <ol class="points"><li>زور الموردين المهمين في مشروعك بنفسك، ولو مرة واحدة على الأقل، حتى لو المورد في بلد تانية: اقنع مديرك تقصر شوية من المشروع وتزور المصنع أو المقر الرئيسي.</li>
+<li>الاستثناء: مورد متعاقدين عليه في الشركة من زمان وشاريين منه كتير، ده مش محتاج الزيارة دي.</li>
+<li>مجالنا أخذ وعطا: المورد النهارده ممكن يبقى كلاينت بكرة أو بعد سنتين، فعامل الناس بطريقة عادلة وما تخسرش حد.</li>
+<li>حاول تحل مشاكل مشروعك بنفسك قبل ما تجري على الإدارة، مدير المشروع لازم عنده مبادرة.</li>
+<li>المشاكل اللي فعلاً بره إيدك، زي الفواتير والمستحقات والكاش مع عميل قوي، دي تتصعد لمديرك والإدارة.</li>
+<li>اتكلم مع تيمك كتير واسمع منهم، وما تعتمدش على الإيميلات في وصف المشاكل.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=mwwCN4AavzU" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v7">
+  <div class="chead"><span class="badge">7</span><h3>أعرف سقف مفاوضاتك مع المورد</h3></div>
+  <div class="meta">مدة الفيديو 3:44</div>
+  <p class="sum">إزاي تعرف سقف تفاوضك مع المورد أو المقاول باطن، وامتى توقف.</p>
+  <ol class="points"><li>المورد أو الساب كونتراكتور هو ريسورس مدفوع بتستخدمه في المشروع، مش طرف خارج اللعبة.</li>
+<li>انت ومهندس المشتريات بتحافظوا على مصلحة الشركة: أحسن سعر بأحسن جودة وفي الوقت وشروط الدفع اللي الشركة عايزاها.</li>
+<li>بس ما تضغطش على المورد لآخر حد وتوصله إنه يقبل وهو خسران.</li>
+<li>تشبيه: عربية عدادها 240 كم/س، لو ضغطت عليها فل سبيد على طول الموتور هيفوت منك قبل ما توصل.</li>
+<li>العلاقة لازم تكون متزنة وتعرف سقف توقعاتك وامتى توقف التفاوض.</li>
+<li>المورد لو وقع منك في نص المشروع انت اللي هتخسر، فلازم تضمن إنه يقدر يكمل.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=pWeaz1xrAQ4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v8">
+  <div class="chead"><span class="badge">8</span><h3>هل مدير المشروع الضعيف فنيا ممكن يدير المشروع بنجاح</h3></div>
+  <div class="meta">مدة الفيديو 7:01</div>
+  <p class="sum">إجابة سؤال: هل مدير المشروع الضعيف فنياً يقدر يدير المشروع وينجح؟ وحدود التسامح في صفات مدير المشروع.</p>
+  <ol class="points"><li>في أسئلة ليها إجابات كتير وكلها صح، بس هو بيتكلم من منظور عملي هو شافه.</li>
+<li>هل ينفع مدير المشروع يبقى مش متعمق في الفنيات وينجح؟ آه ممكن، لأن مهاراته التانية زي التواصل والتفاوض والتايم مانجمنت بتعوض الجزء الفني الضعيف.</li>
+<li>بس ده مش معناه إن الحالة دي هي الأفضل: الأفضل إنه يكون قوي فنياً.</li>
+<li>مدير المشروع غير المنظم هيفشل المشروع، والضعيف في التواصل كذلك، دي حاجات مينفعش نتغاضى عنها.</li>
+<li>المدير الضعيف فنياً بيعتمد على تيم قوي وبياخد معاه حد فني في الاجتماعات التقنية، أما القوي فنياً بيقف لوحده وياخد قرارات فنية.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=sp66pFMU9xk" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v9">
+  <div class="chead"><span class="badge">9</span><h3>لو عايز تعمل كارير شيفت وتصبح مدير مشروع</h3></div>
+  <div class="meta">مدة الفيديو 5:11</div>
+  <p class="sum">إجابة سؤال: لو عايز أعمل كارير شيفت وأبقى مدير مشروع، أعمل إيه؟ وهل أسيب تخصصي؟</p>
+  <ol class="points"><li>السؤال جاي من واحد شغال في التصميمات وعايز يتحول لإدارة المشروعات، وبيقول إن الموضوع مش جذاب لدرجة إنه يسيب حتته القوية.</li>
+<li>إدارة المشروعات في الآخر منهجية، مجموعة حاجات بتطبقها كنظام عشان تدير المشروع بطريقة كويسة.</li>
+<li>اللي هيفيدك أكتر من المنهجية هي مهاراتك: التواصل، التفاوض، وترتيب وقتك.</li>
+<li>لازم تكون شخص مناسب للمهنة أصلاً، مش أي حد يصلح.</li>
+<li>ما تقعدش كتير في الجانب النظري: خد النظري بسرعة، اقرا الكتاب وافهم المنهجية ومراحل المشروع، وبعدها اتفرج على السلسلة العملية.</li>
+<li>بيقول إن السلسلة اللي عملها هو وأحمد مش موجود زيها على يوتيوب، والجانب العملي فيها أكتر.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=WPKORi3XHdk" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v10">
+  <div class="chead"><span class="badge">10</span><h3>اصعب جزء فى ادارة المشروعات</h3></div>
+  <div class="meta">مدة الفيديو 8:52</div>
+  <p class="sum">أصعب جزء في إدارة المشروعات مش الفنيات ولا حجم المشروع، هو إدارة البشر وأجنداتهم المختلفة.</p>
+  <ol class="points"><li>أصعب جزء لمدير المشروع مش إن المشروع كبير وفيه تفاصيل فنية كتير، الصعب هو إدارة البشر.</li>
+<li>وأصعب من كده إدارة الرغبات والأجندات والتوقعات المختلفة لكل واحد في المشروع.</li>
+<li>في المدينة الفاضلة كلنا بنشتغل لمصلحة المشروع، بس على الأرض مش كده: الاستشاري بيعطلك عشان يطول وقت المشروع لأنه بيقبض على الوقت.</li>
+<li>ومقاول باطن عاوز يكسب على حسابك بغض النظر عن جودة المشروع، وحتى تيمك في الماتريكس أورجانيزيشن ليه ولاءات تانية.</li>
+<li>اختار معاركك بعناية، وافهم فكرة التريد أوف: تتنازل عن حاجة في مقابل حاجة.</li>
+<li>كن صخرة قدام أي حاجة تعطل المشروع، وفي نفس الوقت مرن في التفاوض ومنفتح على الأفكار الجديدة.</li>
+<li>إدارة المشروعات محتاجة فن، والـ PMP مهم بس الجزء العملي مش هتتعلمه غير لما تمارسه وتتعامل مع الناس.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=JssbMc6dHBg" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v11">
+  <div class="chead"><span class="badge">11</span><h3>شهادة محترف ادارة المشروعات الجديده و القديمة</h3></div>
+  <div class="meta">مدة الفيديو 6:37</div>
+  <p class="sum">عن شهادة إدارة المشروعات: الفرق بين النسخة القديمة والجديدة من كتاب PMBOK، وليه لازم تقرا النسخة السابعة.</p>
+  <ol class="points"><li>كتاب PMBOK اللي هو أساس امتحان PMP، النسخة السابعة منه (2021) فيها تغييرات جوهرية: التقسيم اتغير تماماً ودخلت حاجات جديدة.</li>
+<li>لو أخدت الشهادة قبل 2021، لازم تقرا النسخة السابعة، لأن فيها كونسيبت وتقسيمة مختلفة خالص عن اللي انت اتعلمته وامتحنت فيه.</li>
+<li>ولو بتاخد الشهادة دلوقتي، اعرف إن الأساس اللي بتذاكره هو النسخة الجديدة.</li>
+<li>ما تكتفيش بالكتاب والشهادة: اقرا، وخد كورسات، واتكلم مع ناس خبرة أكتر، وابني على الكلام اللي انت عملته عملياً.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=3xpu7Q0ArSg" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v12">
+  <div class="chead"><span class="badge">12</span><h3>ازاى نطلع احنا الاتنين كسبانين ؟</h3></div>
+  <div class="meta">مدة الفيديو 5:57</div>
+  <p class="sum">إزاي فعلاً نطلع احنا الاتنين كسبانين في التفاوض، مش مجرد كلام.</p>
+  <ol class="points"><li>كل الناس بتقول عايزين نوصل لعلاقة مكسب ومكسب، بس في معظم الحالات اللي بيحصل هو العكس.</li>
+<li>كل طرف عاوز يطلع بأكبر مكسب من التاني، وده سهل ومش شطارة.</li>
+<li>الشطارة الحقيقية إن الطرفين فعلاً يطلعوا كسبانين، ودي محتاجة تشغيل دماغ والبحث عن بدايل.</li>
+<li>مثال: ميزانية البند أو المشروع قليلة، فبدل ما تضغط على الطرف التاني لحد ما يخسر، تدور على حلول بديلة.</li>
+<li>الاتفاق المعقول بيخلي الطرف التاني عنده نفس الإحساس إنه كسبان، فلما تحتاجه بعدين في المشروع (دعم أو تغييرات) ما يعملكش مشاكل.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=8tpI_LjwP98" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v13">
+  <div class="chead"><span class="badge">13</span><h3>مستقبل ادارة المشروعات &quot; ويبينار&quot;</h3></div>
+  <div class="meta">مدة الفيديو 71:19</div>
+  <p class="sum">ويبينار عن مستقبل إدارة المشروعات ومستقبل مدير المشاريع: إيه اللي الشركات عايزاه، وإيه المهارات اللي بقت هي الفرق.</p>
+  <ol class="points"><li>مدير المشروع بيقضي حوالي 50-75% من وقته في التواصل والتعاملات مع الناس، مش في الشغل الفني.</li>
+<li>الشركات بقت بتدور على الثقة والاحترام والقدرة على إدارة البشر، مش بس الكفاءة الفنية.</li>
+<li>فيه شفت واضح في المهنة: من التركيز على الفنيات للتركيز على مهارات الناس وحل المشاكل واتخاذ القرار.</li>
+<li>لازم تتعلم إزاي تتعامل مع الاستريس والضغط بتاع المشروع.</li>
+<li>مسارك مش لازم يبقى مدير مشروع: ممكن تكون في مكتب إدارة المشروعات وتبقى مدير لمديرين مشاريع.</li>
+<li>نصيحة لمهندس التصميم: انزل الموقع وخد خبرة تنفيذ، وابدأ خد كورسات إدارة مشروعات من دلوقتي.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=ZVdx9FUbLjM" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v14">
+  <div class="chead"><span class="badge">14</span><h3>اجتماع بداية المشروع</h3></div>
+  <div class="meta">مدة الفيديو 6:38</div>
+  <p class="sum">اجتماع بداية المشروع (Kick-off): أهميته، مين بيدعو ليه، وإزاي تديره صح.</p>
+  <ol class="points"><li>اجتماع بداية المشروع خطوة مهمة لأنه في المرحلة الابتدائية، وفيه نوعين: داخلي جوه الشركة، وخارجي مع العميل والاستشاري والإند يوزر والموردين والمقاولين باطن.</li>
+<li>أهميته إن التيم كله يظبط التوقعات: نفهم إيه اللي بيحصل وإيه المتوقع من كل واحد.</li>
+<li>اللي بيدعو للاجتماع بيختلف حسب الشركة: ممكن الجي إم، أو إدارة العقود، أو اللي درس المشروع وباعه، أو مدير المشروع نفسه.</li>
+<li>افتكر إن اللي درسوا المشروع وباعوه قعدوا عليه سنة أو سنتين، وانت بتاخد آخر لقطة، فاسألهم واستفيد منهم.</li>
+<li>لو العميل ما بعتش أجندة، اطلبها منه، ولو ما عملش، اعملها انت وابعتها له كدرافت: هنتكلم في العقد والتقديمات وشكل التقديمات ومواعيد الكومنتات.</li>
+<li>عرّف التيم كله على بعض في الاجتماع، وما تهملش الحاجات دي.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=58a1i5N_qy4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v15">
+  <div class="chead"><span class="badge">15</span><h3>جرائم توفير النفقات</h3></div>
+  <div class="meta">مدة الفيديو 4:50</div>
+  <p class="sum">جرائم توفير النفقات: إيه اللي مينفعش تعمله لما يطلبوا منك كوست ريدكشن.</p>
+  <ol class="points"><li>مشاكل المشروع كلها بتعدي: الجدول الزمني والبادجيت والاستشاري والإند يوزر والمقاولين، بس الجودة هي اللي هتفضل سنين.</li>
+<li>لما يطلبوا منك كوست ريدكشن، ما تقربش للجودة بأي حال: ما تشتريش مواد أقل، وما تشيلش خطوات أو مهام مهمة عشان توفر.</li>
+<li>أي حد عنده خبرة قليلة يقدر يقطع من الجودة، وده مش شغل مدير مشروع.</li>
+<li>التوفير الذكي هو اللي محتاج تشغيل دماغ: مثال صاحبه بص في الرسومات ولقى تعديلات بسيطة بتخلي التركيب يتم في أسبوعين بدل شهر.</li>
+<li>الكوست ريدكشن ملوش علاقة خالص بالجودة.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=v0KcA2i2acY" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v16">
+  <div class="chead"><span class="badge">16</span><h3>عقود ال Open Book Cost Estimation</h3></div>
+  <div class="meta">مدة الفيديو 3:31</div>
+  <p class="sum">عقود الـ Open Book Cost Estimation في الميجا بروجكت ومشاريع الأويل آند جاز.</p>
+  <ol class="points"><li>عقود الميجا بروجكت ومشاريع الأويل آند جاز (EPC) غالباً لامب صم تيرن كي أو كوست بلس.</li>
+<li>مشكلة اللامب صم إن المقاول بيشيل كل المخاطر، وفي الكوست بلس الإند يوزر بيشيل مخاطر أكتر.</li>
+<li>فالناس وصلوا لطريقة توزع المخاطر على الاتنين: الأوبن بوك استيميشن.</li>
+<li>فيها الإند يوزر والمقاول بيفتحوا المشروع مع بعض من البداية، بيدرسوا المشروع والكوست بطريقة شفافة، والمقاول بيعمل الديزاين المبدئي معاهم.</li>
+<li>من مزاياها: خلافات أقل أثناء التنفيذ، وفترة أقصر بين دراسة المشروع وتحويله لعقد EPC.</li>
+<li>الطريقة دي بتتطبق فعلاً في مشاريع الميجا والأويل آند جاز وبتوفر وقت ومشاكل.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=4qHocS3v0zQ" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v17">
+  <div class="chead"><span class="badge">17</span><h3>من أهم مسؤوليات مدير المشروع ضبط و مراقبة التكاليف</h3></div>
+  <div class="meta">مدة الفيديو 6:22</div>
+  <p class="sum">ضبط ومراقبة التكاليف: الشغل المهم في الكوست كنترول مش اللي مكتوب في الكتب.</p>
+  <ol class="points"><li>جزء الكوست كنترول في البيم بوك كلام جميل ومهم، ولازم مدير المشروع يفهمه كويس.</li>
+<li>بس الشغل المهم مش موجود في الكتاب: لو معاك بلانر أو راجل كوست كنترول شاطر هيعمل لك الجرافات والداشبورد، وده مش هو التحدي.</li>
+<li>الشغل الحقيقي يبدأ بدري لما تستلم ملف المشروع: افتح ميزانية المشروع والبادجت وشوف المشروع اترسم واتدرس ازاي.</li>
+<li>راقب الجروس مارجن والبروفيت بتاع المشروع بنفسك.</li>
+<li>الشغل ده ما بيتعملوش ديليجيشن لحد، لازم مدير المشروع يعمله بنفسه لأنه هو التحدي الأساسي بتاعه.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=KocafcZnnc4" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v18">
+  <div class="chead"><span class="badge">18</span><h3>رأى الخبير فى ادارة المشروع</h3></div>
+  <div class="meta">مدة الفيديو 5:16</div>
+  <p class="sum">رأي الخبير (Expert Judgment) في إدارة المشروع: أهم أداة عند مدير المشروع.</p>
+  <ol class="points"><li>أكتر كلمة متكررة في كتاب PMBOK هي Expert Judgment، رأي الخبير، وبتلاقيها دايماً في الأدوات والطرق اللي مدير المشروع بيستخدمها.</li>
+<li>مدير المشروع ما يفترضش إن عنده كل الإجابات.</li>
+<li>التيم اللي شغال معاك، ومديرك، وإدارة الشركة، والإدارات التانية اللي بتستعين بيها، كلهم خبراء في مكانهم.</li>
+<li>ارجع لهم واسألهم واعتمد عليهم، ودي مش ضعف، دي طريقة الشغل الصح.</li>
+<li>الذكاء الحقيقي إنك تكون قادر تدير الأذكياء والخبراء، مش إنك تكون أذكى واحد في الأوضة.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=c3uofiCUtM8" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v19">
+  <div class="chead"><span class="badge">19</span><h3>المشروع أهم من الاجراءات</h3></div>
+  <div class="meta">مدة الفيديو 4:19</div>
+  <p class="sum">إيه الأهم: المشروع نفسه ولا الإجراءات وأفضل الممارسات؟ وإزاي تظبط إجراءاتك على مشروعك.</p>
+  <ol class="points"><li>السؤال نفسه غلط: ما ينفعش تقارن الهدف النهائي للمشروع بالإجراءات، لأن الإجراءات حاجة بتستخدمها عشان تنفذ المشروع مظبوط.</li>
+<li>بعض مديرين المشاريع متخيلين إن قضاء وقت طويل في تطبيق الإجراءات وأفضل الممارسات بشكل حلو هيوصلهم لنجاح المشروع، وده غلط.</li>
+<li>كل مشروع فريد من نوعه، وفيه متغيرات بتحدد أهميته ومدى تعقيده.</li>
+<li>اضبط إجراءاتك بحيث تناسب مشروعك، مش العكس: ما تضبطش مشروعك عشان تنفذ إجراءات بتعطلك.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=nvdn8OYZzrs" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+
+<section class="card" id="v20">
+  <div class="chead"><span class="badge">20</span><h3>اهداف المشروع الحقيقية</h3></div>
+  <div class="meta">مدة الفيديو 3:40</div>
+  <p class="sum">الأهداف الحقيقية للمشروع: مش دايماً الهدف هو الربح، ولازم تعرف أولويات مشروعك.</p>
+  <ol class="points"><li>المفروض المشاريع تبقى متماشية مع أهداف الشركة ورؤيتها وأهدافها بعيدة الأجل.</li>
+<li>الإجابة المنطقية إن المشروع هدفه يدخل ربح للشركة، بس ده مش شرط يكون الهدف الأول، وممكن ما يكونش هدفه من الأساس.</li>
+<li>فيه أهداف كتيرة تانية للمشاريع غير الربح.</li>
+<li>مدير المشروع لازم يفهم أهداف المشروع وأولوياتها بالترتيب، عشان يظبط سلوكه وسلوك التيم على أساسها.</li>
+<li>ولو مش فاهم الأهداف هتغرد بره السرب، فالتركيز على أهدافك هو المهم.</li></ol>
+  <a class="yt" href="https://www.youtube.com/watch?v=VaImC4pXdAk" target="_blank" rel="noopener">اتفرج على الفيديو على يوتيوب</a>
+</section>
+<footer>الصفحة دي جزء من سلسلة شروحات إدارة المشروعات لهيثم القط. الفيديوهات الأصلية على يوتيوب، وكل لينك في الكارت بيوديك للفيديو الكامل.</footer>
+</div>
+<script>(function(){var a=document.getElementById('au')||document.querySelector('audio');if(!a)return;var bs=document.querySelectorAll('.spd button');function set(r){a.playbackRate=r;a.defaultPlaybackRate=r;try{a.preservesPitch=true;}catch(e){}bs.forEach(function(b){var on=parseFloat(b.dataset.r)===r;b.style.background=on?'#12355b':'#fff';b.style.color=on?'#fff':'#12355b';});try{sessionStorage.setItem('rate',r)}catch(e){}}bs.forEach(function(b){b.addEventListener('click',function(){set(parseFloat(b.dataset.r))})});var r=1;try{r=parseFloat(sessionStorage.getItem('rate'))||1}catch(e){}set(r);a.addEventListener('loadedmetadata',function(){set(r)});})();</script></body>
+</html>
