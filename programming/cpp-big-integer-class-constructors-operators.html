@@ -90,6 +90,8 @@ function init(){
   const blob=new Blob([buf],{type:"audio/mpeg"});
   audio=new Audio(URL.createObjectURL(blob));
   audio.preload="metadata";
+  audio.load();
+  audio.addEventListener("durationchange",()=>{ if(isFinite(audio.duration)) document.getElementById("time").textContent="0:00 / "+fmt(audio.duration); });
   audio.addEventListener("loadedmetadata",()=>{document.getElementById("time").textContent="0:00 / "+fmt(audio.duration);});
   audio.addEventListener("timeupdate",()=>{
     const t=audio.currentTime;

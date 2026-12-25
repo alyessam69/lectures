@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقدمة في هياكل البيانات — Introduction to Data Structures</title>
+<style>
+:root{--bg:#0f1420;--card:#161d2b;--card2:#1c2536;--tx:#e8edf6;--dim:#93a1b8;--accent:#3fb6a8;--accent2:#2a8f84;--hl:#204d49;--line:#243046}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;line-height:1.9}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 190px}
+header.top{padding:26px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.crumb{font-size:13px;color:var(--dim);margin-bottom:8px}
+.crumb a{color:var(--dim);text-decoration:none}
+h1{font-size:26px;line-height:1.5;margin:6px 0 6px}
+.sub{color:var(--dim);font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--dim)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0 26px}
+nav.toc h2{font-size:15px;margin:0 0 8px;color:var(--accent)}
+nav.toc ol{margin:0;padding-inline-start:20px;font-size:14.5px}
+nav.toc li{margin:3px 0}
+nav.toc a{color:var(--tx);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+section.axis{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 22px}
+section.axis h2{font-size:20px;margin:0 0 6px;line-height:1.6}
+.axisn{display:inline-block;background:var(--accent2);color:#eafffb;border-radius:8px;font-size:12.5px;padding:2px 9px;margin-inline-end:8px;vertical-align:middle}
+ul.kp{margin:10px 0 14px;padding-inline-start:22px;font-size:14.5px;color:#cfe0da}
+ul.kp li{margin:4px 0}
+p.narr{font-size:17px;margin:0 0 4px;color:var(--tx)}
+.s{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}
+.s:hover{background:#22304a}
+.s.on{background:var(--hl);box-shadow:inset 0 -2px 0 var(--accent)}
+pre{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6;margin:14px 0}
+code{font-family:"Cascadia Mono",Consolas,monospace}
+.codetitle{font-size:13px;color:var(--dim);margin:16px 0 -6px;direction:ltr;text-align:left}
+.player{position:fixed;inset-inline:0;bottom:0;background:rgba(14,19,29,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 14px 12px;z-index:50}
+.player .row{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.pbtn{background:var(--accent);border:0;color:#06201d;width:44px;height:44px;border-radius:50%;font-size:17px;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pbtn.sec{background:var(--card2);color:var(--tx);width:36px;height:36px;font-size:13px}
+.bar{flex:1;height:8px;background:#233047;border-radius:99px;position:relative;cursor:pointer}
+.bar .fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent);border-radius:99px;width:0}
+.time{font-size:12.5px;color:var(--dim);min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+.speeds{display:flex;gap:4px;flex-wrap:wrap}
+.sp{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:4px 7px;cursor:pointer}
+.sp.on{background:var(--accent2);color:#eafffb;border-color:var(--accent2)}
+.ptitle{max-width:900px;margin:0 auto 6px;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{color:var(--dim);font-size:13px;text-align:center;padding:20px 0 40px}
+@media(max-width:560px){h1{font-size:21px}section.axis{padding:14px 14px}p.narr{font-size:16.5px}.time{min-width:78px;font-size:11.5px}.speeds{display:none}.player .row{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumb"><a href="../index.html">المحاضرات</a> › محاضرة 14 من 23</div>
+<h1>مقدمة في هياكل البيانات</h1>
+<p class="sub">إيه هياكل البيانات، وليه مش كفاية إننا نعرف مصفوفة، وخريطة الطريق اللي جاية: من الستاك للجراف.</p>
+<div class="chips"><span class="chip">Data Structures</span><span class="chip">C++</span><span class="chip">Algorithms</span></div>
+</header>
+<nav class="toc"><h2>محاور المحاضرة</h2><ol><li><a href="#what">إيه هياكل البيانات أصلاً؟</a></li><li><a href="#why-not-array">ليه المصفوفة مش كفاية؟</a></li><li><a href="#map">خريطة الطريق: الهياكل اللي جاية</a></li><li><a href="#cost">تكلفة العمليات</a></li><li><a href="#decorator">مثال الديكوريتور</a></li><li><a href="#how-to-study">إزاي تذاكر الجزء ده؟</a></li><li><a href="#measure">إزاي تقيس وتختار</a></li><li><a href="#wrap">خلاصة</a></li></ol></nav>
+<section class="axis" id="what"><h2><span class="axisn">المحور 1</span>إيه هياكل البيانات أصلاً؟</h2><ul class="kp"><li>الهيكل هو طريقة تخزين البيانات</li><li>الاختيار بيحدد سرعة العمليات</li><li>نفس البيانات بهياكل مختلفة بتدي أداء مختلف</li></ul><p class="narr"><span class="s" data-i="0">بعد ما خلصنا البرمجة والتصميم، بنبدأ مرحلة جديدة: هياكل البيانات.</span> <span class="s" data-i="1">السؤال الأول: إيه هو هيكل البيانات؟</span> <span class="s" data-i="2">الهيكل هو طريقة تخزين البيانات في الذاكرة، وتنظيمها، والوصول ليها.</span> <span class="s" data-i="3">وليه ده مهم؟ لأن نفس البيانات، لو خزنتها بطريقتين مختلفتين، العمليات عليها هتفرق جداً في السرعة.</span> <span class="s" data-i="4">مثلاً البحث عن رقم في قائمة مش مرتبة، لازم تمر على كل العناصر.</span> <span class="s" data-i="5">ولو رتبتها أو خزنتها في هيكل تاني، البحث ممكن يبقى أسرع بكتير.</span> <span class="s" data-i="6">فالهيكل مش تفصيلة تنفيذ، هو قرار تصميمي.</span> <span class="s" data-i="7">والاختيار الغلط بيكلفك أداء، والاختيار الصح بيوفر عليك شغل كتير.</span></p></section>
+<section class="axis" id="why-not-array"><h2><span class="axisn">المحور 2</span>ليه المصفوفة مش كفاية؟</h2><ul class="kp"><li>المصفوفة ممتازة للوصول بالفهرس</li><li>ضعيفة في الإدخال والحذف في النص</li><li>الحجم الثابت مشكلة في حالات كتير</li></ul><p class="narr"><span class="s" data-i="8">طيب، ليه مش بنستخدم المصفوفة وخلاص؟</span> <span class="s" data-i="9">المصفوفة ممتازة في حاجة واحدة: الوصول لعنصر بالفهرس، وده سريع جداً.</span> <span class="s" data-i="10">إنما لو عايز تضيف عنصر في النص، لازم تنقل كل اللي بعده.</span> <span class="s" data-i="11">ولو عايز تحذف من النص، نفس المشكلة.</span> <span class="s" data-i="12">ولو الحجم مش معروف مقدماً، المصفوفة الثابتة مش هتنفع.</span> <span class="s" data-i="13">والقائمة المتصلة بتحل مشكلة الإدخال والحذف، لأن العناصر مش متجاورة، كل عنصر بيشاور على اللي بعده.</span> <span class="s" data-i="14">إنما بتبقى أبطأ في الوصول، لأنك لازم تمشي من الأول.</span> <span class="s" data-i="15">فكل هيكل ليه نقاط قوة ونقاط ضعف، والاختيار بيعتمد على العملية اللي بتعملها أكتر.</span></p></section>
+<section class="axis" id="map"><h2><span class="axisn">المحور 3</span>خريطة الطريق: الهياكل اللي جاية</h2><ul class="kp"><li>ستاك وكيو: ترتيب الوصول</li><li>شجرة وبايناري سيرش تري: بحث سريع</li><li>ديكشنري/هاش: وصول فوري بالمفتاح</li><li>جراف: علاقات معقدة</li></ul><p class="narr"><span class="s" data-i="16">المحاضرة دي بتعرض خريطة الطريق للجزء الجاي من الكورس.</span> <span class="s" data-i="17">أول هيكلين: الستاك والكيو.</span> <span class="s" data-i="18">الستاك بيمشي بقاعدة آخر واحد يدخل أول واحد يخرج.</span> <span class="s" data-i="19">والكيو بيمشي بقاعدة أول واحد يدخل أول واحد يخرج.</span> <span class="s" data-i="20">وبعدهم الشجرة، وهي هيكل هرمي، وليه أنواع كتير.</span> <span class="s" data-i="21">وأبسط أنواعها البايناري سيرش تري، وده بيخلي البحث سريع جداً.</span> <span class="s" data-i="22">وبعدها الديكشنري، اللي بنسميه الهاش تيبل، وده بيخليك توصل للقيمة بالمفتاح على طول.</span> <span class="s" data-i="23">وبعدها الجراف، وهو شبكة من العقد والعلاقات، ومفيد في الخرايط والمسارات.</span> <span class="s" data-i="24">والترتيب ده مش عشوائي، كل هيكل بيبني على اللي قبله.</span> <span class="s" data-i="25">والجراف من غير خوارزميات ملهاش معنى، عشان كده بيتشرح مع الخوارزميات.</span></p></section>
+<section class="axis" id="cost"><h2><span class="axisn">المحور 4</span>تكلفة العمليات</h2><ul class="kp"><li>كل عملية ليها تكلفة</li><li>الوصول بالفهرس رخيص، البحث غالي</li><li>المقارنة بين الهياكل بتتم بالعمليات مش بالشكل</li></ul><p class="narr"><span class="s" data-i="26">وفيه فكرة لازم تبقى في دماغك من دلوقتي: كل عملية ليها تكلفة.</span> <span class="s" data-i="27">الوصول لعنصر بالفهرس تكلفته ثابتة، مهما كانت المصفوفة كبيرة.</span> <span class="s" data-i="28">البحث عن عنصر في قائمة مش مرتبة، تكلفته بتزيد مع الحجم.</span> <span class="s" data-i="29">الإدخال في أول قائمة متصلة رخيص، إنما في مصفوفة غالي.</span> <span class="s" data-i="30">والمقارنة بين الهياكل مش بالشكل، بالعمليات اللي انت محتاجها.</span> <span class="s" data-i="31">ولو مش عارف أكتر عملية هتستخدمها، اختار الوسط، أو قيس بنفسك.</span> <span class="s" data-i="32">والقياس مش عيب، هو أسلوب مهندس.</span> <span class="s" data-i="33">والفكرة دي هي أساس اختيار الهيكل الصح.</span></p></section>
+<section class="axis" id="decorator"><h2><span class="axisn">المحور 5</span>مثال الديكوريتور</h2><p class="narr"><span class="s" data-i="34">وفيه مثال حلو في المحاضرة عن الديكوريتور.</span> <span class="s" data-i="35">الفكرة إنك بتلف كائن جوه كائن، وكل طبقة تضيف سلوك.</span> <span class="s" data-i="36">زي مكعبات الليجو: نفس المكعبة، لكن بتتبني بأشكال مختلفة.</span> <span class="s" data-i="37">والكود بيبني سلسلة، وكل طبقة بتنادي اللي جواها.</span> <span class="s" data-i="38">والنتيجة إنك بتضيف سلوك من غير ما تعدل الكلاس الأصلي.</span> <span class="s" data-i="39">والدرس إن الأنماط دي أفكار، مش كود ثابت.</span> <span class="s" data-i="40">عشان كده المحاضر قال ما تتعلقش بالأنماط دلوقتي، افهم الفكرة وامشي.</span></p></section>
+<section class="axis" id="how-to-study"><h2><span class="axisn">المحور 6</span>إزاي تذاكر الجزء ده؟</h2><ul class="kp"><li>كل هيكل: افهمه، اعمله بنفسك، استخدمه في مسألة</li><li>الحل بنفسك هو اللي بيثبت</li><li>وقت الحل جزء من المحاضرة</li></ul><p class="narr"><span class="s" data-i="41">آخر نقطة في المحاضرة كانت عن طريقة المذاكرة.</span> <span class="s" data-i="42">الطلبة طلبوا وقت للحل جوه المحاضرة، والمحاضر وافق.</span> <span class="s" data-i="43">والسبب إن الهياكل مش بتتفهم بالقراية، بتتفهم بالتنفيذ.</span> <span class="s" data-i="44">كل هيكل هتدرسه، اعمل ثلاث حاجات: افهمه، واكتبه بنفسك، واستخدمه في مسألة.</span> <span class="s" data-i="45">ولو قدرت تشرحه لحد تاني، يبقى فهمته.</span> <span class="s" data-i="46">والحفظ مش هينفع هنا، لأن كل هيكل ليه حالات استخدام مختلفة.</span> <span class="s" data-i="47">واللي بيفرق بين واحد حافظ وواحد فاهم هو إنه يعرف يختار.</span> <span class="s" data-i="48">والاختيار مش بييجي غير من التجربة.</span></p></section>
+<section class="axis" id="measure"><h2><span class="axisn">المحور 7</span>إزاي تقيس وتختار</h2><ul class="kp"><li>قيس بالأرقام مش بالإحساس</li><li>ابدأ بالحل البسيط وبعدين حسّن</li><li>الحجم الحقيقي للبيانات بيفرق</li></ul><p class="narr"><span class="s" data-i="49">قبل ما نكمل، فيه نصيحة عملية عن الاختيار.</span> <span class="s" data-i="50">ما تختارش هيكل بالإحساس، اختار بالأرقام.</span> <span class="s" data-i="51">اكتب الحل البسيط الأول، وقيسه على بيانات حقيقية.</span> <span class="s" data-i="52">وبعدها شوف فين المشكلة: في الوقت ولا في الذاكرة.</span> <span class="s" data-i="53">والهيكل الصح هو اللي بيحل المشكلة اللي عندك، مش اللي شكله أحلى.</span> <span class="s" data-i="54">وفيه نقطة تانية: حجم البيانات بيفرق.</span> <span class="s" data-i="55">اللي شغال على عشرة عناصر ممكن يفشل على مليون.</span> <span class="s" data-i="56">وعشان كده بنقيس على الحجم الحقيقي، مش على عينة صغيرة.</span> <span class="s" data-i="57">والاختيار ده مهارة بتتحسن بالتجربة.</span> <span class="s" data-i="58">وكل مرة تختار غلط، بتتعلم حالة جديدة.</span></p></section>
+<section class="axis" id="wrap"><h2><span class="axisn">المحور 8</span>خلاصة</h2><p class="narr"><span class="s" data-i="59">خلاصة المحاضرة إن هياكل البيانات هي أدوات، وكل أداة ليها استخدام.</span> <span class="s" data-i="60">المصفوفة للوصول السريع، والقائمة للإدخال والحذف، والستاك للترتيب العكسي، والكيو للترتيب الطبيعي.</span> <span class="s" data-i="61">والشجرة للبحث، والهاش للوصول المباشر، والجراف للعلاقات.</span> <span class="s" data-i="62">واللي بيفرق في الشغل الحقيقي هو إنك تختار الصح، مش إنك تعرف الكل.</span></p></section>
+<div class="foot">شرح صوتي بالعامية المصرية — الصوت جوه الصفحة، والنص بيمشي مع الصوت.</div>
+</div>
+<div class="player">
+<div class="ptitle" id="ptitle">جاهز للتشغيل</div>
+<div class="row">
+<button class="pbtn" id="play" aria-label="تشغيل">▶</button>
+<button class="pbtn sec" id="back" aria-label="رجوع 10 ثواني">−10</button>
+<button class="pbtn sec" id="fwd" aria-label="تقدم 10 ثواني">+10</button>
+<div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+<div class="time" id="time">0:00 / 0:00</div>
+<div class="speeds" id="speeds"></div>
+</div>
+</div>
+<script>
+const TIMINGS = [];
+const AUDIO_B64 = "";
+let audio=null, idx=-1;
+function fmt(t){ if(!isFinite(t)) return "0:00"; t=Math.max(0,t|0); const m=(t/60)|0, s=t%60; return m+":"+(s<10?"0":"")+s; }
+function init(){
+  const bin=atob(AUDIO_B64); const len=bin.length; const buf=new Uint8Array(len);
+  for(let i=0;i<len;i++) buf[i]=bin.charCodeAt(i);
+  const blob=new Blob([buf],{type:"audio/mpeg"});
+  audio=new Audio(URL.createObjectURL(blob));
+  audio.preload="metadata";
+  audio.load();
+  audio.addEventListener("durationchange",()=>{ if(isFinite(audio.duration)) document.getElementById("time").textContent="0:00 / "+fmt(audio.duration); });
+  audio.addEventListener("loadedmetadata",()=>{document.getElementById("time").textContent="0:00 / "+fmt(audio.duration);});
+  audio.addEventListener("timeupdate",()=>{
+    const t=audio.currentTime;
+    document.getElementById("fill").style.width=(audio.duration? (t/audio.duration*100):0)+"%";
+    document.getElementById("time").textContent=fmt(t)+" / "+fmt(audio.duration);
+    let lo=0,hi=TIMINGS.length-1,found=-1;
+    while(lo<=hi){const mid=(lo+hi)>>1; if(t>=TIMINGS[mid][0]&&t<TIMINGS[mid][1]){found=mid;break;} else if(t<TIMINGS[mid][0]) hi=mid-1; else lo=mid+1;}
+    if(found!==idx) setActive(found);
+  });
+  audio.addEventListener("play",()=>{document.getElementById("play").textContent="❚❚";});
+  audio.addEventListener("pause",()=>{document.getElementById("play").textContent="▶";});
+  audio.addEventListener("ended",()=>{setActive(-1);document.getElementById("play").textContent="▶";});
+  document.getElementById("play").onclick=()=>{ if(audio.paused) audio.play(); else audio.pause(); };
+  document.getElementById("back").onclick=()=>{ audio.currentTime=Math.max(0,audio.currentTime-10); };
+  document.getElementById("fwd").onclick=()=>{ audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+10); };
+  document.getElementById("bar").onclick=(e)=>{ const r=e.currentTarget.getBoundingClientRect(); const p=(e.clientX-r.left)/r.width; if(audio.duration) audio.currentTime=p*audio.duration; };
+  const sp=document.getElementById("speeds");
+  [0.75,1,1.25,1.5,1.75,2].forEach(v=>{
+    const b=document.createElement("button"); b.className="sp"+(v===1?" on":""); b.textContent=v+"×";
+    b.onclick=()=>{ audio.playbackRate=v; document.querySelectorAll(".sp").forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
+    sp.appendChild(b);
+  });
+  document.querySelectorAll(".s").forEach(el=>{
+    el.addEventListener("click",()=>{ const i=+el.dataset.i; if(!audio.duration) return; audio.currentTime=TIMINGS[i][0]+0.01; audio.play(); });
+  });
+}
+function setActive(i){
+  if(idx>=0){const p=document.querySelector('.s[data-i="'+idx+'"]'); if(p) p.classList.remove("on");}
+  idx=i;
+  if(i>=0){
+    const el=document.querySelector('.s[data-i="'+i+'"]'); if(!el) return;
+    el.classList.add("on");
+    const r=el.getBoundingClientRect();
+    if(r.top<120||r.bottom>window.innerHeight-170) el.scrollIntoView({block:"center",behavior:"smooth"});
+    document.getElementById("ptitle").textContent=el.closest("section").querySelector("h2").textContent.trim();
+  }
+}
+window.addEventListener("load",init);
+</script>
+</body>
+</html>

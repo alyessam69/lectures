@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسة حل مسائل: الماتشات، مثلث باسكال، وقوى الاتنين — Problem Session — tournament matches, Pascal's triangle, powers of two</title>
+<style>
+:root{--bg:#0f1420;--card:#161d2b;--card2:#1c2536;--tx:#e8edf6;--dim:#93a1b8;--accent:#3fb6a8;--accent2:#2a8f84;--hl:#204d49;--line:#243046}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;line-height:1.9}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 190px}
+header.top{padding:26px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.crumb{font-size:13px;color:var(--dim);margin-bottom:8px}
+.crumb a{color:var(--dim);text-decoration:none}
+h1{font-size:26px;line-height:1.5;margin:6px 0 6px}
+.sub{color:var(--dim);font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--dim)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0 26px}
+nav.toc h2{font-size:15px;margin:0 0 8px;color:var(--accent)}
+nav.toc ol{margin:0;padding-inline-start:20px;font-size:14.5px}
+nav.toc li{margin:3px 0}
+nav.toc a{color:var(--tx);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+section.axis{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 22px}
+section.axis h2{font-size:20px;margin:0 0 6px;line-height:1.6}
+.axisn{display:inline-block;background:var(--accent2);color:#eafffb;border-radius:8px;font-size:12.5px;padding:2px 9px;margin-inline-end:8px;vertical-align:middle}
+ul.kp{margin:10px 0 14px;padding-inline-start:22px;font-size:14.5px;color:#cfe0da}
+ul.kp li{margin:4px 0}
+p.narr{font-size:17px;margin:0 0 4px;color:var(--tx)}
+.s{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}
+.s:hover{background:#22304a}
+.s.on{background:var(--hl);box-shadow:inset 0 -2px 0 var(--accent)}
+pre{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6;margin:14px 0}
+code{font-family:"Cascadia Mono",Consolas,monospace}
+.codetitle{font-size:13px;color:var(--dim);margin:16px 0 -6px;direction:ltr;text-align:left}
+.player{position:fixed;inset-inline:0;bottom:0;background:rgba(14,19,29,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 14px 12px;z-index:50}
+.player .row{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.pbtn{background:var(--accent);border:0;color:#06201d;width:44px;height:44px;border-radius:50%;font-size:17px;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pbtn.sec{background:var(--card2);color:var(--tx);width:36px;height:36px;font-size:13px}
+.bar{flex:1;height:8px;background:#233047;border-radius:99px;position:relative;cursor:pointer}
+.bar .fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent);border-radius:99px;width:0}
+.time{font-size:12.5px;color:var(--dim);min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+.speeds{display:flex;gap:4px;flex-wrap:wrap}
+.sp{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:4px 7px;cursor:pointer}
+.sp.on{background:var(--accent2);color:#eafffb;border-color:var(--accent2)}
+.ptitle{max-width:900px;margin:0 auto 6px;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{color:var(--dim);font-size:13px;text-align:center;padding:20px 0 40px}
+@media(max-width:560px){h1{font-size:21px}section.axis{padding:14px 14px}p.narr{font-size:16.5px}.time{min-width:78px;font-size:11.5px}.speeds{display:none}.player .row{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumb"><a href="../index.html">المحاضرات</a> › محاضرة 23 من 23</div>
+<h1>جلسة حل مسائل: الماتشات، مثلث باسكال، وقوى الاتنين</h1>
+<p class="sub">آخر جلسة في الكورس: أربع مسائل، وأهم درس فيها إن قراية المسألة جزء من الحل.</p>
+<div class="chips"><span class="chip">Problem Solving</span><span class="chip">Math</span><span class="chip">Arrays</span><span class="chip">LeetCode</span></div>
+</header>
+<nav class="toc"><h2>محاور المحاضرة</h2><ol><li><a href="#reading">قراية المسألة جزء من الحل</a></li><li><a href="#tournament">عدد الماتشات</a></li><li><a href="#pascal">مثلث باسكال</a></li><li><a href="#power">قوى الاتنين</a></li><li><a href="#rotated">أصغر عنصر في مصفوفة مدورة</a></li><li><a href="#patterns">أنماط بتتكرر في المسائل</a></li><li><a href="#wrap">خلاصة الكورس</a></li></ol></nav>
+<section class="axis" id="reading"><h2><span class="axisn">المحور 1</span>قراية المسألة جزء من الحل</h2><p class="narr"><span class="s" data-i="0">آخر جلسة في الكورس، وبدأت بدرس مهم جداً.</span> <span class="s" data-i="1">طالب قرا المسألة، ولقى الحل نفسه في صياغتها، فافتكر إن حله غلط.</span> <span class="s" data-i="2">والنقطة إن قراية المسألة بنفسها جزء من الحل.</span> <span class="s" data-i="3">المسألة مكتوبة بدقة، وكل كلمة فيها معنى.</span> <span class="s" data-i="4">ولو قريتها بسرعة، هتحل مسألة تانية غير اللي مطلوبة.</span> <span class="s" data-i="5">والدرس ده هيفضل معاك في كل مقابلة شغل.</span> <span class="s" data-i="6">والقاعدة: اقرا مرتين، وحل مرة.</span></p></section>
+<section class="axis" id="tournament"><h2><span class="axisn">المحور 2</span>عدد الماتشات</h2><ul class="kp"><li>لو عدد الفرق زوجي، كل جولة بتقسم على اتنين</li><li>لو فردي، فريق بياخد راحة</li><li>وفيه حل أسرع بكتير</li></ul><p class="narr"><span class="s" data-i="7">أول مسألة: عدد الماتشات في بطولة.</span> <span class="s" data-i="8">كل ماتش بيخرج فريق واحد، والباقي بيكمل.</span> <span class="s" data-i="9">لو عدد الفرق زوجي، بيتبقى نصهم.</span> <span class="s" data-i="10">ولو فردي، فريق بياخد راحة، والباقي بيتقسم.</span> <span class="s" data-i="11">والحل المباشر بيحاكي البطولة جولة ورا جولة.</span> <span class="s" data-i="12">وهو حل صح، وبيمشي مع المنطق.</span> <span class="s" data-i="13">إنما فيه حل تاني أسرع، وأبسط.</span> <span class="s" data-i="14">كل ماتش بيقصي فريق واحد، ولازم يفضل فايز واحد.</span> <span class="s" data-i="15">يعني عدد الماتشات = عدد الفرق ناقص واحد.</span> <span class="s" data-i="16">والدرس إن فهم المشكلة من زاوية تانية بيوفر شغل كتير.</span> <span class="s" data-i="17">والحل البسيط مش دايماً أوضح، بس هنا هو الأصح.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2using namespace std;34// Approach 1: Iterative Simulation (As explained by Student 3 &amp; Instructor)5int countMatchesIterative(int n) {6 int totalMatches = 0;7 while (n &gt; 1) {8 if (n % 2 == 0) {9 totalMatches += n / 2;10 n = n / 2;11 } else {12 totalMatches += (n - 1) / 2;13 n = (n - 1) / 2 + 1; // One team gets a bye14 }15 }16 return totalMatches;17}1819// Approach 2: Recursive Solution (As coded by the Instructor)20int calculateTeamMatches(int n) {21 if (n &lt;= 1) return 0;22 if (n == 2) return 1;23 24 if (n % 2 != 0) { // Odd25 int matchesPlayed = (n - 1) / 2;26 int teamsAdvancing = matchesPlayed + 1;27 return matchesPlayed + calculateTeamMatches(teamsAdvancing);28 } else { // Even29 int matchesPlayed = n / 2;30 return matchesPlayed + calculateTeamMatches(matchesPlayed);31 }32}3334// Approach 3: Mathematical Pattern (O(1) Solution mentioned by Instructor)35// Total matches is always exactly n - 1 because every match eliminates exactly one team.36int countMatchesMathematical(int n) {37 return n - 1;38}3940int main() {41 int n = 7;42 cout &lt;&lt; "Iterative Result for n=7: " &lt;&lt; countMatchesIterative(n) &lt;&lt; endl;43 cout &lt;&lt; "Recursive Result for n=7: " &lt;&lt; calculateTeamMatches(n) &lt;&lt; endl;44 cout &lt;&lt; "Mathematical Result for n=7: " &lt;&lt; countMatchesMathematical(n) &lt;&lt; endl;45 return 0;46}</code></pre></section>
+<section class="axis" id="pascal"><h2><span class="axisn">المحور 3</span>مثلث باسكال</h2><ul class="kp"><li>كل رقم مجموع الرقمين اللي فوقه</li><li>أول وآخر خانة دايماً واحد</li><li>البناء صف ورا صف</li></ul><p class="narr"><span class="s" data-i="18">تاني مسألة: مثلث باسكال.</span> <span class="s" data-i="19">المثلث بيبدأ بواحد، وكل صف بيزيد عنصر.</span> <span class="s" data-i="20">وكل رقم جوه الصف هو مجموع الرقمين اللي فوقه.</span> <span class="s" data-i="21">وأول وآخر رقم في كل صف دايماً واحد.</span> <span class="s" data-i="22">والحل بيبني صف ورا صف.</span> <span class="s" data-i="23">وبيحسب كل رقم من الصف اللي قبله.</span> <span class="s" data-i="24">والدرس إن الحل التراكمي بيبني الناتج خطوة بخطوة.</span> <span class="s" data-i="25">وده قريب من فكرة البرمجة الديناميكية.</span> <span class="s" data-i="26">واللي فهم النمط ده، بيحل مسائل كتير شبهه.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3using namespace std;45vector&lt;vector&lt;int&gt;&gt; generatePascalTriangle(int numRows) {6 vector&lt;vector&lt;int&gt;&gt; triangle;7 8 if (numRows &lt;= 0) return triangle;9 10 for (int i = 0; i &lt; numRows; ++i) {11 vector&lt;int&gt; row(i + 1, 1); // Initialize row with 1s (handles edges automatically)12 13 // Calculate inner elements based on the previous row14 for (int j = 1; j &lt; i; ++j) {15 row[j] = triangle[i - 1][j - 1] + triangle[i - 1][j];16 }17 18 triangle.push_back(row);19 }20 21 return triangle;22}2324void printTriangle(const vector&lt;vector&lt;int&gt;&gt;&amp; triangle) {25 for (const auto&amp; row : triangle) {26 for (int val : row) {27 cout &lt;&lt; val &lt;&lt; " ";28 }29 cout &lt;&lt; endl;30 }31}3233int main() {34 int numRows = 5;35 vector&lt;vector&lt;int&gt;&gt; result = generatePascalTriangle(numRows);36 cout &lt;&lt; "Pascal's Triangle (" &lt;&lt; numRows &lt;&lt; " rows):" &lt;&lt; endl;37 printTriangle(result);38 return 0;39}</code></pre></section>
+<section class="axis" id="power"><h2><span class="axisn">المحور 4</span>قوى الاتنين</h2><ul class="kp"><li>القسمة المتكررة بتشتغل</li><li>العمليات على البتات أسرع</li><li>الاختيار بيعتمد على الوضوح</li></ul><p class="narr"><span class="s" data-i="27">تالت مسألة: هل الرقم قوة للاتنين؟</span> <span class="s" data-i="28">الحل المباشر: اقسم على اتنين كل مرة، ولو وصلت لواحد يبقى أيوه.</span> <span class="s" data-i="29">ولو ظهر كسر في أي خطوة، يبقى لأ.</span> <span class="s" data-i="30">والحل ده واضح وسهل.</span> <span class="s" data-i="31">إنما فيه حل أسرع باستخدام البتات.</span> <span class="s" data-i="32">الرقم اللي قوة للاتنين ليه بت واحد بس مفتوح.</span> <span class="s" data-i="33">فلو طرحنا منه واحد، البتات بتنقلب.</span> <span class="s" data-i="34">والنتيجة إن العملية بينهم بتساوي صفر.</span> <span class="s" data-i="35">والحل ده أسرع، إنما أقل وضوحاً.</span> <span class="s" data-i="36">والدرس إنك تختار بين الوضوح والسرعة حسب الحالة.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2using namespace std;34// Approach 1: Iterative Division5bool isPowerOfTwoIterative(int n) {6 if (n &lt;= 0) return false;7 while (n &gt; 1) {8 if (n % 2 != 0) return false;9 n /= 2;10 }11 return true;12}1314// Approach 2: Recursion15bool isPowerOfTwoRecursive(int n) {16 if (n == 1) return true;17 if (n &lt;= 0 || n % 2 != 0) return false;18 return isPowerOfTwoRecursive(n / 2);19}2021// Approach 3: Bit Manipulation (O(1) Solution emphasized by Instructor)22// A power of 2 has exactly one '1' bit in its binary representation.23// Subtracting 1 flips all bits after the rightmost '1'.24// Therefore, n &amp; (n - 1) will be 0 ONLY if n is a power of 2.25bool isPowerOfTwoBitwise(int n) {26 return n &gt; 0 &amp;&amp; (n &amp; (n - 1)) == 0;27}2829int main() {30 int testCases[] = {1, 16, 3, 1024, 1023};31 32 cout &lt;&lt; "--- Bitwise Approach ---" &lt;&lt; endl;33 for (int n : testCases) {34 cout &lt;&lt; "isPowerOfTwo(" &lt;&lt; n &lt;&lt; ") = " 35 &lt;&lt; (isPowerOfTwoBitwise(n) ? "true" : "false") &lt;&lt; endl;36 }37 38 return 0;39}</code></pre></section>
+<section class="axis" id="rotated"><h2><span class="axisn">المحور 5</span>أصغر عنصر في مصفوفة مدورة</h2><p class="narr"><span class="s" data-i="37">آخر مسألة: مصفوفة مرتبة، لكن اتلفت.</span> <span class="s" data-i="38">المطلوب أصغر عنصر.</span> <span class="s" data-i="39">الحل المباشر: امشي على كل العناصر وخد الأصغر، وده بطيء.</span> <span class="s" data-i="40">والحل الأسرع بيستخدم إن المصفوفة مرتبة أصلاً.</span> <span class="s" data-i="41">فبتستخدم البحث الثنائي، وبتقارن العنصر الأوسط بالأخير.</span> <span class="s" data-i="42">ولو الأوسط أكبر، يبقى الأصغر في النص التاني.</span> <span class="s" data-i="43">ولو أصغر، يبقى الأصغر في النص الأول.</span> <span class="s" data-i="44">وبتقلل النطاق لحد ما توصل.</span> <span class="s" data-i="45">والدرس إن المعلومة المخفية في المسألة بتوفر حل أسرع.</span> <span class="s" data-i="46">والمعلومة هنا إن المصفوفة مرتبة قبل اللف.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3#include &lt;algorithm&gt;4using namespace std;56// Approach 1: Linear Scan (Discussed by Student 4 &amp; Initially coded by Instructor)7// Time Complexity: O(N)8int findMinLinear(vector&lt;int&gt;&amp; nums) {9 int minVal = nums[0];10 for (size_t i = 1; i &lt; nums.size(); ++i) {11 if (nums[i] &lt; minVal) {12 return nums[i]; // Found the pivot/drop point13 }14 minVal = min(minVal, nums[i]);15 }16 return minVal; // Array was not actually rotated or fully sorted17}1819// Approach 2: Binary Search (Required Optimal Solution discussed at end of lecture)20// Time Complexity: O(log N)21int findMinBinarySearch(vector&lt;int&gt;&amp; nums) {22 int left = 0;23 int right = nums.size() - 1;24 25 // If the array is not rotated (already sorted)26 if (nums[left] &lt; nums[right]) {27 return nums[left];28 }29 30 while (left &lt; right) {31 int mid = left + (right - left) / 2;32 33 // Check if mid is the pivot point34 if (mid &lt; right &amp;&amp; nums[mid] &gt; nums[mid + 1]) {35 return nums[mid + 1];36 }37 // Check if mid-1 is the pivot point38 if (mid &gt; left &amp;&amp; nums[mid] &lt; nums[mid - 1]) {39 return nums[mid];40 }41 42 // Decide which half to search43 // If mid element is greater than rightmost element, 44 // the minimum MUST be in the right half.45 if (nums[mid] &gt; nums[right]) {46 left = mid + 1;47 } 48 // Otherwise, the minimum is in the left half (including mid)49 else {50 right = mid;51 }52 }53 54 return -1; // Should never reach here for valid inputs55}5657int main() {58 vector&lt;int&gt; arr1 = {3, 4, 5, 1, 2}; // Rotated59 vector&lt;int&gt; arr2 = {4, 5, 6, 7, 0, 1, 4}; // Rotated with duplicates60 vector&lt;int&gt; arr3 = {1, 2, 3, 4, 5}; // Not rotated61 62 cout &lt;&lt; "Linear Search Results:" &lt;&lt; endl;63 cout &lt;&lt; "Min of [3,4,5,1,2]: " &lt;&lt; findMinLinear(arr1) &lt;&lt; endl;64 cout &lt;&lt; "Min of [4,5,6,7,0,1,4]: " &lt;&lt; findMinLinear(arr2) &lt;&lt; endl;65 66 cout &lt;&lt; "\nBinary Search Results (Optimal):" &lt;&lt; endl;67 cout &lt;&lt; "Min of [3,4,5,1,2]: " &lt;&lt; findMinBinarySearch(arr1) &lt;&lt; endl;68 cout &lt;&lt; "Min of [4,5,6,7,0,1,4]: " &lt;&lt; findMinBinarySearch(arr2) &lt;&lt; endl;69 cout &lt;&lt; "Min of [1,2,3,4,5]: " &lt;&lt; findMinBinarySearch(arr3) &lt;&lt; endl;70 71 return 0;72}</code></pre></section>
+<section class="axis" id="patterns"><h2><span class="axisn">المحور 6</span>أنماط بتتكرر في المسائل</h2><p class="narr"><span class="s" data-i="47">وفيه أنماط بتتكرر في المسائل اللي زي دي.</span> <span class="s" data-i="48">أول نمط: مسألة ليها حل رياضي مباشر.</span> <span class="s" data-i="49">زي عدد الماتشات، اللي بيطلع من منطق بسيط.</span> <span class="s" data-i="50">تاني نمط: مسألة بناء تدريجي.</span> <span class="s" data-i="51">زي مثلث باسكال، اللي بيتبني صف ورا صف.</span> <span class="s" data-i="52">تالت نمط: مسألة خصائص.</span> <span class="s" data-i="53">زي قوى الاتنين، اللي بتعتمد على خصيصة في التمثيل الثنائي.</span> <span class="s" data-i="54">ورابع نمط: مسألة بحث في بيانات مرتبة.</span> <span class="s" data-i="55">زي المصفوفة المدورة، اللي بتحل بالبحث الثنائي.</span> <span class="s" data-i="56">ولما تعرف النمط، بتبقى عارف اتجاه الحل.</span> <span class="s" data-i="57">والأنماط دي بتيجي من التدريب، مش من الحفظ.</span> <span class="s" data-i="58">وكل مسألة بتحلها بتزيد مخزون الأنماط عندك.</span></p></section>
+<section class="axis" id="wrap"><h2><span class="axisn">المحور 7</span>خلاصة الكورس</h2><p class="narr"><span class="s" data-i="59">الجلسة دي آخر الكورس، وخلاصتها خلاصة الكورس كله.</span> <span class="s" data-i="60">اقرا المسألة كويس، وابدأ بحل بسيط، وبعدها فكر إزاي تسرعه.</span> <span class="s" data-i="61">واستخدم المعلومات المخفية في المسألة.</span> <span class="s" data-i="62">واختار بين الوضوح والسرعة حسب الحالة.</span> <span class="s" data-i="63">والأهم إنك تحل بنفسك، لأن الحل هو اللي بيثبت الفهم.</span></p></section>
+<div class="foot">شرح صوتي بالعامية المصرية — الصوت جوه الصفحة، والنص بيمشي مع الصوت.</div>
+</div>
+<div class="player">
+<div class="ptitle" id="ptitle">جاهز للتشغيل</div>
+<div class="row">
+<button class="pbtn" id="play" aria-label="تشغيل">▶</button>
+<button class="pbtn sec" id="back" aria-label="رجوع 10 ثواني">−10</button>
+<button class="pbtn sec" id="fwd" aria-label="تقدم 10 ثواني">+10</button>
+<div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+<div class="time" id="time">0:00 / 0:00</div>
+<div class="speeds" id="speeds"></div>
+</div>
+</div>
+<script>
+const TIMINGS = [];
+const AUDIO_B64 = "";
+let audio=null, idx=-1;
+function fmt(t){ if(!isFinite(t)) return "0:00"; t=Math.max(0,t|0); const m=(t/60)|0, s=t%60; return m+":"+(s<10?"0":"")+s; }
+function init(){
+  const bin=atob(AUDIO_B64); const len=bin.length; const buf=new Uint8Array(len);
+  for(let i=0;i<len;i++) buf[i]=bin.charCodeAt(i);
+  const blob=new Blob([buf],{type:"audio/mpeg"});
+  audio=new Audio(URL.createObjectURL(blob));
+  audio.preload="metadata";
+  audio.load();
+  audio.addEventListener("durationchange",()=>{ if(isFinite(audio.duration)) document.getElementById("time").textContent="0:00 / "+fmt(audio.duration); });
+  audio.addEventListener("loadedmetadata",()=>{document.getElementById("time").textContent="0:00 / "+fmt(audio.duration);});
+  audio.addEventListener("timeupdate",()=>{
+    const t=audio.currentTime;
+    document.getElementById("fill").style.width=(audio.duration? (t/audio.duration*100):0)+"%";
+    document.getElementById("time").textContent=fmt(t)+" / "+fmt(audio.duration);
+    let lo=0,hi=TIMINGS.length-1,found=-1;
+    while(lo<=hi){const mid=(lo+hi)>>1; if(t>=TIMINGS[mid][0]&&t<TIMINGS[mid][1]){found=mid;break;} else if(t<TIMINGS[mid][0]) hi=mid-1; else lo=mid+1;}
+    if(found!==idx) setActive(found);
+  });
+  audio.addEventListener("play",()=>{document.getElementById("play").textContent="❚❚";});
+  audio.addEventListener("pause",()=>{document.getElementById("play").textContent="▶";});
+  audio.addEventListener("ended",()=>{setActive(-1);document.getElementById("play").textContent="▶";});
+  document.getElementById("play").onclick=()=>{ if(audio.paused) audio.play(); else audio.pause(); };
+  document.getElementById("back").onclick=()=>{ audio.currentTime=Math.max(0,audio.currentTime-10); };
+  document.getElementById("fwd").onclick=()=>{ audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+10); };
+  document.getElementById("bar").onclick=(e)=>{ const r=e.currentTarget.getBoundingClientRect(); const p=(e.clientX-r.left)/r.width; if(audio.duration) audio.currentTime=p*audio.duration; };
+  const sp=document.getElementById("speeds");
+  [0.75,1,1.25,1.5,1.75,2].forEach(v=>{
+    const b=document.createElement("button"); b.className="sp"+(v===1?" on":""); b.textContent=v+"×";
+    b.onclick=()=>{ audio.playbackRate=v; document.querySelectorAll(".sp").forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
+    sp.appendChild(b);
+  });
+  document.querySelectorAll(".s").forEach(el=>{
+    el.addEventListener("click",()=>{ const i=+el.dataset.i; if(!audio.duration) return; audio.currentTime=TIMINGS[i][0]+0.01; audio.play(); });
+  });
+}
+function setActive(i){
+  if(idx>=0){const p=document.querySelector('.s[data-i="'+idx+'"]'); if(p) p.classList.remove("on");}
+  idx=i;
+  if(i>=0){
+    const el=document.querySelector('.s[data-i="'+i+'"]'); if(!el) return;
+    el.classList.add("on");
+    const r=el.getBoundingClientRect();
+    if(r.top<120||r.bottom>window.innerHeight-170) el.scrollIntoView({block:"center",behavior:"smooth"});
+    document.getElementById("ptitle").textContent=el.closest("section").querySelector("h2").textContent.trim();
+  }
+}
+window.addEventListener("load",init);
+</script>
+</body>
+</html>

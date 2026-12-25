@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البحث والترتيب — وإزاي تقيس كفاءة الخوارزمية — Searching and Sorting — and how to measure an algorithm</title>
+<style>
+:root{--bg:#0f1420;--card:#161d2b;--card2:#1c2536;--tx:#e8edf6;--dim:#93a1b8;--accent:#3fb6a8;--accent2:#2a8f84;--hl:#204d49;--line:#243046}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;line-height:1.9}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 190px}
+header.top{padding:26px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.crumb{font-size:13px;color:var(--dim);margin-bottom:8px}
+.crumb a{color:var(--dim);text-decoration:none}
+h1{font-size:26px;line-height:1.5;margin:6px 0 6px}
+.sub{color:var(--dim);font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--dim)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0 26px}
+nav.toc h2{font-size:15px;margin:0 0 8px;color:var(--accent)}
+nav.toc ol{margin:0;padding-inline-start:20px;font-size:14.5px}
+nav.toc li{margin:3px 0}
+nav.toc a{color:var(--tx);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+section.axis{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 22px}
+section.axis h2{font-size:20px;margin:0 0 6px;line-height:1.6}
+.axisn{display:inline-block;background:var(--accent2);color:#eafffb;border-radius:8px;font-size:12.5px;padding:2px 9px;margin-inline-end:8px;vertical-align:middle}
+ul.kp{margin:10px 0 14px;padding-inline-start:22px;font-size:14.5px;color:#cfe0da}
+ul.kp li{margin:4px 0}
+p.narr{font-size:17px;margin:0 0 4px;color:var(--tx)}
+.s{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}
+.s:hover{background:#22304a}
+.s.on{background:var(--hl);box-shadow:inset 0 -2px 0 var(--accent)}
+pre{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6;margin:14px 0}
+code{font-family:"Cascadia Mono",Consolas,monospace}
+.codetitle{font-size:13px;color:var(--dim);margin:16px 0 -6px;direction:ltr;text-align:left}
+.player{position:fixed;inset-inline:0;bottom:0;background:rgba(14,19,29,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 14px 12px;z-index:50}
+.player .row{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.pbtn{background:var(--accent);border:0;color:#06201d;width:44px;height:44px;border-radius:50%;font-size:17px;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pbtn.sec{background:var(--card2);color:var(--tx);width:36px;height:36px;font-size:13px}
+.bar{flex:1;height:8px;background:#233047;border-radius:99px;position:relative;cursor:pointer}
+.bar .fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent);border-radius:99px;width:0}
+.time{font-size:12.5px;color:var(--dim);min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+.speeds{display:flex;gap:4px;flex-wrap:wrap}
+.sp{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:4px 7px;cursor:pointer}
+.sp.on{background:var(--accent2);color:#eafffb;border-color:var(--accent2)}
+.ptitle{max-width:900px;margin:0 auto 6px;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{color:var(--dim);font-size:13px;text-align:center;padding:20px 0 40px}
+@media(max-width:560px){h1{font-size:21px}section.axis{padding:14px 14px}p.narr{font-size:16.5px}.time{min-width:78px;font-size:11.5px}.speeds{display:none}.player .row{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumb"><a href="../index.html">المحاضرات</a> › محاضرة 18 من 23</div>
+<h1>البحث والترتيب — وإزاي تقيس كفاءة الخوارزمية</h1>
+<p class="sub">من البحث الخطي للبحث الثنائي، ومن الفقاعة للمرج، ومعيار واحد بيقيس كل حاجة: عدد الخطوات.</p>
+<div class="chips"><span class="chip">Algorithms</span><span class="chip">Searching</span><span class="chip">Sorting</span><span class="chip">Complexity</span></div>
+</header>
+<nav class="toc"><h2>محاور المحاضرة</h2><ol><li><a href="#complexity">إزاي نقيس خوارزمية؟</a></li><li><a href="#search">البحث الخطي والبحث الثنائي</a></li><li><a href="#bubble">ترتيب الفقاعة</a></li><li><a href="#quick">الترتيب السريع</a></li><li><a href="#merge">الترتيب بالدمج</a></li><li><a href="#problem">تطبيق: من الحل الساذج للحل الذكي</a></li><li><a href="#wrap">خلاصة</a></li></ol></nav>
+<section class="axis" id="complexity"><h2><span class="axisn">المحور 1</span>إزاي نقيس خوارزمية؟</h2><ul class="kp"><li>الوقت الحقيقي مش مقياس، بيختلف من جهاز لجهاز</li><li>المقياس هو عدد الخطوات كعلاقة بحجم المدخل</li><li>التعقيد بيكبر مع البيانات</li></ul><p class="narr"><span class="s" data-i="0">المحاضرة دي عن البحث والترتيب، وأول حاجة فيها هي أهم حاجة.</span> <span class="s" data-i="1">إزاي نقيس كفاءة خوارزمية؟</span> <span class="s" data-i="2">الطريقة الغلط إنك تقيس بالوقت الحقيقي بالثانية.</span> <span class="s" data-i="3">لأن الوقت بيختلف من جهاز لجهاز، ومن لغة للغة.</span> <span class="s" data-i="4">اللي شغال على جهاز قوي هياخد وقت أقل، وده مش معناه إن خوارزميته أحسن.</span> <span class="s" data-i="5">المقياس الصح هو عدد الخطوات كعلاقة بحجم المدخل.</span> <span class="s" data-i="6">يعني لو ضاعفنا البيانات، عدد الخطوات بيكبر إزاي؟</span> <span class="s" data-i="7">لو بيكبر بنفس النسبة، الخوارزمية خطية.</span> <span class="s" data-i="8">ولو بيكبر بشكل تربيعي، هتبقى بطيئة جداً مع البيانات الكبيرة.</span> <span class="s" data-i="9">ولو بيكبر بشكل لوغاريتمي، هتفضل سريعة حتى مع ملايين العناصر.</span> <span class="s" data-i="10">والفرق ده هو اللي بيفرق بين حل بيشتغل وحل بيشتغل على بيانات حقيقية.</span></p></section>
+<section class="axis" id="search"><h2><span class="axisn">المحور 2</span>البحث الخطي والبحث الثنائي</h2><ul class="kp"><li>الخطي: دور واحد واحد، بسيط وبطيء</li><li>الثنائي: قسم النص في النص، سريع بس بشرط الترتيب</li><li>الهاش والشجرة فيهم بحث جاهز</li></ul><p class="narr"><span class="s" data-i="11">أول موضوع هو البحث.</span> <span class="s" data-i="12">البحث الخطي معناه إنك تدور على العنصر واحد واحد لحد ما تلاقيه.</span> <span class="s" data-i="13">بسيط، ومفيهوش أي شرط، إنما بطيء مع البيانات الكبيرة.</span> <span class="s" data-i="14">ولو العنصر مش موجود، بتمر على كل العناصر.</span> <span class="s" data-i="15">البحث الثنائي أسرع بكتير، إنما ليه شرط: البيانات لازم تكون مرتبة.</span> <span class="s" data-i="16">الفكرة إنك تبص على العنصر اللي في النص.</span> <span class="s" data-i="17">لو هو المطلوب، خلصت.</span> <span class="s" data-i="18">ولو المطلوب أكبر، تدور في النص اليمين.</span> <span class="s" data-i="19">ولو أصغر، تدور في النص الشمال.</span> <span class="s" data-i="20">وكل خطوة بتستبعد نص البيانات، فعدد الخطوات بيقل بشكل كبير.</span> <span class="s" data-i="21">وفيه نقطة مهمة: الهاش تيبل والشجرة فيهم بحث جاهز، وأسرع من الاتنين في حالات كتير.</span> <span class="s" data-i="22">والاختيار بيعتمد على البيانات: مرتبة ولا لأ، وهل محتاج ترتيب ولا لأ.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3#include &lt;algorithm&gt;45// Manual Binary Search (Requires Sorted Array)6// Complexity: O(log N)7int binarySearch(const std::vector&lt;int&gt;&amp; arr, int target) {8 int left = 0;9 int right = static_cast&lt;int&gt;(arr.size()) - 1;1011 while (left &lt;= right) {12 // Prevent potential overflow compared to (left + right) / 213 int mid = left + (right - left) / 2; 1415 if (arr[mid] == target) {16 return mid; // Found17 } else if (arr[mid] &lt; target) {18 left = mid + 1; // Target is in the right half19 } else {20 right = mid - 1; // Target is in the left half21 }22 }23 return -1; // Not found24}2526int main() {27 std::vector&lt;int&gt; sortedArr = {1, 3, 5, 7, 9, 11};28 int target = 7;29 30 auto res = binarySearch(sortedArr, target);31 if (res != -1) std::cout &lt;&lt; "Found at index: " &lt;&lt; res &lt;&lt; "\n";32 else std::cout &lt;&lt; "Not found\n";33 34 return 0;35}</code></pre></section>
+<section class="axis" id="bubble"><h2><span class="axisn">المحور 3</span>ترتيب الفقاعة</h2><ul class="kp"><li>يقارن العناصر المتجاورة ويبدل</li><li>بسيط في الفهم، بطيء في التنفيذ</li><li>تعقيده تربيعي</li></ul><p class="narr"><span class="s" data-i="23">أول خوارزمية ترتيب هي الفقاعة.</span> <span class="s" data-i="24">فكرتها إنها تقارن كل عنصر باللي جنبه، ولو الترتيب غلط، تبدلهم.</span> <span class="s" data-i="25">وكل لفة بتخلي أكبر عنصر يوصل لآخره.</span> <span class="s" data-i="26">فبعد كل لفة، الجزء الأخير بيبقى مرتب.</span> <span class="s" data-i="27">الخوارزمية بسيطة جداً في الفهم، وده سبب شهرتها في التعليم.</span> <span class="s" data-i="28">إنما تعقيدها تربيعي، يعني مع البيانات الكبيرة بتSlow جداً.</span> <span class="s" data-i="29">ولو البيانات مرتبة أصلاً، فيه تحسين صغير بيوقف الخوارزمية بدري.</span> <span class="s" data-i="30">إنما في الحالة العامة، مش خيار عملي.</span> <span class="s" data-i="31">والدرس إن البساطة مش دايماً كفاءة.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3#include &lt;algorithm&gt;45void bubbleSort(std::vector&lt;int&gt;&amp; arr) {6 int n = arr.size();7 bool swapped;8 9 for (int i = 0; i &lt; n - 1; ++i) {10 swapped = false;11 // Last i elements are already in place12 for (int j = 0; j &lt; n - i - 1; ++j) {13 if (arr[j] &gt; arr[j + 1]) {14 std::swap(arr[j], arr[j + 1]);15 swapped = true;16 }17 }18 // If no two elements were swapped in inner loop, break early19 // Note: Instructor stated theoretically it remains O(N^2) regarding step counts 20 // relative to input size regardless of initial state in strict analysis contexts, 21 // but this flag optimizes practical runtime.22 if (!swapped) break;23 }24}2526int main() {27 std::vector&lt;int&gt; arr = {64, 34, 25, 12, 22, 11, 90};28 bubbleSort(arr);29 for (int x : arr) std::cout &lt;&lt; x &lt;&lt; " ";30 std::cout &lt;&lt; "\n";31 return 0;32}</code></pre></section>
+<section class="axis" id="quick"><h2><span class="axisn">المحور 4</span>الترتيب السريع</h2><ul class="kp"><li>يختار عنصر محور ويقسم حواليه</li><li>متوسط الأداء سريع جداً</li><li>أسوأ حالة تربيعية</li></ul><p class="narr"><span class="s" data-i="32">تاني خوارزمية هي الترتيب السريع.</span> <span class="s" data-i="33">فكرتها إنك تختار عنصر محور، وتقسم البيانات حواليه.</span> <span class="s" data-i="34">الأصغر منه على الشمال، والأكبر على اليمين.</span> <span class="s" data-i="35">وبعدها تعيد نفس العملية على النصين، لحد ما كل جزء يبقى عنصر واحد.</span> <span class="s" data-i="36">والنتيجة إن البيانات بتبقى مرتبة.</span> <span class="s" data-i="37">الأداء المتوسط ممتاز، وهو الأشهر في الاستخدام العملي.</span> <span class="s" data-i="38">إنما فيه حالة سيئة: لو اختيار المحور سيء كل مرة، التقسيم بيبقى غير متوازن.</span> <span class="s" data-i="39">ووقتها الأداء بيبقى تربيعي.</span> <span class="s" data-i="40">واختيار المحور نفسه موضوع، عشان كده فيه طرق مختلفة للاختيار.</span> <span class="s" data-i="41">والدرس إن الخوارزمية الجيدة ليها حالة سيئة، ولازم تعرفها.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3#include &lt;cstdlib&gt;4#include &lt;ctime&gt;56using namespace std;78// Partition function described in lecture9// Picks last element as pivot (as per specific code walkthrough)10int partition(vector&lt;int&gt;&amp; arr, int low, int high) {11 int pivot = arr[high]; 12 int i = (low - 1); // Index of smaller element1314 for (int j = low; j &lt;= high - 1; j++) {15 // If current element is smaller than or equal to pivot16 if (arr[j] &lt;= pivot) {17 i++;18 swap(arr[i], arr[j]);19 }20 }21 swap(arr[i + 1], arr[high]);22 return (i + 1);23}2425void quickSort(vector&lt;int&gt;&amp; arr, int low, int high) {26 if (low &lt; high) {27 // pi is partitioning index, arr[p] is now at right place28 int pi = partition(arr, low, high);2930 // Separately sort elements before partition and after partition31 quickSort(arr, low, pi - 1);32 quickSort(arr, pi + 1, high);33 }34}3536int main() {37 vector&lt;int&gt; arr = {10, 7, 8, 9, 1, 5};38 int n = arr.size();39 srand(time(nullptr)); // For randomization if needed40 41 quickSort(arr, 0, n - 1);42 43 cout &lt;&lt; "Sorted array: ";44 for (int x : arr) cout &lt;&lt; x &lt;&lt; " ";45 cout &lt;&lt; endl;46 return 0;47}</code></pre></section>
+<section class="axis" id="merge"><h2><span class="axisn">المحور 5</span>الترتيب بالدمج</h2><ul class="kp"><li>يقسم لنصين، ويرتب كل نص، وبعدها يدمج</li><li>أداؤه ثابت في كل الحالات</li><li>محتاج ذاكرة إضافية</li></ul><p class="narr"><span class="s" data-i="42">تالت خوارزمية هي الترتيب بالدمج.</span> <span class="s" data-i="43">فكرتها: قسم البيانات لنصين، رتب كل نص، وبعدها ادمج النصين المرتبين.</span> <span class="s" data-i="44">والدمج هو الجزء المهم: بتقارن أول عنصر من كل نص، وتاخد الأصغر.</span> <span class="s" data-i="45">وبتكرر لحد ما النصين يخلصوا.</span> <span class="s" data-i="46">الأداء ثابت، مش بيتأثر بشكل البيانات.</span> <span class="s" data-i="47">وده فرق مهم عن الترتيب السريع، اللي أداؤه بيتأثر.</span> <span class="s" data-i="48">إنما التكلفة إنه محتاج ذاكرة إضافية للدمج.</span> <span class="s" data-i="49">فلو الذاكرة محدودة، ده عيب.</span> <span class="s" data-i="50">ولو الاستقرار مهم، يعني العناصر المتساوية تحافظ على ترتيبها، ده ميزة.</span> <span class="s" data-i="51">والاختيار بين السريع والدمج بيعتمد على الحالة.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3#include &lt;algorithm&gt;45using namespace std;67// Merges two subarrays of arr[].8// First subarray is arr[l..m]9// Second subarray is arr[m+1..r]10void merge(vector&lt;int&gt;&amp; arr, int l, int m, int r) {11 int n1 = m - l + 1;12 int n2 = r - m;1314 // Create temp arrays (This represents the 'memory usage' discussed)15 vector&lt;int&gt; L(n1), R(n2);1617 // Copy data to temp arrays L[] and R[]18 for (int i = 0; i &lt; n1; i++) L[i] = arr[l + i];19 for (int j = 0; j &lt; n2; j++) R[j] = arr[m + 1 + j];2021 // Merge the temp arrays back into arr[l..r]22 int i = 0; // Initial index of first subarray23 int j = 0; // Initial index of second subarray24 int k = l; // Initial index of merged subarray25 26 while (i &lt; n1 &amp;&amp; j &lt; n2) {27 if (L[i] &lt;= R[j]) {28 arr[k] = L[i];29 i++;30 } else {31 arr[k] = R[j];32 j++;33 }34 k++;35 }3637 // Copy the remaining elements of L[], if there are any38 while (i &lt; n1) {39 arr[k] = L[i];40 i++;41 k++;42 }4344 // Copy the remaining elements of R[], if there are any45 while (j &lt; n2) {46 arr[k] = R[j];47 j++;48 k++;49 }50}5152// l is for left index and r is right index of the sub-array of arr to be sorted53void mergeSort(vector&lt;int&gt;&amp; arr, int l, int r) {54 if (l &gt;= r) return; // Returns recursively5556 int m = l + ((r - l) / 2); // Same as (l+r)/2 but avoids overflow57 58 mergeSort(arr, l, m);59 mergeSort(arr, m + 1, r);60 merge(arr, l, m, r);61}6263int main() {64 vector&lt;int&gt; arr = {12, 11, 13, 5, 6, 7};65 int arr_size = arr.size();6667 mergeSort(arr, 0, arr_size - 1);6869 cout &lt;&lt; "Given array is \n";70 for (int x : arr) cout &lt;&lt; x &lt;&lt; " ";71 cout &lt;&lt; "\nSorted array is \n";72 for (size_t i=0; i&lt;arr.size(); ++i) cout &lt;&lt; arr[i] &lt;&lt; " ";73 cout &lt;&lt; endl;74 return 0;75}</code></pre></section>
+<section class="axis" id="problem"><h2><span class="axisn">المحور 6</span>تطبيق: من الحل الساذج للحل الذكي</h2><p class="narr"><span class="s" data-i="52">آخر جزء كان مسألة عملية.</span> <span class="s" data-i="53">الحل الأول كان بسيط، إنك تدور على كل عنصر في كل عنصر تاني.</span> <span class="s" data-i="54">بيشتغل، إنما تعقيده ضرب الحجمين، يعني بطيء.</span> <span class="s" data-i="55">والحل التاني استخدم جدول تكرارات، لأن القيم كانت محدودة.</span> <span class="s" data-i="56">وبدل ما تدور، بتحسب مرة واحدة، وبعدها بتقرا النتيجة.</span> <span class="s" data-i="57">والفرق في الأداء كبير جداً.</span> <span class="s" data-i="58">والدرس إن الحل الذكي مش دايماً أعقد، هو أحياناً أبسط في الفكرة.</span> <span class="s" data-i="59">والفرق إنك بتبص على البيانات وبتستغل خصائصها.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3#include &lt;unordered_map&gt;45using namespace std;67class Solution {8public:9 vector&lt;int&gt; intersect(vector&lt;int&gt;&amp; nums1, vector&lt;int&gt;&amp; nums2) {10 // Optimization discussed: Using fixed size array/map since range is small [0, 1000]11 // This reduces complexity from O(N*M) to roughly O(N+M) where constants handle the lookup12 13 unordered_map&lt;int, int&gt; countMap;14 15 // Count frequencies in nums116 for (int num : nums1) {17 countMap[num]++;18 }19 20 vector&lt;int&gt; result;21 22 // Check against nums223 for (int num : nums2) {24 if (countMap.find(num) != countMap.end() &amp;&amp; countMap[num] &gt; 0) {25 result.push_back(num);26 countMap[num]--; // Decrement count to ensure uniqueness matching multiplicity correctly27 }28 }29 30 return result;31 }32};3334/* 35 Alternative Brute Force mentioned initially:36 Nested loops checking existence in result vector -&gt; O(N * M * K) due to find().37*/</code></pre><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;34using namespace std;56class SolutionNaive {7public:8 // The Straightforward O(N^2) solution explained in class9 vector&lt;int&gt; countSmaller(vector&lt;int&gt;&amp; nums) {10 int n = nums.size();11 vector&lt;int&gt; ans(n, 0);12 13 for (int i = 0; i &lt; n; ++i) {14 int count = 0;15 for (int j = i + 1; j &lt; n; ++j) {16 if (nums[j] &lt; nums[i]) {17 count++;18 }19 }20 ans[i] = count;21 }22 return ans;23 }24};2526/* 27 Note: The instructor mentioned DP/O(N) exists but deferred detailed explanation 28 to future lectures involving Graphs/Trees structures often used for inversion counting 29 (like Fenwick Trees or Segment Trees which relate to the tree concepts previously touched upon).30*/</code></pre></section>
+<section class="axis" id="wrap"><h2><span class="axisn">المحور 7</span>خلاصة</h2><p class="narr"><span class="s" data-i="60">خلاصة المحاضرة إن كفاءة الخوارزمية بتتقاس بعدد الخطوات، مش بالوقت.</span> <span class="s" data-i="61">والبحث الثنائي أسرع من الخطي، إنما بشرط الترتيب.</span> <span class="s" data-i="62">والفقاعة بسيطة وبطيئة، والسريع سريع في المتوسط وبطيء في الحالة السيئة، والدمج ثابت ومحتاج ذاكرة.</span> <span class="s" data-i="63">والاختيار بينهم بيعتمد على بياناتك، مش على شهرة الخوارزمية.</span></p></section>
+<div class="foot">شرح صوتي بالعامية المصرية — الصوت جوه الصفحة، والنص بيمشي مع الصوت.</div>
+</div>
+<div class="player">
+<div class="ptitle" id="ptitle">جاهز للتشغيل</div>
+<div class="row">
+<button class="pbtn" id="play" aria-label="تشغيل">▶</button>
+<button class="pbtn sec" id="back" aria-label="رجوع 10 ثواني">−10</button>
+<button class="pbtn sec" id="fwd" aria-label="تقدم 10 ثواني">+10</button>
+<div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+<div class="time" id="time">0:00 / 0:00</div>
+<div class="speeds" id="speeds"></div>
+</div>
+</div>
+<script>
+const TIMINGS = [];
+const AUDIO_B64 = "";
+let audio=null, idx=-1;
+function fmt(t){ if(!isFinite(t)) return "0:00"; t=Math.max(0,t|0); const m=(t/60)|0, s=t%60; return m+":"+(s<10?"0":"")+s; }
+function init(){
+  const bin=atob(AUDIO_B64); const len=bin.length; const buf=new Uint8Array(len);
+  for(let i=0;i<len;i++) buf[i]=bin.charCodeAt(i);
+  const blob=new Blob([buf],{type:"audio/mpeg"});
+  audio=new Audio(URL.createObjectURL(blob));
+  audio.preload="metadata";
+  audio.load();
+  audio.addEventListener("durationchange",()=>{ if(isFinite(audio.duration)) document.getElementById("time").textContent="0:00 / "+fmt(audio.duration); });
+  audio.addEventListener("loadedmetadata",()=>{document.getElementById("time").textContent="0:00 / "+fmt(audio.duration);});
+  audio.addEventListener("timeupdate",()=>{
+    const t=audio.currentTime;
+    document.getElementById("fill").style.width=(audio.duration? (t/audio.duration*100):0)+"%";
+    document.getElementById("time").textContent=fmt(t)+" / "+fmt(audio.duration);
+    let lo=0,hi=TIMINGS.length-1,found=-1;
+    while(lo<=hi){const mid=(lo+hi)>>1; if(t>=TIMINGS[mid][0]&&t<TIMINGS[mid][1]){found=mid;break;} else if(t<TIMINGS[mid][0]) hi=mid-1; else lo=mid+1;}
+    if(found!==idx) setActive(found);
+  });
+  audio.addEventListener("play",()=>{document.getElementById("play").textContent="❚❚";});
+  audio.addEventListener("pause",()=>{document.getElementById("play").textContent="▶";});
+  audio.addEventListener("ended",()=>{setActive(-1);document.getElementById("play").textContent="▶";});
+  document.getElementById("play").onclick=()=>{ if(audio.paused) audio.play(); else audio.pause(); };
+  document.getElementById("back").onclick=()=>{ audio.currentTime=Math.max(0,audio.currentTime-10); };
+  document.getElementById("fwd").onclick=()=>{ audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+10); };
+  document.getElementById("bar").onclick=(e)=>{ const r=e.currentTarget.getBoundingClientRect(); const p=(e.clientX-r.left)/r.width; if(audio.duration) audio.currentTime=p*audio.duration; };
+  const sp=document.getElementById("speeds");
+  [0.75,1,1.25,1.5,1.75,2].forEach(v=>{
+    const b=document.createElement("button"); b.className="sp"+(v===1?" on":""); b.textContent=v+"×";
+    b.onclick=()=>{ audio.playbackRate=v; document.querySelectorAll(".sp").forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
+    sp.appendChild(b);
+  });
+  document.querySelectorAll(".s").forEach(el=>{
+    el.addEventListener("click",()=>{ const i=+el.dataset.i; if(!audio.duration) return; audio.currentTime=TIMINGS[i][0]+0.01; audio.play(); });
+  });
+}
+function setActive(i){
+  if(idx>=0){const p=document.querySelector('.s[data-i="'+idx+'"]'); if(p) p.classList.remove("on");}
+  idx=i;
+  if(i>=0){
+    const el=document.querySelector('.s[data-i="'+i+'"]'); if(!el) return;
+    el.classList.add("on");
+    const r=el.getBoundingClientRect();
+    if(r.top<120||r.bottom>window.innerHeight-170) el.scrollIntoView({block:"center",behavior:"smooth"});
+    document.getElementById("ptitle").textContent=el.closest("section").querySelector("h2").textContent.trim();
+  }
+}
+window.addEventListener("load",init);
+</script>
+</body>
+</html>

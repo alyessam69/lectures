@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شجرة البحث الثنائية والهاش تيبل — Binary Search Trees and Hash Tables</title>
+<style>
+:root{--bg:#0f1420;--card:#161d2b;--card2:#1c2536;--tx:#e8edf6;--dim:#93a1b8;--accent:#3fb6a8;--accent2:#2a8f84;--hl:#204d49;--line:#243046}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;line-height:1.9}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 190px}
+header.top{padding:26px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.crumb{font-size:13px;color:var(--dim);margin-bottom:8px}
+.crumb a{color:var(--dim);text-decoration:none}
+h1{font-size:26px;line-height:1.5;margin:6px 0 6px}
+.sub{color:var(--dim);font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--dim)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0 26px}
+nav.toc h2{font-size:15px;margin:0 0 8px;color:var(--accent)}
+nav.toc ol{margin:0;padding-inline-start:20px;font-size:14.5px}
+nav.toc li{margin:3px 0}
+nav.toc a{color:var(--tx);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+section.axis{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 22px}
+section.axis h2{font-size:20px;margin:0 0 6px;line-height:1.6}
+.axisn{display:inline-block;background:var(--accent2);color:#eafffb;border-radius:8px;font-size:12.5px;padding:2px 9px;margin-inline-end:8px;vertical-align:middle}
+ul.kp{margin:10px 0 14px;padding-inline-start:22px;font-size:14.5px;color:#cfe0da}
+ul.kp li{margin:4px 0}
+p.narr{font-size:17px;margin:0 0 4px;color:var(--tx)}
+.s{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}
+.s:hover{background:#22304a}
+.s.on{background:var(--hl);box-shadow:inset 0 -2px 0 var(--accent)}
+pre{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6;margin:14px 0}
+code{font-family:"Cascadia Mono",Consolas,monospace}
+.codetitle{font-size:13px;color:var(--dim);margin:16px 0 -6px;direction:ltr;text-align:left}
+.player{position:fixed;inset-inline:0;bottom:0;background:rgba(14,19,29,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 14px 12px;z-index:50}
+.player .row{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.pbtn{background:var(--accent);border:0;color:#06201d;width:44px;height:44px;border-radius:50%;font-size:17px;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pbtn.sec{background:var(--card2);color:var(--tx);width:36px;height:36px;font-size:13px}
+.bar{flex:1;height:8px;background:#233047;border-radius:99px;position:relative;cursor:pointer}
+.bar .fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent);border-radius:99px;width:0}
+.time{font-size:12.5px;color:var(--dim);min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+.speeds{display:flex;gap:4px;flex-wrap:wrap}
+.sp{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:4px 7px;cursor:pointer}
+.sp.on{background:var(--accent2);color:#eafffb;border-color:var(--accent2)}
+.ptitle{max-width:900px;margin:0 auto 6px;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{color:var(--dim);font-size:13px;text-align:center;padding:20px 0 40px}
+@media(max-width:560px){h1{font-size:21px}section.axis{padding:14px 14px}p.narr{font-size:16.5px}.time{min-width:78px;font-size:11.5px}.speeds{display:none}.player .row{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumb"><a href="../index.html">المحاضرات</a> › محاضرة 16 من 23</div>
+<h1>شجرة البحث الثنائية والهاش تيبل</h1>
+<p class="sub">آخر هيكلين في الكورس: البحث السريع بالشجرة، والوصول المباشر بالمفتاح.</p>
+<div class="chips"><span class="chip">Data Structures</span><span class="chip">BST</span><span class="chip">Hash Table</span><span class="chip">C++</span></div>
+</header>
+<nav class="toc"><h2>محاور المحاضرة</h2><ol><li><a href="#insert-compare">الإدخال: مصفوفة ديناميكية ولا قائمة متصلة؟</a></li><li><a href="#tree">الشجرة: أول هيكل غير خطي</a></li><li><a href="#bst-iterative">بناء الشجرة: الإدخال بالحلقة</a></li><li><a href="#recursion">الإدخال بالتكرار وبوابة الـ Call Stack</a></li><li><a href="#hash">الهاش تيبل: الوصول المباشر</a></li><li><a href="#problems">تطبيق على مسائل</a></li><li><a href="#wrap">خلاصة</a></li></ol></nav>
+<section class="axis" id="insert-compare"><h2><span class="axisn">المحور 1</span>الإدخال: مصفوفة ديناميكية ولا قائمة متصلة؟</h2><ul class="kp"><li>المصفوفة سهلة لو عندك فهرس</li><li>القائمة الأحادية محتاجة لفة للوصول للمكان</li><li>القائمة الثنائية أسرع لو عندك العنصر نفسه</li></ul><p class="narr"><span class="s" data-i="0">المحاضرة دي بتكمل الهياكل، وبتقارن الأول بين طرق الإدخال.</span> <span class="s" data-i="1">في المصفوفة الديناميكية، الإدخال سهل لو عندك الفهرس.</span> <span class="s" data-i="2">بتنقل العناصر من الآخر، وتدخل في المكان.</span> <span class="s" data-i="3">ولو المصفوفة مليانة، بتكبر الأول، وبعدها بتنقل.</span> <span class="s" data-i="4">في القائمة الأحادية، لازم تلف من الأول لحد العنصر اللي قبل المكان المطلوب.</span> <span class="s" data-i="5">فالتكلفة بتزيد مع الطول.</span> <span class="s" data-i="6">في القائمة الثنائية، لو عندك العنصر نفسه، الإدخال بيبقى سريع جداً، لأنك بتعدل مؤشرين.</span> <span class="s" data-i="7">والخلاصة إن كل هيكل ليه العملية اللي بيتميز فيها.</span> <span class="s" data-i="8">والاختيار بيتم حسب العمليات اللي بتكررها أكتر.</span></p></section>
+<section class="axis" id="tree"><h2><span class="axisn">المحور 2</span>الشجرة: أول هيكل غير خطي</h2><ul class="kp"><li>الشجرة مش خط، فيها فروع</li><li>العقدة ليها أبناء</li><li>البنية بتسمح بالبحث السريع</li></ul><p class="narr"><span class="s" data-i="9">بعد كده بنوصل للشجرة، وهي أول هيكل غير خطي.</span> <span class="s" data-i="10">كل الهياكل اللي فاتت كانت خطية: عناصر ورا بعض.</span> <span class="s" data-i="11">الشجرة فيها عقدة أساسية اسمها الجذر، وكل عقدة ليها أبناء.</span> <span class="s" data-i="12">والشكل ده بيسمح بالبحث السريع، لأنك بتستبعد نص البيانات في كل خطوة.</span> <span class="s" data-i="13">وفي شجرة البحث الثنائية، فيه قاعدة: كل قيمة أصغر على الشمال، وكل قيمة أكبر على اليمين.</span> <span class="s" data-i="14">والقاعدة دي بتتحقق في كل عقدة، مش في الجذر بس.</span> <span class="s" data-i="15">والنتيجة إن البحث بياخد خطوات قليلة، لأن كل خطوة بتستبعد نص الشجرة.</span> <span class="s" data-i="16">وفيه أنواع كتير من الأشجار، وأبسطهم دي.</span> <span class="s" data-i="17">والشجرة بتستخدم مؤشرات زي القائمة المتصلة، عشان تستفيد من التفرع.</span></p></section>
+<section class="axis" id="bst-iterative"><h2><span class="axisn">المحور 3</span>بناء الشجرة: الإدخال بالحلقة</h2><ul class="kp"><li>القيم فريدة، والتكرار بيرمي استثناء</li><li>المقارنة بتحدد الاتجاه: يمين أو شمال</li><li>البحث بيمشي بنفس المنطق</li></ul><p class="narr"><span class="s" data-i="18">العقدة في الشجرة بتحتاج ثلاث حاجات: القيمة، ومؤشر للابن الشمال، ومؤشر للابن اليمين.</span> <span class="s" data-i="19">والاتنين بيبدأوا فاضيين.</span> <span class="s" data-i="20">الإدخال بيبدأ من الجذر، وبيقارن.</span> <span class="s" data-i="21">لو القيمة أكبر، بيروح يمين، ولو أصغر، بيروح شمال.</span> <span class="s" data-i="22">ولو وصل لمكان فاضي، بيحط العقدة الجديدة هناك.</span> <span class="s" data-i="23">ولو لقى نفس القيمة، بيرمي استثناء، لأن القيم لازم تكون فريدة.</span> <span class="s" data-i="24">والبحث بيمشي بنفس المنطق، بس بيرجع صح أو خطأ.</span> <span class="s" data-i="25">ولو الشجرة متوازنة، البحث سريع جداً.</span> <span class="s" data-i="26">ولو الشجرة مش متوازنة، البحث بيبقى بطيء، لأنه بيبقى زي قائمة.</span> <span class="s" data-i="27">ودي نقطة مهمة: الشكل بيأثر على الأداء.</span> <span class="s" data-i="28">وشجرة بقت خط بسبب إدخال مرتب، بتبقى أسوأ من قائمة عادية.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;string&gt;3#include &lt;stdexcept&gt;45// Definition of the TreeNode structure6template &lt;typename T&gt;7struct TreeNode {8 T val;9 TreeNode* left;10 TreeNode* right;1112 // Constructor13 TreeNode(T v) : val(v), left(nullptr), right(nullptr) {}14};1516class BinarySearchTree {17private:18 TreeNode&lt;int&gt;* root;1920public:21 BinarySearchTree() : root(nullptr) {}2223 // Destructor placeholder (will implement later with Queue/BFS)24 ~BinarySearchTree() {}2526 /**27 * Adds a new value to the BST iteratively.28 * Throws std::invalid_argument if the value already exists (Uniqueness constraint).29 */30 void addValueIterative(int val) {31 // If tree is empty, create root32 if (root == nullptr) {33 root = new TreeNode&lt;int&gt;(val);34 return;35 }3637 TreeNode&lt;int&gt;* temp = root;3839 while (temp != nullptr) {40 // Check for uniqueness41 if (temp-&gt;val == val) {42 throw std::invalid_argument("Error: Value " + std::to_string(val) + " already exists.");43 } 44 else if (val &gt; temp-&gt;val) {45 // Go Right46 if (temp-&gt;right == nullptr) {47 temp-&gt;right = new TreeNode&lt;int&gt;(val);48 break; // Inserted successfully49 } else {50 temp = temp-&gt;right;51 }52 } 53 else { // val &lt; temp-&gt;val54 // Go Left55 if (temp-&gt;left == nullptr) {56 temp-&gt;left = new TreeNode&lt;int&gt;(val);57 break; // Inserted successfully58 } else {59 temp = temp-&gt;left;60 }61 }62 }63 }6465 /**66 * Searches for a value in the BST iteratively.67 * Returns true if found, false otherwise.68 */69 bool existsIterative(int val) {70 TreeNode&lt;int&gt;* temp = root;7172 while (temp != nullptr) {73 if (temp-&gt;val == val) {74 return true;75 } 76 else if (val &gt; temp-&gt;val) {77 temp = temp-&gt;right;78 } 79 else {80 temp = temp-&gt;left;81 }82 }83 84 return false; // Not found85 }86 87 // Helper to print tree for debugging (Level Order using Queue will be added later)88 void printTreeDebug() {89 // Placeholder for visualization logic discussed verbally90 }91};9293int main() {94 try {95 BinarySearchTree bst;96 97 // Values provided by students in lecture: 50, 48, 70, 30, 65, 90, etc.98 int values[] = {50, 48, 70, 30, 65, 90, 20, 32, 67, 98, 15, 25, 31, 35, 66, 69, 94, 99};99 100 std::cout &lt;&lt; "Building BST..." &lt;&lt; std::endl;101 for (int v : values) {102 bst.addValueIterative(v);103 }104105 std::cout &lt;&lt; "Testing Exists(99): " &lt;&lt; (bst.existsIterative(99) ? "True" : "False") &lt;&lt; std::endl;106 std::cout &lt;&lt; "Testing Exists(101): " &lt;&lt; (bst.existsIterative(101) ? "True" : "False") &lt;&lt; std::endl;107108 // Test Duplicate Exception109 // bst.addValueIterative(50); 110 111 } catch (const std::exception&amp; e) {112 std::cerr &lt;&lt; "Exception caught: " &lt;&lt; e.what() &lt;&lt; std::endl;113 }114115 return 0;116}</code></pre></section>
+<section class="axis" id="recursion"><h2><span class="axisn">المحور 4</span>الإدخال بالتكرار وبوابة الـ Call Stack</h2><ul class="kp"><li>التكرار بيبسط الكود، مش أسرع</li><li>كل نداء بيتحط في الستاك</li><li>التنظيف بالعرض أأمن من العمق</li></ul><p class="narr"><span class="s" data-i="29">نفس الإدخال ممكن يتكتب بالتكرار، يعني الدالة تنادي نفسها.</span> <span class="s" data-i="30">الكود بيبقى أقصر وأسهل في القراية.</span> <span class="s" data-i="31">إنما التكرار مش أسرع من الحلقة، لأن كل نداء ليه تكلفة.</span> <span class="s" data-i="32">وفيه خطر تاني: لو الشجرة طويلة جداً، عدد النداءات بيكبر، وممكن يحصل تجاوز للستاك.</span> <span class="s" data-i="33">وده اسمه ستاك أوفرفلو.</span> <span class="s" data-i="34">والستاك هنا هو نفسه الستاك اللي اتكلمنا عنه، كل نداء بيتحط فوق.</span> <span class="s" data-i="35">والدليل بيوريك النداءات متداخلة، وده بيساعدك تفهم الترتيب.</span> <span class="s" data-i="36">وفيه قرار تصميمي لطيف في المحاضرة: تنظيف الشجرة اتعمل بالعرض، مش بالعمق.</span> <span class="s" data-i="37">والسبب إن التنظيف بالعمق في شجرة طويلة ممكن ينهار.</span> <span class="s" data-i="38">والتنظيف بالعرض بيستخدم كيو، وبيضمن إن الذاكرة المستخدمة محدودة.</span> <span class="s" data-i="39">وده مثال حقيقي على إن اختيار الهيكل بيأثر على الأمان، مش على السرعة بس.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;queue&gt;3#include &lt;stdexcept&gt;45// Assuming TreeNode struct from previous section67class BinarySearchTreeRecursive {8private:9 TreeNode&lt;int&gt;* root;1011 // Private helper for recursive addition12 TreeNode&lt;int&gt;* addNodeRec(TreeNode&lt;int&gt;* node, int val) {13 if (node == nullptr) {14 return new TreeNode&lt;int&gt;(val);15 }1617 if (val == node-&gt;val) {18 throw std::invalid_argument("Duplicate value not allowed");19 }20 else if (val &gt; node-&gt;val) {21 node-&gt;right = addNodeRec(node-&gt;right, val);22 }23 else {24 node-&gt;left = addNodeRec(node-&gt;left, val);25 }26 27 return node;28 }2930 // Private helper for recursive search31 bool searchNodeRec(TreeNode&lt;int&gt;* node, int val) const {32 if (node == nullptr) return false;33 if (node-&gt;val == val) return true;34 35 if (val &gt; node-&gt;val) {36 return searchNodeRec(node-&gt;right, val);37 } else {38 return searchNodeRec(node-&gt;left, val);39 }40 }4142public:43 BinarySearchTreeRecursive() : root(nullptr) {}4445 void addValueRecursive(int val) {46 root = addNodeRec(root, val);47 }4849 bool existsRecursive(int val) const {50 return searchNodeRec(root, val);51 }5253 /**54 * Deletes the entire tree using Level Order Traversal (BFS).55 * As explained in the lecture: This prevents stack overflow issues 56 * associated with deep recursion when deleting very large/unbalanced trees.57 * It processes level by level: Root -&gt; Children -&gt; Grandchildren.58 */59 void deleteTreeBFS() {60 if (root == nullptr) return;6162 std::queue&lt;TreeNode&lt;int&gt;*&gt; q;63 q.push(root);6465 while (!q.empty()) {66 TreeNode&lt;int&gt;* curr = q.front();67 q.pop();6869 // Add children to queue before deleting current70 if (curr-&gt;left != nullptr) q.push(curr-&gt;left);71 if (curr-&gt;right != nullptr) q.push(curr-&gt;right);7273 // Delete current node74 delete curr;75 }76 77 root = nullptr;78 std::cout &lt;&lt; "Tree deleted successfully via BFS." &lt;&lt; std::endl;79 }80 81 ~BinarySearchTreeRecursive() {82 deleteTreeBFS();83 }84};8586/**87 * Example from Lecture: Power Function (Recursion vs Loop)88 * Demonstrates why recursion can simplify mathematical definitions.89 */90int powerLoop(int x, int y) {91 int res = 1;92 for (int i = 0; i &lt; y; ++i) {93 res *= x;94 }95 return res;96}9798int powerRecursive(int x, int y) {99 if (y == 0) return 1; // Base case100 return x * powerRecursive(x, y - 1); // Recursive step101}102103int main() {104 BinarySearchTreeRecursive bst;105 bst.addValueRecursive(50);106 bst.addValueRecursive(30);107 bst.addValueRecursive(70);108 109 std::cout &lt;&lt; "Exists 70: " &lt;&lt; (bst.existsRecursive(70) ? "Yes" : "No") &lt;&lt; std::endl;110 111 // Demonstrate Power functions112 std::cout &lt;&lt; "Power Loop (2^5): " &lt;&lt; powerLoop(2, 5) &lt;&lt; std::endl;113 std::cout &lt;&lt; "Power Rec (2^5): " &lt;&lt; powerRecursive(2, 5) &lt;&lt; std::endl;114115 return 0;116}</code></pre></section>
+<section class="axis" id="hash"><h2><span class="axisn">المحور 5</span>الهاش تيبل: الوصول المباشر</h2><ul class="kp"><li>المفتاح بيتحول لرقم، والرقم بيتحول لمكان</li><li>التصادم بيحصل، وبيتحل بالقوائم</li><li>الوصول سريع، والترتيب مش مضمون</li></ul><p class="narr"><span class="s" data-i="40">آخر هيكل هو الهاش تيبل، أو الديكشنري.</span> <span class="s" data-i="41">فكرته إنك بتوصل للقيمة عن طريق مفتاح، مش عن طريق البحث.</span> <span class="s" data-i="42">المفتاح ممكن يكون كلمة، أو إيميل، أو أي حاجة.</span> <span class="s" data-i="43">والهيكل بيحول المفتاح لرقم عن طريق دالة هاش.</span> <span class="s" data-i="44">والرقم ده بيتحول لمكان في المصفوفة.</span> <span class="s" data-i="45">فالوصول بيبقى في خطوة واحدة تقريباً.</span> <span class="s" data-i="46">إنما فيه مشكلة: ممكن مفتاحين يطلعوا نفس المكان، وده اسمه تصادم.</span> <span class="s" data-i="47">والحل إن كل مكان بيشيل قائمة من العناصر، وبتدور جواها.</span> <span class="s" data-i="48">ولو الدالة كويسة، القوايم بتفضل قصيرة، والوصول بيفضل سريع.</span> <span class="s" data-i="49">ولو الدالة سيئة، كل حاجة بتقع في مكان واحد، والهيكل بيبقى زي قائمة.</span> <span class="s" data-i="50">وفيه فرق مهم بينه وبين الشجرة: الهاش مش بيحافظ على الترتيب.</span> <span class="s" data-i="51">فلو محتاج ترتيب، الشجرة أفضل.</span> <span class="s" data-i="52">ولو محتاج وصول سريع بالمفتاح، الهاش أفضل.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3#include &lt;list&gt;4#include &lt;string&gt;5#include &lt;functional&gt;67// Pair to store Key-Value8template&lt;typename K, typename V&gt;9struct KVPair {10 K key;11 V value;12 KVPair(K k, V v) : key(k), value(v) {}13};1415template&lt;typename K, typename V&gt;16class HashMap {17private:18 size_t capacity;19 std::vector&lt;std::list&lt;KVPair&lt;K, V&gt;&gt;&gt; buckets;2021 // Custom Hash Function for Strings (Simple sum of chars for demo)22 // In production, use std::hash&lt;K&gt;23 size_t getHash(const K&amp; key) const {24 // Using standard library hash for generic support25 return std::hash&lt;K&gt;{}(key);26 }2728 size_t getIndex(const K&amp; key) const {29 return getHash(key) % capacity;30 }3132public:33 HashMap(size_t cap = 10) : capacity(cap), buckets(cap) {}3435 void put(const K&amp; key, const V&amp; value) {36 size_t idx = getIndex(key);37 auto&amp; bucket = buckets[idx];3839 // Check if key exists to update (Handle Collision/Update)40 for (auto&amp; pair : bucket) {41 if (pair.key == key) {42 pair.value = value; // Update existing43 return;44 }45 }46 47 // Insert new48 bucket.emplace_back(key, value);49 }5051 bool contains(const K&amp; key) const {52 size_t idx = getIndex(key);53 const auto&amp; bucket = buckets[idx];5455 for (const auto&amp; pair : bucket) {56 if (pair.key == key) {57 return true;58 }59 }60 return false;61 }6263 V get(const K&amp; key) const {64 size_t idx = getIndex(key);65 const auto&amp; bucket = buckets[idx];6667 for (const auto&amp; pair : bucket) {68 if (pair.key == key) {69 return pair.value;70 }71 }72 throw std::out_of_range("Key not found");73 }74};7576int main() {77 HashMap&lt;std::string, std::string&gt; dict;78 79 // Example from lecture: Dictionary translation80 dict.put("Water", "ماء");81 dict.put("Gam", "قمح"); // Hypothetical word82 83 // Example: Email as Key, Profile as Value84 dict.put("ali@example.com", "Ali Baba Profile Data");85 dict.put("sameh@example.com", "Sameh Profile Data");8687 std::cout &lt;&lt; "Translation of 'Water': " &lt;&lt; dict.get("Water") &lt;&lt; std::endl;88 std::cout &lt;&lt; "Contains 'Gam'? " &lt;&lt; (dict.contains("Gam") ? "Yes" : "No") &lt;&lt; std::endl;8990 return 0;91}</code></pre></section>
+<section class="axis" id="problems"><h2><span class="axisn">المحور 6</span>تطبيق على مسائل</h2><p class="narr"><span class="s" data-i="53">آخر جزء في المحاضرة كان مسائل عملية.</span> <span class="s" data-i="54">المسائل بتستخدم الهيكلين اللي اتكلمنا عنهم.</span> <span class="s" data-i="55">وأول خطوة في أي مسألة: حدد العملية الأساسية.</span> <span class="s" data-i="56">لو المسألة بتدور على قيم بسرعة، الهاش أو الشجرة.</span> <span class="s" data-i="57">ولو المسألة محتاجة ترتيب، الشجرة.</span> <span class="s" data-i="58">ولو المسألة محتاجة عد أو تجميع، الهاش بيبقى أسهل.</span> <span class="s" data-i="59">والدرس إن اختيار الهيكل هو نص الحل.</span> <span class="s" data-i="60">واللي بيتدرب على الاختيار ده، بيكتب حلول أبسط وأسرع.</span></p></section>
+<section class="axis" id="wrap"><h2><span class="axisn">المحور 7</span>خلاصة</h2><p class="narr"><span class="s" data-i="61">خلاصة المحاضرة إن الشجرة بتحافظ على الترتيب، والهاش بيديك وصول سريع.</span> <span class="s" data-i="62">والاتنين بيعتمدوا على فكرة واحدة: إنك تستبعد أكبر قدر من البيانات بسرعة.</span> <span class="s" data-i="63">والشجرة بتستبعد بالنص في كل خطوة، والهاش بيستبعد بالحساب المباشر.</span> <span class="s" data-i="64">ولو فهمت الفرق ده، هتختار صح.</span></p></section>
+<div class="foot">شرح صوتي بالعامية المصرية — الصوت جوه الصفحة، والنص بيمشي مع الصوت.</div>
+</div>
+<div class="player">
+<div class="ptitle" id="ptitle">جاهز للتشغيل</div>
+<div class="row">
+<button class="pbtn" id="play" aria-label="تشغيل">▶</button>
+<button class="pbtn sec" id="back" aria-label="رجوع 10 ثواني">−10</button>
+<button class="pbtn sec" id="fwd" aria-label="تقدم 10 ثواني">+10</button>
+<div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+<div class="time" id="time">0:00 / 0:00</div>
+<div class="speeds" id="speeds"></div>
+</div>
+</div>
+<script>
+const TIMINGS = [];
+const AUDIO_B64 = "";
+let audio=null, idx=-1;
+function fmt(t){ if(!isFinite(t)) return "0:00"; t=Math.max(0,t|0); const m=(t/60)|0, s=t%60; return m+":"+(s<10?"0":"")+s; }
+function init(){
+  const bin=atob(AUDIO_B64); const len=bin.length; const buf=new Uint8Array(len);
+  for(let i=0;i<len;i++) buf[i]=bin.charCodeAt(i);
+  const blob=new Blob([buf],{type:"audio/mpeg"});
+  audio=new Audio(URL.createObjectURL(blob));
+  audio.preload="metadata";
+  audio.load();
+  audio.addEventListener("durationchange",()=>{ if(isFinite(audio.duration)) document.getElementById("time").textContent="0:00 / "+fmt(audio.duration); });
+  audio.addEventListener("loadedmetadata",()=>{document.getElementById("time").textContent="0:00 / "+fmt(audio.duration);});
+  audio.addEventListener("timeupdate",()=>{
+    const t=audio.currentTime;
+    document.getElementById("fill").style.width=(audio.duration? (t/audio.duration*100):0)+"%";
+    document.getElementById("time").textContent=fmt(t)+" / "+fmt(audio.duration);
+    let lo=0,hi=TIMINGS.length-1,found=-1;
+    while(lo<=hi){const mid=(lo+hi)>>1; if(t>=TIMINGS[mid][0]&&t<TIMINGS[mid][1]){found=mid;break;} else if(t<TIMINGS[mid][0]) hi=mid-1; else lo=mid+1;}
+    if(found!==idx) setActive(found);
+  });
+  audio.addEventListener("play",()=>{document.getElementById("play").textContent="❚❚";});
+  audio.addEventListener("pause",()=>{document.getElementById("play").textContent="▶";});
+  audio.addEventListener("ended",()=>{setActive(-1);document.getElementById("play").textContent="▶";});
+  document.getElementById("play").onclick=()=>{ if(audio.paused) audio.play(); else audio.pause(); };
+  document.getElementById("back").onclick=()=>{ audio.currentTime=Math.max(0,audio.currentTime-10); };
+  document.getElementById("fwd").onclick=()=>{ audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+10); };
+  document.getElementById("bar").onclick=(e)=>{ const r=e.currentTarget.getBoundingClientRect(); const p=(e.clientX-r.left)/r.width; if(audio.duration) audio.currentTime=p*audio.duration; };
+  const sp=document.getElementById("speeds");
+  [0.75,1,1.25,1.5,1.75,2].forEach(v=>{
+    const b=document.createElement("button"); b.className="sp"+(v===1?" on":""); b.textContent=v+"×";
+    b.onclick=()=>{ audio.playbackRate=v; document.querySelectorAll(".sp").forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
+    sp.appendChild(b);
+  });
+  document.querySelectorAll(".s").forEach(el=>{
+    el.addEventListener("click",()=>{ const i=+el.dataset.i; if(!audio.duration) return; audio.currentTime=TIMINGS[i][0]+0.01; audio.play(); });
+  });
+}
+function setActive(i){
+  if(idx>=0){const p=document.querySelector('.s[data-i="'+idx+'"]'); if(p) p.classList.remove("on");}
+  idx=i;
+  if(i>=0){
+    const el=document.querySelector('.s[data-i="'+i+'"]'); if(!el) return;
+    el.classList.add("on");
+    const r=el.getBoundingClientRect();
+    if(r.top<120||r.bottom>window.innerHeight-170) el.scrollIntoView({block:"center",behavior:"smooth"});
+    document.getElementById("ptitle").textContent=el.closest("section").querySelector("h2").textContent.trim();
+  }
+}
+window.addEventListener("load",init);
+</script>
+</body>
+</html>

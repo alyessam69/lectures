@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المشي في الشجرة والجراف — وأقصر طريق — Tree traversals, graphs, and Dijkstra</title>
+<style>
+:root{--bg:#0f1420;--card:#161d2b;--card2:#1c2536;--tx:#e8edf6;--dim:#93a1b8;--accent:#3fb6a8;--accent2:#2a8f84;--hl:#204d49;--line:#243046}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;line-height:1.9}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 190px}
+header.top{padding:26px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.crumb{font-size:13px;color:var(--dim);margin-bottom:8px}
+.crumb a{color:var(--dim);text-decoration:none}
+h1{font-size:26px;line-height:1.5;margin:6px 0 6px}
+.sub{color:var(--dim);font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--dim)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0 26px}
+nav.toc h2{font-size:15px;margin:0 0 8px;color:var(--accent)}
+nav.toc ol{margin:0;padding-inline-start:20px;font-size:14.5px}
+nav.toc li{margin:3px 0}
+nav.toc a{color:var(--tx);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+section.axis{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 22px}
+section.axis h2{font-size:20px;margin:0 0 6px;line-height:1.6}
+.axisn{display:inline-block;background:var(--accent2);color:#eafffb;border-radius:8px;font-size:12.5px;padding:2px 9px;margin-inline-end:8px;vertical-align:middle}
+ul.kp{margin:10px 0 14px;padding-inline-start:22px;font-size:14.5px;color:#cfe0da}
+ul.kp li{margin:4px 0}
+p.narr{font-size:17px;margin:0 0 4px;color:var(--tx)}
+.s{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}
+.s:hover{background:#22304a}
+.s.on{background:var(--hl);box-shadow:inset 0 -2px 0 var(--accent)}
+pre{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6;margin:14px 0}
+code{font-family:"Cascadia Mono",Consolas,monospace}
+.codetitle{font-size:13px;color:var(--dim);margin:16px 0 -6px;direction:ltr;text-align:left}
+.player{position:fixed;inset-inline:0;bottom:0;background:rgba(14,19,29,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 14px 12px;z-index:50}
+.player .row{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.pbtn{background:var(--accent);border:0;color:#06201d;width:44px;height:44px;border-radius:50%;font-size:17px;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pbtn.sec{background:var(--card2);color:var(--tx);width:36px;height:36px;font-size:13px}
+.bar{flex:1;height:8px;background:#233047;border-radius:99px;position:relative;cursor:pointer}
+.bar .fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent);border-radius:99px;width:0}
+.time{font-size:12.5px;color:var(--dim);min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+.speeds{display:flex;gap:4px;flex-wrap:wrap}
+.sp{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:4px 7px;cursor:pointer}
+.sp.on{background:var(--accent2);color:#eafffb;border-color:var(--accent2)}
+.ptitle{max-width:900px;margin:0 auto 6px;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{color:var(--dim);font-size:13px;text-align:center;padding:20px 0 40px}
+@media(max-width:560px){h1{font-size:21px}section.axis{padding:14px 14px}p.narr{font-size:16.5px}.time{min-width:78px;font-size:11.5px}.speeds{display:none}.player .row{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumb"><a href="../index.html">المحاضرات</a> › محاضرة 19 من 23</div>
+<h1>المشي في الشجرة والجراف — وأقصر طريق</h1>
+<p class="sub">إزاي تمشي في شجرة، وإيه الفرق بين العمق والعرض، وإزاي الجراف بيحل مسألة الطريق الأقصر.</p>
+<div class="chips"><span class="chip">Algorithms</span><span class="chip">DFS</span><span class="chip">BFS</span><span class="chip">Dijkstra</span></div>
+</header>
+<nav class="toc"><h2>محاور المحاضرة</h2><ol><li><a href="#traversal">المشي في الشجرة</a></li><li><a href="#dfs">العمق أولاً</a></li><li><a href="#bfs">العرض أولاً</a></li><li><a href="#graph">الجراف: تعريف وتطبيقات</a></li><li><a href="#dijkstra">أقصر طريق: خوارزمية ديكسترا</a></li><li><a href="#practice">تطبيق وربط</a></li><li><a href="#wrap">خلاصة</a></li></ol></nav>
+<section class="axis" id="traversal"><h2><span class="axisn">المحور 1</span>المشي في الشجرة</h2><ul class="kp"><li>المشي معناه زيارة كل عقدة مرة واحدة</li><li>الترتيب بيتحدد بطريقة المشي</li><li>نفس الشجرة بتدي ترتيبات مختلفة</li></ul><p class="narr"><span class="s" data-i="0">المحاضرة دي عن المشي في الأشجار والجراف.</span> <span class="s" data-i="1">المشي معناه إنك تزور كل عقدة مرة واحدة، إنما الترتيب هو اللي بيفرق.</span> <span class="s" data-i="2">وفيه تلات طرق أساسية للمشي في شجرة ثنائية.</span> <span class="s" data-i="3">الطريقة بتتحدد بمكان الطباعة بالنسبة لنداء الأبناء.</span> <span class="s" data-i="4">لو طبعت قبل ما تنزل للأبناء، الترتيب اسمه قبل.</span> <span class="s" data-i="5">ولو طبعت بعد ما ترجع، الترتيب اسمه بعد.</span> <span class="s" data-i="6">ولو طبعت في النص، بين الشمال واليمين، الترتيب اسمه بين.</span> <span class="s" data-i="7">ونفس الشجرة بتدي تلات ترتيبات مختلفة تماماً.</span> <span class="s" data-i="8">والفرق ده مش شكلي، هو اللي بيحدد استخدام كل طريقة.</span></p></section>
+<section class="axis" id="dfs"><h2><span class="axisn">المحور 2</span>العمق أولاً</h2><ul class="kp"><li>انزل لآخر عمق وبعدها ارجع</li><li>التنفيذ الطبيعي بالتكرار</li><li>بيستخدم الستاك</li></ul><p class="narr"><span class="s" data-i="9">طريقة العمق أولاً معناها إنك تنزل لأعمق نقطة ممكنة، وبعدها ترجع.</span> <span class="s" data-i="10">يعني بتدخل في فرع وتكمل فيه لآخره، وبعدها ترجع للفرع اللي بعده.</span> <span class="s" data-i="11">والتنفيذ الطبيعي ليها هو التكرار، لأن الدالة بتنادي نفسها على الابن.</span> <span class="s" data-i="12">والستاك هو اللي بيحفظ الطريق، عشان تعرف ترجع.</span> <span class="s" data-i="13">ولو الشجرة عميقة جداً، ممكن يحصل تجاوز للستاك.</span> <span class="s" data-i="14">والعمق أولاً مفيد في مسائل كتير، زي البحث عن مسار، والتحقق من بنية.</span> <span class="s" data-i="15">والكود بتاعه قصير جداً، وده سبب استخدامه.</span> <span class="s" data-i="16">والفرق بينه وبين العرض إنه بيوصل للحل العميق بسرعة، إنما مش مضمون إنه الأقصر.</span></p><div class="codetitle"></div><pre><code>1#include &lt;iostream&gt;2#include &lt;vector&gt;3using namespace std;45// Definition for a binary tree node.6struct TreeNode {7 int val;8 TreeNode *left;9 TreeNode *right;10 TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}11};1213void printTree(TreeNode* root, vector&lt;int&gt;&amp; result) {14 if (!root) return;15 16 // Go all the way to the left first (Depth First)17 printTree(root-&gt;left, result);18 19 // Process current node when returning up20 result.push_back(root-&gt;val);21 22 // Then go to the right23 printTree(root-&gt;right, result);24}2526int main() {27 /* 28 Constructing the tree mentioned in the lecture:29 1030 / \31 3 2232 / \ / \33 1 6 11 3034 / \ / \35 4 9 18 6536 / \37 50 7538 */39 TreeNode* root = new TreeNode(10);40 root-&gt;left = new TreeNode(3);41 root-&gt;right = new TreeNode(22);42 root-&gt;left-&gt;left = new TreeNode(1);43 root-&gt;left-&gt;right = new TreeNode(6);44 root-&gt;right-&gt;left = new TreeNode(11);45 root-&gt;right-&gt;right = new TreeNode(30);46 root-&gt;left-&gt;right-&gt;left = new TreeNode(4);47 root-&gt;left-&gt;right-&gt;right = new TreeNode(9);48 root-&gt;right-&gt;left-&gt;right = new TreeNode(18);49 root-&gt;right-&gt;right-&gt;left = new TreeNode(50);50 root-&gt;right-&gt;right-&gt;right = new TreeNode(75);5152 vector&lt;int&gt; output;53 printTree(root, output);5455 cout &lt;&lt; "Output sequence: ";56 for (int num : output) {57 cout &lt;&lt; num &lt;&lt; " ";58 }59 cout &lt;&lt; endl;6061 return 0;62}</code></pre></section>
+<section class="axis" id="bfs"><h2><span class="axisn">المحور 3</span>العرض أولاً</h2><ul class="kp"><li>امشي مستوى مستوى</li><li>بيستخدم الكيو</li><li>بيضمن أقصر مسار في عدد الخطوات</li></ul><p class="narr"><span class="s" data-i="17">طريقة العرض أولاً معناها إنك تمشي مستوى مستوى.</span> <span class="s" data-i="18">تبدأ بالجذر، وبعدها كل أبنائه، وبعدها أحفادهم.</span> <span class="s" data-i="19">والتنفيذ بيستخدم الكيو، لأنك بتضيف الأبناء وبتعالجهم بالترتيب.</span> <span class="s" data-i="20">والفايدة الكبيرة إنه بيضمن أقصر مسار في عدد الخطوات.</span> <span class="s" data-i="21">عشان كده بيستخدم في مسائل المسافة، زي أقل عدد حركات في لعبة.</span> <span class="s" data-i="22">والعيب إنه بيستهلك ذاكرة أكتر، لأن كل مستوى بيتحفظ.</span> <span class="s" data-i="23">والاختيار بين العمق والعرض بيعتمد على السؤال: مسار عميق، ولا أقصر مسافة؟</span> <span class="s" data-i="24">ولو المسألة عن أقصر مسافة، العرض هو الاختيار.</span></p></section>
+<section class="axis" id="graph"><h2><span class="axisn">المحور 4</span>الجراف: تعريف وتطبيقات</h2><ul class="kp"><li>العقد والعلاقات</li><li>الخرايط والسوشيال ميديا</li><li>الشجرة حالة خاصة من الجراف</li></ul><p class="narr"><span class="s" data-i="25">بعد الشجرة، بنوصل للجراف.</span> <span class="s" data-i="26">الجراف هو مجموعة عقد، ومجموعة علاقات بينهم.</span> <span class="s" data-i="27">والشجرة في الحقيقة حالة خاصة من الجراف، مفيهاش دورات.</span> <span class="s" data-i="28">وفي الجراف ممكن يكون فيه دورات، وده اللي بيخليه أصعب.</span> <span class="s" data-i="29">التطبيقات حقيقية جداً: تطبيقات الخرايط، لأن كل نقطة عقدة وكل طريق علاقة.</span> <span class="s" data-i="30">والسوشيال ميديا، لأن كل شخص عقدة وكل صداقة علاقة.</span> <span class="s" data-i="31">والشبكات، لأن كل جهاز عقدة وكل اتصال علاقة.</span> <span class="s" data-i="32">والفرق المهم إن الجراف مش لازم يكون فيه اتجاه واحد، ممكن يكون فيه اتجاه.</span> <span class="s" data-i="33">والاتجاه بيفرق في الخوارزمية.</span></p></section>
+<section class="axis" id="dijkstra"><h2><span class="axisn">المحور 5</span>أقصر طريق: خوارزمية ديكسترا</h2><ul class="kp"><li>بتحسب أقل تكلفة من نقطة لكل النقاط</li><li>بتختار الأقرب في كل خطوة</li><li>مش بتشتغل مع أوزان سالبة</li></ul><p class="narr"><span class="s" data-i="34">آخر موضوع هو خوارزمية ديكسترا.</span> <span class="s" data-i="35">المسألة: عندك جراف فيه أوزان، عايز أقل تكلفة من نقطة معينة لكل النقاط.</span> <span class="s" data-i="36">والوزن ممكن يكون مسافة، أو وقت، أو تكلفة.</span> <span class="s" data-i="37">الخوارزمية بتبدأ من نقطة البداية، وبتديها صفر.</span> <span class="s" data-i="38">وكل النقاط التانية بتديها قيمة كبيرة جداً، يعني مش معروفة.</span> <span class="s" data-i="39">وبعدها بتختار النقطة الأقرب اللي لسه ما اتعالجتش.</span> <span class="s" data-i="40">وبتحدّث المسافات لجيرانها.</span> <span class="s" data-i="41">لو المسافة الجديدة أقل من القديمة، بتحدّثها.</span> <span class="s" data-i="42">وبتكرر لحد ما كل النقاط تتعالج.</span> <span class="s" data-i="43">والنتيجة إن عندك أقل مسافة لكل نقطة.</span> <span class="s" data-i="44">والشرط المهم إن الأوزان ما تكونش سالبة، وإلا الخوارزمية مش مضمونة.</span> <span class="s" data-i="45">ولو عندك أوزان سالبة، فيه خوارزميات تانية.</span> <span class="s" data-i="46">والفكرة الأساسية إنها جشعة: كل خطوة بتختار الأقرب، وده بيثبت صحته مع الأوزان الموجبة.</span></p></section>
+<section class="axis" id="practice"><h2><span class="axisn">المحور 6</span>تطبيق وربط</h2><p class="narr"><span class="s" data-i="47">المحاضرة ربطت كل ده بمسائل عملية.</span> <span class="s" data-i="48">المشي في الشجرة بيستخدم في حساب مجموع نطاق، وفي طباعة الشجرة بشكل مرتب.</span> <span class="s" data-i="49">والعمق والعرض بيستخدموا في البحث عن مسار.</span> <span class="s" data-i="50">والديكسترا بتستخدم في التوجيه.</span> <span class="s" data-i="51">والقاعدة إن كل خوارزمية ليها شكل بيانات بتشتغل عليه.</span> <span class="s" data-i="52">ولو عرفت الشكل، هتعرف الخوارزمية.</span> <span class="s" data-i="53">والعكس صحيح.</span></p></section>
+<section class="axis" id="wrap"><h2><span class="axisn">المحور 7</span>خلاصة</h2><p class="narr"><span class="s" data-i="54">خلاصة المحاضرة إن المشي في الشجرة والجراف هو أساس كتير من الخوارزميات.</span> <span class="s" data-i="55">العمق أولاً للبحث العميق، والعرض أولاً لأقصر مسافة في الخطوات.</span> <span class="s" data-i="56">والديكسترا لأقل تكلفة مع أوزان موجبة.</span> <span class="s" data-i="57">والفرق بينهم مش تفصيلة، هو اللي بيحدد الحل الصح.</span></p></section>
+<div class="foot">شرح صوتي بالعامية المصرية — الصوت جوه الصفحة، والنص بيمشي مع الصوت.</div>
+</div>
+<div class="player">
+<div class="ptitle" id="ptitle">جاهز للتشغيل</div>
+<div class="row">
+<button class="pbtn" id="play" aria-label="تشغيل">▶</button>
+<button class="pbtn sec" id="back" aria-label="رجوع 10 ثواني">−10</button>
+<button class="pbtn sec" id="fwd" aria-label="تقدم 10 ثواني">+10</button>
+<div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+<div class="time" id="time">0:00 / 0:00</div>
+<div class="speeds" id="speeds"></div>
+</div>
+</div>
+<script>
+const TIMINGS = [];
+const AUDIO_B64 = "";
+let audio=null, idx=-1;
+function fmt(t){ if(!isFinite(t)) return "0:00"; t=Math.max(0,t|0); const m=(t/60)|0, s=t%60; return m+":"+(s<10?"0":"")+s; }
+function init(){
+  const bin=atob(AUDIO_B64); const len=bin.length; const buf=new Uint8Array(len);
+  for(let i=0;i<len;i++) buf[i]=bin.charCodeAt(i);
+  const blob=new Blob([buf],{type:"audio/mpeg"});
+  audio=new Audio(URL.createObjectURL(blob));
+  audio.preload="metadata";
+  audio.load();
+  audio.addEventListener("durationchange",()=>{ if(isFinite(audio.duration)) document.getElementById("time").textContent="0:00 / "+fmt(audio.duration); });
+  audio.addEventListener("loadedmetadata",()=>{document.getElementById("time").textContent="0:00 / "+fmt(audio.duration);});
+  audio.addEventListener("timeupdate",()=>{
+    const t=audio.currentTime;
+    document.getElementById("fill").style.width=(audio.duration? (t/audio.duration*100):0)+"%";
+    document.getElementById("time").textContent=fmt(t)+" / "+fmt(audio.duration);
+    let lo=0,hi=TIMINGS.length-1,found=-1;
+    while(lo<=hi){const mid=(lo+hi)>>1; if(t>=TIMINGS[mid][0]&&t<TIMINGS[mid][1]){found=mid;break;} else if(t<TIMINGS[mid][0]) hi=mid-1; else lo=mid+1;}
+    if(found!==idx) setActive(found);
+  });
+  audio.addEventListener("play",()=>{document.getElementById("play").textContent="❚❚";});
+  audio.addEventListener("pause",()=>{document.getElementById("play").textContent="▶";});
+  audio.addEventListener("ended",()=>{setActive(-1);document.getElementById("play").textContent="▶";});
+  document.getElementById("play").onclick=()=>{ if(audio.paused) audio.play(); else audio.pause(); };
+  document.getElementById("back").onclick=()=>{ audio.currentTime=Math.max(0,audio.currentTime-10); };
+  document.getElementById("fwd").onclick=()=>{ audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+10); };
+  document.getElementById("bar").onclick=(e)=>{ const r=e.currentTarget.getBoundingClientRect(); const p=(e.clientX-r.left)/r.width; if(audio.duration) audio.currentTime=p*audio.duration; };
+  const sp=document.getElementById("speeds");
+  [0.75,1,1.25,1.5,1.75,2].forEach(v=>{
+    const b=document.createElement("button"); b.className="sp"+(v===1?" on":""); b.textContent=v+"×";
+    b.onclick=()=>{ audio.playbackRate=v; document.querySelectorAll(".sp").forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
+    sp.appendChild(b);
+  });
+  document.querySelectorAll(".s").forEach(el=>{
+    el.addEventListener("click",()=>{ const i=+el.dataset.i; if(!audio.duration) return; audio.currentTime=TIMINGS[i][0]+0.01; audio.play(); });
+  });
+}
+function setActive(i){
+  if(idx>=0){const p=document.querySelector('.s[data-i="'+idx+'"]'); if(p) p.classList.remove("on");}
+  idx=i;
+  if(i>=0){
+    const el=document.querySelector('.s[data-i="'+i+'"]'); if(!el) return;
+    el.classList.add("on");
+    const r=el.getBoundingClientRect();
+    if(r.top<120||r.bottom>window.innerHeight-170) el.scrollIntoView({block:"center",behavior:"smooth"});
+    document.getElementById("ptitle").textContent=el.closest("section").querySelector("h2").textContent.trim();
+  }
+}
+window.addEventListener("load",init);
+</script>
+</body>
+</html>
